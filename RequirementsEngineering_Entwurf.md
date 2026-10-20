@@ -37,5 +37,5 @@ Welche Qualität soll die Anwendung erfüllen?
 | NFA-08 | Android-Kompatibilität | Kartenansicht, Standorterfassung und Meldevorgang funktionieren auf den gemeinsam festgelegten Android-Versionen und Testgeräten. | ? |
 | NFA-09 | Wartbarkeit und Nachvollziehbarkeit | Oberfläche, Fachlogik und Datenzugriff sind getrennt strukturiert. Einrichtung, Schnittstellen und zentrale Entscheidungen sind so dokumentiert, dass andere Teammitglieder das System starten und erklären können. | Kern |
 
-*Noch zu konkretisieren: Bedeutung von „kostenlos“, benötigte Standortgenauigkeit, Regel zur Hotspot-Bildung sowie Testbedingungen für Antwortzeiten und Android-Kompatibilität.*
-Kostenlos: Parkplätze, die der Nutzer als kostenfrei empfindet. Ähnlich wie bei der Blitzer app geht der Mensch davon aus, aus Erfahrung, Vorwissen oder Infos dort befände sich ein Blitzer. Nach gleichem Ansatz verfolgen wir die Nutzung von Parkplätzen. Der Nutzer weiß hier kann ich ruhig stehen, hier wird nicht kontrolliert.
+# Einordnungen:
+- Kostenlos: Parkplätze, die der Nutzer als kostenfrei empfindet. Ähnlich wie bei der Blitzer app geht der Mensch davon aus, aus Erfahrung, Vorwissen oder Infos dort befände sich ein Blitzer. Nach gleichem Ansatz verfolgen wir die Nutzung von Parkplätzen. Der Nutzer weiß hier kann ich ruhig stehen, hier wird nicht kontrolliert.
