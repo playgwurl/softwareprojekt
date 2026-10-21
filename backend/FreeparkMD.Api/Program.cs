@@ -42,6 +42,26 @@ var reports = new List<Report>
 };
 
 app.MapGet("/reports", () => reports);
+
+var nextId = 2; // Die Test-Meldung hat schon ID 1
+
+app.MapPost("/reports", (CreateReportRequest request) =>
+{
+    // Koordinaten prüfen: gültige Breitengrade liegen zwischen -90 und 90,
+    // Längengrade zwischen -180 und 180.
+    if (request.Latitude is < -90 or > 90 || request.Longitude is < -180 or > 180)
+    {
+        return Results.BadRequest("Ungültige Koordinaten.");
+    }
+
+    // ID und Zeitstempel vergibt der Server.
+    var report = new Report(nextId++, request.Latitude, request.Longitude, DateTime.UtcNow);
+    reports.Add(report);
+
+    // 201 Created = "angelegt", plus die fertige Meldung als Antwort.
+    return Results.Created($"/reports/{report.Id}", report);
+});
+
 app.Run();
 
 record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
@@ -54,3 +74,6 @@ record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
 // Jede Meldung hat eine ID, eine Koordinate (Breiten- und Längengrad)
 // und den Zeitpunkt, an dem sie gemeldet wurde.
 record Report(int Id, double Latitude, double Longitude, DateTime Timestamp);
+
+// ASP.NET liest den JSON-Body und baut daraus automatisch das Objekt
+record CreateReportRequest(double Latitude, double Longitude);
