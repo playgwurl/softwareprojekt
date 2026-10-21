@@ -1,4 +1,11 @@
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
+
+// Sagt ASP.NET: "Wenn jemand einen AppDbContext braucht, bau ihn mit SQLite
+// und der Datei reports.db."
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlite("Data Source=reports.db"));
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -33,34 +40,33 @@ app.MapGet("/weatherforecast", () =>
 })
 .WithName("GetWeatherForecast");
 
-// --- Vorratskammer (vorläufig) ---
-// Eine Liste im Arbeitsspeicher mit einer Test-Meldung (mitten in Magdeburg).
-// Geht verloren, sobald der Server neu startet. Später ersetzt SQLite sie.
-var reports = new List<Report>
+// AppDbContext db: ASP.NET reicht die Durchreiche automatisch an die Funktion weiter.
+// ToListAsync() holt alle Zeilen der Tabelle als Liste.
+app.MapGet("/reports", async (AppDbContext db) => await db.Reports.ToListAsync());
+
+app.MapPost("/reports", async (CreateReportRequest request, AppDbContext db) =>
 {
-    new(1, 52.1205, 11.6276, DateTime.UtcNow)
-};
-
-app.MapGet("/reports", () => reports);
-
-var nextId = 2; // Die Test-Meldung hat schon ID 1
-
-app.MapPost("/reports", (CreateReportRequest request) =>
-{
-    // Koordinaten prüfen: gültige Breitengrade liegen zwischen -90 und 90,
-    // Längengrade zwischen -180 und 180.
     if (request.Latitude is < -90 or > 90 || request.Longitude is < -180 or > 180)
     {
         return Results.BadRequest("Ungültige Koordinaten.");
     }
 
-    // ID und Zeitstempel vergibt der Server.
-    var report = new Report(nextId++, request.Latitude, request.Longitude, DateTime.UtcNow);
-    reports.Add(report);
+    // Id = 0 heißt: "Datenbank, vergib du die nächste freie ID."
+    var report = new Report(0, request.Latitude, request.Longitude, DateTime.UtcNow);
 
-    // 201 Created = "angelegt", plus die fertige Meldung als Antwort.
+    db.Reports.Add(report);        // vormerken
+    await db.SaveChangesAsync();   // wirklich in die Datei schreiben
+
     return Results.Created($"/reports/{report.Id}", report);
 });
+
+// Beim Start: Existiert die Datenbankdatei samt Tabelle "Reports"? Wenn nicht, anlegen.
+// "scope" ist nötig, weil der DbContext nur kurzlebig ist und sauber aufgeräumt werden muss.
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    db.Database.EnsureCreated();
+}
 
 app.Run();
 
