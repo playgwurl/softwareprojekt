@@ -1,4 +1,5 @@
-**Important: create a Branch for each ticket and name it like "Function"_""TicketXY"**
+**Reminder:** Create a separate branch for each ticket (for example, `Function_TicketXY`) and open one merge request per ticket so changes remain traceable. Make any necessary adjustments as you work and document them in the ticket.
+
 # Titel 
 - Ticket01Examplefunction
 
@@ -28,5 +29,5 @@
 - Current state of the project
 
 # Zusammenfassung
-- Conclusion
+- Describe how you fixed the ticket 
 
