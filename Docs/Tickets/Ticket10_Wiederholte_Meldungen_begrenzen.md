@@ -9,7 +9,7 @@ Sinnvolle neue Meldungen zulassen und Wiederholungen am selben Ort begrenzen
 - **G:** Doppelte und wiederholte Meldungen behandeln.
 
 # Requirement
-- **FA-11:** Wiederholtes Drücken und geringfügige Standortänderungen begrenzen, mehrere sinnvolle Meldungen aber zulassen.
+- **FA-11:** Neue Meldungen derselben Installations-ID innerhalb eines festgelegten Radius um einen bereits gemeldeten Punkt ablehnen; weiter entfernte Meldungen und Meldungen anderer Installationen zulassen.
 - **NFA-05:** Dabei keine Bewegungsprofile oder Hintergrundortung einführen.
 
 # Ausführungsumgebung
@@ -19,10 +19,12 @@ Sinnvolle neue Meldungen zulassen und Wiederholungen am selben Ort begrenzen
 - Emulator mit simulierbaren nahen und entfernten Positionen; Backend mit Testdatenbank.
 
 # Erwartetes Verhalten
-- Eine konkrete Regel für Abstand, gegebenenfalls Zeit und Wiedererkennung wird vor der Implementierung im Ticket dokumentiert; sie benötigt keine Benutzerprofile.
-- Mehrfaches Betätigen des Buttons oder nur geringfügig verschobene Meldungen erzeugen nicht beliebig viele neue Einträge.
-- Eine ausreichend entfernte, sinnvolle neue Parkmöglichkeit kann erneut gemeldet werden.
-- Tests decken wiederholtes Drücken, nahe Positionen und eine klar entfernte Position ab. Die Regel zur technischen ID aus FA-08 bleibt davon getrennt.
+- Die App verwendet eine zufällig erzeugte, dauerhaft lokal gespeicherte Installations-ID. Ein Benutzerprofil ist nicht erforderlich.
+- Bei einer neuen Meldungs-ID prüft das Backend den Abstand des neuen Meldepunkts zu gespeicherten Meldepunkten derselben Installations-ID. Liegt ein vorhandener Punkt innerhalb des festgelegten Radius, wird die neue Meldung abgelehnt.
+- Überlappende Radien allein führen nicht zur Ablehnung: Liegt der neue Meldepunkt außerhalb des Radius um jeden vorhandenen Meldepunkt derselben Installation, wird die Meldung zugelassen.
+- Meldungen anderer Installationen am selben Ort bleiben möglich. Die Prüfung bereits vorhandener Meldungs-IDs aus FA-08 bleibt davon getrennt.
+- Der konkrete Radiuswert wird vor der Implementierung festgelegt und mit den Tests dokumentiert.
+- Tests decken einen neuen Punkt innerhalb und außerhalb des Radius, überlappende Radien ohne Ablehnung sowie denselben Ort mit einer anderen Installations-ID ab.
 
 # Beobachtetes Verhalten
 - Vor Umsetzung das aktuelle Verhalten bei wiederholten Meldeversuchen anhand der eingetragenen Produktversion prüfen und hier festhalten.

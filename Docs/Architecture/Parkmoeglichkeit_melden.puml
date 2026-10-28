@@ -1,0 +1,49 @@
+@startuml
+title Parkmöglichkeit melden (FA-03 bis FA-08, FA-10)
+
+actor Nutzer
+participant "Android-App" as App
+participant "Standortdienst" as Standort
+participant "Backend-API" as API
+participant "Meldungslogik" as Logik
+database "SQLite" as DB
+
+Nutzer -> App: Meldebutton drücken
+App -> Standort: Standortberechtigung prüfen
+
+alt Berechtigung verweigert
+    Standort --> App: Keine Berechtigung
+    App --> Nutzer: Hinweis anzeigen
+else Berechtigung vorhanden
+    App -> Standort: Position einmalig ermitteln
+    alt Positon nicht ermittelbar
+        Standort --> App: Position nicht verfügbar
+        App --> Nutzer: Hinweis anzeigen
+    else Position verfügbar
+        Standort --> App: Koordinaten
+        App -> App: Meldungs-ID erzeugen
+        App --> Nutzer: Übertragung anzeigen
+        App -> API: Meldungs-ID und Koordinaten senden (HTTPS)
+        API -> Logik: Meldung prüfen
+
+        alt Ungültige Daten
+            Logik --> API: Ablehnung
+            API --> App: Fehlerantwort
+            App --> Nutzer: Fehler anzeigen
+        else Gültige Daten
+            Logik -> DB: Meldungs-ID suchen
+            DB --> Logik: Suchergebnis
+            alt Meldungs-ID bereits vorhanden
+                Logik --> API: Bereits verarbeitet
+            else Neue Meldungs-ID
+                note right of Logik: Regel für redundante Meldungen in der Nähe (FA-11) noch offen
+                Logik -> DB: ID, Position und Empfangszeitpunkt speichern
+                DB --> Logik: Speicherung bestätigt
+                Logik --> API: Erfolg
+            end
+            API --> App: Erfolgsantwort
+            App --> Nutzer: Erfolg anzeigen
+        end
+    end
+end
+@enduml

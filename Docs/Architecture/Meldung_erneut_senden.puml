@@ -1,0 +1,43 @@
+@startuml
+title Meldung prüfen: Übertragung und Radius (FA-08, FA-11)
+
+actor Nutzer
+participant "Android-App" as App
+participant "Backend-API" as API
+participant "Meldungslogik" as Logik
+participant "Datenzugriff" as Zugriff
+database "SQLite" as DB
+
+Nutzer -> App: Meldung absenden oder erneut versuchen
+App -> API: Installations-ID, Meldungs-ID und Koordinaten senden
+API -> Logik: Meldung prüfen
+
+Logik -> Zugriff: Meldungs-ID nachschlagen
+Zugriff -> DB: Meldungs-ID suchen
+DB --> Zugriff: Ergebnis
+Zugriff --> Logik: Ergebnis
+
+alt Meldungs-ID bereits vorhanden
+    Logik --> API: Bereits verarbeitet
+else Neue Meldungs-ID
+    Logik -> Zugriff: Meldungen derselben Installations-ID abrufen
+    Zugriff -> DB: Meldungen suchen
+    DB --> Zugriff: Vorhandene Positionen
+    Zugriff --> Logik: Vorhandene Positionen
+    Logik -> Logik: Abstand zum neuen Meldepunkt prüfen
+
+    alt Meldung innerhalb des Radius vorhanden
+        Logik --> API: Neue Meldung ablehnen
+    else Keine Meldung innerhalb des Radius
+        Logik -> Zugriff: Neue Meldung speichern
+        Zugriff -> DB: ID, Installations-ID und Position speichern
+        DB --> Zugriff: Speicherung bestätigt
+        Zugriff --> Logik: Erfolg
+        Logik --> API: Meldung gespeichert
+    end
+end
+
+API --> App: Ergebnis der Prüfung
+App --> Nutzer: Rückmeldung anzeigen
+
+@enduml

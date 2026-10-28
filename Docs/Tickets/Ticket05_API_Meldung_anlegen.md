@@ -10,6 +10,7 @@ API zum Prüfen und Speichern einer Parkplatzmeldung umsetzen
 
 # Requirement
 - **FA-05 bis FA-07:** Meldung entgegennehmen, Eingaben prüfen und gültige Daten speichern.
+- **FA-11:** Installations-ID als Teil der Meldung entgegennehmen und eine spätere Ablehnung durch die Radiusprüfung als eigenes Ergebnis zurückgeben können.
 - **NFA-04, NFA-06, NFA-09:** Erfolg erst nach Speicherung melden, verschlüsselte Kommunikation vorsehen und Datenzugriff kapseln.
 
 # Ausführungsumgebung
@@ -19,8 +20,9 @@ API zum Prüfen und Speichern einer Parkplatzmeldung umsetzen
 - Lokal gestartetes Backend mit beschreibbarer SQLite-Datei; API-Testwerkzeug oder automatisierter Test.
 
 # Erwartetes Verhalten
-- Ein API-Endpunkt nimmt technische Meldungs-ID und Koordinaten an, prüft Pflichtfelder und gültige Koordinaten und lehnt ungültige Eingaben ohne Datenbankeintrag ab.
-- Eine gültige Meldung wird mit serverseitigem Zeitstempel gespeichert; erst danach erhält der Client eine erfolgreiche Antwort.
+- Ein API-Endpunkt nimmt Installations-ID, technische Meldungs-ID und Koordinaten an, prüft Pflichtfelder und gültige Koordinaten und lehnt ungültige Eingaben ohne Datenbankeintrag ab.
+- Eine zulässige Meldung wird zusammen mit der Installations-ID und einem serverseitigen Zeitstempel gespeichert; erst danach erhält der Client eine erfolgreiche Antwort.
+- Der API-Vertrag sieht ein unterscheidbares Ergebnis für eine nach FA-11 abgelehnte neue Meldung vor. Die Radiusprüfung selbst wird in Ticket10 umgesetzt.
 - Antwortformat und Fehlerfälle entsprechen dem dokumentierten API-Vertrag. Die Konfiguration für verschlüsselte Kommunikation enthält keine Geheimnisse im Repository.
 - Die Behandlung wiederholter Übertragungen derselben ID wird in Ticket09 vervollständigt.
 

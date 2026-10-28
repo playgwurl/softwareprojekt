@@ -3,6 +3,8 @@
 Android-App zur gemeinschaftlichen Erfassung und Anzeige kostenloser
 Parkmöglichkeiten in Magdeburg.
 
+Das Projekt bewertet **nicht** ob an der Position ein gültiger kostenloser Parkplatz existiert. Es soll ein crowdwork Projekt sein an dem jeder mit bestem gewissen mitarbeitet.
+
 ## Team
 
 - Rana Dadashi

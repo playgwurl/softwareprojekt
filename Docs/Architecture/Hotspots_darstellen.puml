@@ -1,0 +1,36 @@
+@startuml
+title Nahe Meldungen als Hotspots darstellen (FA-09)
+
+actor Nutzer
+participant "Android-App" as App
+participant "Hotspot-Darstellung (App)" as Hotspots
+participant "Backend-API" as API
+participant "Datenzugriff" as Zugriff
+database "SQLite" as DB
+
+Nutzer -> App: Karte öffnen oder aktualisieren
+App -> API: Gemeinschaftliche Meldungen abrufen
+API -> Zugriff: Gespeicherte Meldungen anfordern
+Zugriff -> DB: Meldungen lesen
+DB --> Zugriff: Meldungen mit Positionen
+Zugriff --> API: Meldungen
+API --> App: Meldungen
+
+App -> Hotspots: Meldungen für Kartenansicht aufbereiten
+Hotspots -> Hotspots: Räumlich nahe Meldungen gruppieren
+
+alt Einzelne Meldung
+    Hotspts --> App: Einzelnen Marker bereitstellen
+else Mehrere nahe Meldungen
+    Hotspots --> App: Hotspot mit Anzahl der Meldungen bereitstellen
+end
+
+App --> Nutzer: Marker und Hotspots auf Karte anzeigen
+
+note over App, Hotspots
+  Entwurf: Gruppierung in der Android-App.
+  Ort und genaue Regel werden in Ticket11 festgelegt.
+  Hotspots zeigen Nutzermeldungen, keine bestätigten freien Plätze.
+end note
+
+@enduml

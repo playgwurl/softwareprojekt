@@ -1,0 +1,37 @@
+@startuml
+title Gemeinschaftliche Meldungen auf der Karte anzeigen (FA-01, FA-02, FA-07)
+
+actor Nutzer
+participant "Android-App" as App
+participant "Backend-API" as API
+participant "Datenzugriff" as Zugriff
+database "SQLite" as DB
+
+Nutzer -> App: Karte öffnen
+App --> Nutzer: Karte von Magdeburg anzeigen
+App -> API: Gemeinschaftliche Meldungen abrufen (HTTPS)
+
+alt Backend nicht erreichbar oder Abruf fehlgeschlagen
+    API --> App: Fehler / keine Antwort
+    App --> Nutzer: Hinweis anzeigen; Karte bleibt bedienbar
+else Abruf erfolgreich
+    API -> Zugriff: Meldungen anfordern
+    Zugriff -> DB: Gespeicherte Meldungen lesen
+    DB --> Zugriff: Meldungen mit Position und Zeitstempel
+    Zugriff --> API: Meldungen
+    API --> App: Meldungen
+
+    alt Keine Meldungen vorhanden
+        App --> Nutzer: Leere Karte anzeigen
+    else Meldungen vorhanden
+        App -> App: Positionen auf Karte darstellen
+        App --> Nutzer: Gemeinschaftliche Meldungen anzeigen
+    end
+end
+
+note over App, API
+  Für den Abruf sind weder eine eigene Meldung
+  noch eine Standortfreigabe erforderlich.
+end note
+
+@enduml

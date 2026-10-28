@@ -11,6 +11,7 @@ Standort einmalig erfassen und über den Meldebutton senden
 # Requirement
 - **FA-03 bis FA-05:** Berechtigung behandeln, aktuellen Standort erfassen und Meldung auslösen.
 - **FA-08:** Für jeden Meldevorgang eine technische ID erzeugen und bei Übertragungswiederholung beibehalten.
+- **FA-11:** Eine Installations-ID für die spätere Radiusprüfung bereitstellen und bei Meldungen mitsenden.
 - **NFA-03, NFA-05, NFA-08:** Ablehnung und Standortfehler beherrschen, keine Hintergrundortung und Funktion auf Testgeräten prüfen.
 
 # Ausführungsumgebung
@@ -22,7 +23,8 @@ Standort einmalig erfassen und über den Meldebutton senden
 # Erwartetes Verhalten
 - Erst nach Betätigung des Meldebuttons wird die Standortberechtigung angefragt und der aktuelle Standort einmalig erfasst.
 - Bei Ablehnung oder fehlendem geeignetem Standort wird nichts gesendet; die Kartenansicht bleibt nutzbar.
-- Bei geeignetem Standort sendet die App Koordinaten und eine neue technische Meldungs-ID an die API. Wiederholungsversuche desselben Vorgangs verwenden dieselbe ID und denselben Inhalt.
+- Vor der ersten Meldung erzeugt die App eine zufällige Installations-ID und speichert sie dauerhaft lokal. Bei weiteren Meldungen verwendet sie dieselbe Installations-ID; ein Benutzerprofil ist nicht erforderlich.
+- Bei geeignetem Standort sendet die App Koordinaten, Installations-ID und eine neue technische Meldungs-ID an die API. Wiederholungsversuche desselben Vorgangs verwenden dieselbe Meldungs-ID und denselben Inhalt einschließlich der Installations-ID.
 - Es gibt keine Hintergrundortung und keine Bewegungsprofile. Anzeige von Übertragungsstatus und Fehlern wird in Ticket13 vervollständigt.
 
 # Beobachtetes Verhalten
