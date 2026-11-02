@@ -33,3 +33,4 @@ Projektgrundgerüst für Android-App, Backend und SQLite einrichten
 
 # Zusammenfassung
 
+Das startbare Grundgerüst aus Kotlin-/Compose-App, ASP.NET-Core-Backend und SQLite wurde eingerichtet. Backend-Build und Datenbank-Neustart, Android-Debug-Build und Emulatorstart sowie die Erreichbarkeit des Backends aus dem Emulator wurden erfolgreich geprüft; Startbefehle und Testergebnisse sind dokumentiert. Fachfunktionen folgen in späteren Tickets.

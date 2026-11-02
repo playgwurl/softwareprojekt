@@ -19,3 +19,7 @@ Das Projekt bewertet **nicht** ob an der Position ein gültiger kostenloser Park
 - Meldungen im Backend speichern
 - gemeldete Standorte auf der Karte anzeigen
 - nahe Meldungen zu Clustern zusammenfassen
+
+## Grundgerüst lokal starten
+
+Die Bedingungen und Startbefehle für Android-App, Backend und SQLite stehen in der [Startanleitung zu Ticket01](Docs/TicketDocumentary/Ticket01_Startanleitung.md).
