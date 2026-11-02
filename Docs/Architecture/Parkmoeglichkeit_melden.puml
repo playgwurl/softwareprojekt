@@ -1,5 +1,5 @@
 @startuml
-title Parkmöglichkeit melden (FA-03 bis FA-08, FA-10)
+title Parkmöglichkeit melden (FA-03 bis FA-08, FA-10, FA-11)
 
 actor Nutzer
 participant "Android-App" as App
@@ -23,7 +23,7 @@ else Berechtigung vorhanden
         Standort --> App: Koordinaten
         App -> App: Meldungs-ID erzeugen
         App --> Nutzer: Übertragung anzeigen
-        App -> API: Meldungs-ID und Koordinaten senden (HTTPS)
+        App -> API: Installations-ID, Meldungs-ID und Koordinaten senden (HTTPS)
         API -> Logik: Meldung prüfen
 
         alt Ungültige Daten
@@ -35,14 +35,23 @@ else Berechtigung vorhanden
             DB --> Logik: Suchergebnis
             alt Meldungs-ID bereits vorhanden
                 Logik --> API: Bereits verarbeitet
+                API --> App: Bereits verarbeitet
+                App --> Nutzer: Erfolg anzeigen
             else Neue Meldungs-ID
-                note right of Logik: Regel für redundante Meldungen in der Nähe (FA-11) noch offen
-                Logik -> DB: ID, Position und Empfangszeitpunkt speichern
-                DB --> Logik: Speicherung bestätigt
-                Logik --> API: Erfolg
+                Logik -> DB: Meldungen derselben Installations-ID abrufen
+                DB --> Logik: Positionen der bisherigen Meldungen
+                alt Meldepunkt innerhalb des Radius einer bisherigen Meldung
+                    Logik --> API: Neue Meldung ablehnen
+                    API --> App: Ablehnung
+                    App --> Nutzer: Hinweis anzeigen
+                else Kein Meldepunkt innerhalb des Radius
+                    Logik -> DB: ID, Installations-ID, Position und Empfangszeitpunkt speichern
+                    DB --> Logik: Speicherung bestätigt
+                    Logik --> API: Erfolg
+                    API --> App: Erfolgsantwort
+                    App --> Nutzer: Erfolg anzeigen
+                end
             end
-            API --> App: Erfolgsantwort
-            App --> Nutzer: Erfolg anzeigen
         end
     end
 end
