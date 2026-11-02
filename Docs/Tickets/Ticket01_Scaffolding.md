@@ -4,6 +4,7 @@
 Projektgrundgerüst für Android-App, Backend und SQLite einrichten
 
 # Produktversion
+**27a5a65**
 
 # MPM-Netzplan-Assignment
 - Vorbereitendes Ticket außerhalb der Vorgänge A–K; schafft die Grundlage für **B** (Backend/SQLite) und **C** (Android-App).
@@ -33,3 +34,4 @@ Projektgrundgerüst für Android-App, Backend und SQLite einrichten
 
 # Zusammenfassung
 
+Das startbare Grundgerüst aus Kotlin-/Compose-App, ASP.NET-Core-Backend und SQLite wurde eingerichtet. Backend-Build und Datenbank-Neustart, Android-Debug-Build und Emulatorstart sowie die Erreichbarkeit des Backends aus dem Emulator wurden erfolgreich geprüft; Startbefehle und Testergebnisse sind dokumentiert. Fachfunktionen folgen in späteren Tickets.

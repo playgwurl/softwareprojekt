@@ -1,0 +1,4 @@
+# Generated .NET build output
+**/bin/
+**/obj/
+Backend/data/
