@@ -4,7 +4,8 @@ Diese Doku hält fest, welche Anforderungen und Schnittstellen während der
 Bearbeitung abgestimmt wurden. Bearbeitet wird
 [Ticket02](../Tickets/Ticket02_Anforderungen_und_Schnittstellen.md).
 
-Stand: 04.11.2026. Die Bearbeitung ist noch nicht abgeschlossen.
+Stand: 04.11.2026. Die Schnittstellenkonzeption ist dokumentiert;
+offene Umsetzungsentscheidungen sind den nachfolgenden Tickets zugeordnet.
 
 ## Ausgangslage
 
@@ -32,9 +33,11 @@ und das [Ablaufdiagramm zum Melden](../Architecture/Parkmoeglichkeit_melden.puml
 | Datenformate abgestimmt | Beide IDs sind zufällig erzeugte UUIDs. Koordinaten sind JSON-Zahlen mit geografischen Wertebereichen. Das Backend erzeugt den Zeitstempel in UTC. |
 | Erfolgsfälle abgestimmt | Eine neue Speicherung und die erneute Übertragung einer bereits gespeicherten Meldung führen in der App zu einer Erfolgsanzeige. Beim erneuten Senden entsteht kein weiterer Datensatz. |
 | Fehlerantworten abgestimmt | Ungültige Eingaben: `400`; Standort außerhalb Magdeburgs: `422`; Radius- oder ID-Konflikt: `409`; interner Speicherfehler: `500`. |
+| JSON-Fehlerstruktur festgelegt | Fehlerantworten enthalten die Zeichenketten `fehlercode` und `nachricht`; feste Fehlercodes unterscheiden insbesondere die beiden `409`-Fälle. |
 | Abruf für die Karte abgestimmt | `GET /api/meldungen` liefert eine JSON-Liste mit Meldungs-ID, Koordinaten und Zeitstempel ohne Installations-ID. Ohne Meldungen wird `[]` geliefert. |
 | Räumlichen Gültigkeitsbereich abgestimmt | Meldungen sind nur im Gebiet der offiziellen Stadtgrenze Magdeburgs einschließlich aller Stadtteile zulässig. Das Backend prüft den Standort. |
-| Schnittstellendokumentation begonnen | Ablauf, Daten, Zuständigkeiten und offene Punkte sind in dieser Datei festgehalten. Konkrete API-Verträge sind noch abzustimmen. |
+| Anforderungen abgeglichen | FA-06 beschreibt nun ausdrücklich die offizielle Stadtgrenze einschließlich aller Stadtteile. Das Meldediagramm berücksichtigt diese Prüfung bereits. |
+| Schnittstellendokumentation abgeschlossen | Sende- und Abrufvertrag, Erfolgs- und Fehlerantworten sowie Zuständigkeiten sind beschrieben. Offene Umsetzungsentscheidungen bleiben nachvollziehbar zugeordnet. |
 
 ## Bisherige Festlegungen
 
@@ -161,8 +164,34 @@ werden nicht als erfolgreiche Speicherung bestätigt. Ein erneuter Versuch
 verwendet dieselben IDs und Koordinaten, damit eine eventuell bereits erfolgte
 Speicherung nicht zu einem Duplikat führt.
 
-Die genaue JSON-Struktur der Fehlerantworten einschließlich unterscheidbarer
-Fehlercodes für die beiden `409`-Fälle ist noch festzulegen.
+### Einheitliche JSON-Fehlerstruktur
+
+Die beschriebenen Backend-Fehlerantworten enthalten ein JSON-Objekt
+(`Content-Type: application/json`) mit zwei Pflichtfeldern vom Typ Zeichenkette:
+
+- `fehlercode`: feste maschinenlesbare Kennung, anhand derer die App den Fehler unterscheidet.
+- `nachricht`: verständliche Erklärung des Fehlers.
+
+Der HTTP-Status wird als Status der HTTP-Antwort übertragen und nicht zusätzlich
+im JSON wiederholt. Beispiel für `422 Unprocessable Content`:
+
+```json
+{
+  "fehlercode": "AUSSERHALB_STADTGEBIET",
+  "nachricht": "Meldungen sind nur innerhalb von Magdeburg möglich."
+}
+```
+
+| HTTP-Status | `fehlercode` | `nachricht` |
+|---|---|---|
+| `400` | `UNGUELTIGE_DATEN` | Die Meldung enthält fehlende oder ungültige Angaben. |
+| `422` | `AUSSERHALB_STADTGEBIET` | Meldungen sind nur innerhalb von Magdeburg möglich. |
+| `409` | `MELDUNG_IN_DER_NAEHE` | Von dieser App-Installation wurde hier bereits eine Parkmöglichkeit gemeldet. |
+| `409` | `MELDUNGS_ID_KONFLIKT` | Diese Meldungs-ID wurde bereits mit anderen Daten verwendet. |
+| `500` | `INTERNER_FEHLER` | Die Anfrage konnte wegen eines internen Fehlers nicht abgeschlossen werden. |
+
+Die App wertet den festen Fehlercode aus; sie muss den Nachrichtentext nicht
+vergleichen. Interne technische Details werden nicht in der Nachricht ausgegeben.
 
 Fehlende Standortberechtigung und ein nicht verfügbarer Standort werden in der
 App behandelt; es wird kein Request gesendet. Bei fehlender Verbindung oder
@@ -226,17 +255,18 @@ Das Backend prüft die übermittelten Koordinaten gegen den Grenzverlauf.
 Liegt der Standort außerhalb, wird die Meldung nicht gespeichert. Die App
 zeigt einen Hinweis an, beispielsweise: „Meldungen sind nur innerhalb von
 Magdeburg möglich.“ Der HTTP-Status ist `422 Unprocessable Content`;
-die genaue JSON-Fehlerantwort ist noch festzulegen.
+die JSON-Fehlerantwort verwendet `AUSSERHALB_STADTGEBIET` gemäß der obigen Fehlerstruktur.
 
 Diese Festlegung ergänzt die bisherige Koordinatenprüfung aus FA-06.
-Das Meldediagramm berücksichtigt die Stadtgebietsprüfung; der Abgleich mit dem
-Anforderungskatalog steht noch aus.
+FA-06 im Anforderungskatalog und das Meldediagramm berücksichtigen die
+Stadtgebietsprüfung. Die fachliche Regel ist damit in allen drei Dokumenten enthalten.
 Die offizielle Datenquelle, der Datenstand des Grenzverlaufs sowie die Behandlung
 von Punkten exakt auf der Grenze werden noch festgelegt.
 
 ## Prüfungen laut Anforderungskatalog
 
-- **FA-06:** Unvollständige Daten und ungültige Koordinaten werden abgelehnt.
+- **FA-06:** Unvollständige Daten, ungültige Koordinaten und Standorte außerhalb
+  der offiziellen Stadtgrenze Magdeburgs werden abgelehnt und nicht gespeichert.
 - **FA-08:** Pro Meldungs-ID wird höchstens ein Datensatz gespeichert. Eine erneute
   Übertragung eines bereits gespeicherten Vorgangs wird als bereits verarbeitet bestätigt.
 - **FA-11:** Bei einer neuen Meldungs-ID prüft das Backend, ob bereits eine Meldung
@@ -254,11 +284,8 @@ von Punkten exakt auf der Grenze werden noch festgelegt.
 
 ## Offene Schritte und Entscheidungen
 
-- Stadtgrenzenprüfung mit FA-06 und dem Ablaufdiagramm abgleichen. Offizielle
-  Grenzdatenquelle und Datenstand sowie Verhalten exakt auf der Grenze festlegen;
-  technische Umsetzung der Prüfung in Ticket 05.
-- JSON-Struktur und unterscheidbare Fehlercodes der Fehlerantworten festlegen;
-  Umsetzung in Tickets 05 und 09.
+- Offizielle Grenzdatenquelle und Datenstand sowie Verhalten exakt auf der
+  Grenze vor der technischen Umsetzung der Stadtgrenzenprüfung in Ticket 05 festlegen.
 - Datenbankschema und technische Absicherung der Eindeutigkeit (Ticket 03).
 - Größe des Radius gegen wiederholte Meldungen (Ticket 10).
 - Unterstützte Android-Versionen und Testgeräte (Tickets 04 und 15).
@@ -279,7 +306,7 @@ Diese Prüffälle sind bisher geplant, noch nicht durchgeführt:
   je Meldung und ohne Installations-ID; ohne Meldungen wird `[]` geliefert.
 - Ein Abruffehler führt zu einem Hinweis und lässt die Karte bedienbar.
 
-## Bisheriges Ergebnis
+## Ergebnis
 
 Der fachliche Meldeablauf und die benötigten Daten sind beschrieben. Die App
 verwendet den aktuellen Standort; beim erneuten Senden bleiben die Daten desselben
@@ -287,6 +314,6 @@ Meldevorgangs unverändert. Endpunkt und Pflichtfelder zum Senden sind festgeleg
 Datenformate und geografische Wertebereiche sind ebenfalls festgelegt.
 Erfolgsantworten und HTTP-Statuscodes der Fehlerfälle sind dokumentiert.
 Der Abrufvertrag für die Karte ist beschrieben; Umsetzung erfolgt in Ticket 06.
-Grenzdetails und JSON-Fehlerstruktur sind noch
-abzustimmen. Es wurde im Rahmen von Ticket02 bisher kein Anwendungscode
+Die JSON-Fehlerstruktur und die Fehlercodes sind festgelegt; Grenzdetails sind
+noch abzustimmen. Es wurde im Rahmen von Ticket02 bisher kein Anwendungscode
 implementiert und kein Laufzeittest durchgeführt.
