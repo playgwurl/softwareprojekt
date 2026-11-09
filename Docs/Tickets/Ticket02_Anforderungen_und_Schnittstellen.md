@@ -5,6 +5,9 @@ Anforderungen und Schnittstellen für die Umsetzung abstimmen
 
 # Produktversion
 
+- Dokumentationsstand: 04.11.2026, Branch `Konzept_Ticket02`.
+- Git-Ausgangsstand dieses Abschlussabgleichs: `8cade21`; die Abschlussänderungen sind darin noch nicht enthalten.
+
 # MPM-Netzplan-Assignment
 - **A:** Anforderungen und technisches Konzept abstimmen.
 
@@ -25,7 +28,32 @@ Anforderungen und Schnittstellen für die Umsetzung abstimmen
 - Die Dokumentation stimmt mit dem Anforderungskatalog und dem Architekturdiagramm überein.
 
 # Beobachtetes Verhalten
-- Den aktuellen Stand der Schnittstellen und offenen Entscheidungen beim Start anhand der eingetragenen Produktversion erfassen.
+
+- Beim Abschlussabgleich waren Request, Response, Pflichtfelder, Datenformate,
+  Erfolgs- und Fehlerfälle sowie Zuständigkeiten in der Schnittstellendokumentation beschrieben.
+- FA-06 enthielt bisher nur die Prüfung vollständiger Daten und gültiger Koordinaten.
+  Die abgestimmte Beschränkung auf die offizielle Stadtgrenze wurde nun ergänzt.
+- Es wurden keine fachlichen API-Endpunkte implementiert oder Laufzeittests durchgeführt.
 
 # Zusammenfassung
+
+Die Konzeption ist in [Ticket02 – Anforderungen und Schnittstellen](../TicketDocumentary/Ticket02_Schnittstellen.md) dokumentiert:
+
+- `POST /api/meldungen` erhält Meldungs-ID, Installations-ID und Koordinaten.
+  Das Backend prüft die Angaben und ergänzt den UTC-Zeitstempel.
+- Neue Speicherung wird mit `201 Created`, erneutes Senden desselben bereits
+  gespeicherten Inhalts mit `200 OK` bestätigt. Dabei entsteht kein weiterer Datensatz.
+- Fehlerantworten verwenden die einheitlichen JSON-Felder `fehlercode` und
+  `nachricht` mit den vereinbarten Statuscodes `400`, `422`, `409` und `500`.
+- `GET /api/meldungen` liefert Meldungs-ID, Koordinaten und Zeitstempel, jedoch
+  keine Installations-ID. Ohne Meldungen wird `200 OK` mit `[]` geliefert.
+- Nur das Backend greift auf SQLite zu. Benutzerprofile sind nicht erforderlich.
+- FA-06, Schnittstellendokumentation und Meldediagramm enthalten dieselbe
+  Stadtgebietsregel: offizielle Stadtgrenze Magdeburgs einschließlich aller Stadtteile.
+
+Offene Entscheidungen bleiben zugeordnet: Grenzdatenquelle, Datenstand und
+Grenzpunkte zu Ticket05; Sperrradius zu Ticket10; Android-Versionen und Testgeräte
+zu Tickets04/15. Datenbankschema, Fehlerdarstellung und Hotspot-Regel werden in
+Tickets03, 13 und 11 konkretisiert. Die technische Umsetzung und die vorgemerkten
+Laufzeitprüfungen erfolgen in den jeweiligen Folgetickets.
 

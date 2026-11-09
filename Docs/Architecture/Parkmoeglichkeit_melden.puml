@@ -23,8 +23,8 @@ else Berechtigung vorhanden
         Standort --> App: Koordinaten
         App -> App: Meldungs-ID erzeugen
         App --> Nutzer: Übertragung anzeigen
-        App -> API: Installations-ID, Meldungs-ID und Koordinaten senden (HTTPS)
-        API -> Logik: Meldung prüfen
+        App -> API: POST /api/meldungen (HTTPS)\nInstallations-ID, Meldungs-ID und Koordinaten
+        API -> Logik: Pflichtfelder, UUIDs, Koordinaten\nund Lage im Stadtgebiet Magdeburg prüfen
 
         alt Ungültige Daten
             Logik --> API: Ablehnung
@@ -35,7 +35,7 @@ else Berechtigung vorhanden
             DB --> Logik: Suchergebnis
             alt Meldungs-ID bereits vorhanden
                 Logik --> API: Bereits verarbeitet
-                API --> App: Bereits verarbeitet
+                API --> App: HTTP 200 OK: bereits_gespeichert\nMeldungs-ID und ursprünglicher Zeitstempel
                 App --> Nutzer: Erfolg anzeigen
             else Neue Meldungs-ID
                 Logik -> DB: Meldungen derselben Installations-ID abrufen
@@ -48,7 +48,7 @@ else Berechtigung vorhanden
                     Logik -> DB: ID, Installations-ID, Position und Empfangszeitpunkt speichern
                     DB --> Logik: Speicherung bestätigt
                     Logik --> API: Erfolg
-                    API --> App: Erfolgsantwort
+                    API --> App: HTTP 201 Created: gespeichert\nMeldungs-ID und Zeitstempel
                     App --> Nutzer: Erfolg anzeigen
                 end
             end
