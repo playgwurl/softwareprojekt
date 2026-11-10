@@ -1,4 +1,6 @@
 package com.example.freeparkmd
+// Karte aufrufen:
+import com.example.freeparkmd.app.ui.theme.MapScreen
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -13,18 +15,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.freeparkmd.ui.theme.FreeparkMDTheme
 
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             FreeparkMDTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                MapScreen()
             }
         }
     }
