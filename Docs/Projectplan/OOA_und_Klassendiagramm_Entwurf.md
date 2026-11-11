@@ -1,0 +1,10 @@
+# Objektorientierte Analyse als Grundlage der Klassendiagramme
+## Fachliche Begriffe und Regeln (OOA)
+
+| Begriff | Definition |
+|---|---|
+| Meldung | Ein einzelner gemeldeter Meldepunkt. Für ihn sind Meldungs-ID, Installations-ID, Breitengrad, Längengrad und ein vom Backend ergänzter Zeitstempel vorgesehen. Gültige Meldungen bleiben zentral gespeichert und sind gemeinschaftlich abrufbar/einsehbar. |
+| Installations-ID | Dauerhaft lokal gespeicherte Kennung einer App-Installation. Sie dient der Begrenzung wiederholter Meldungen; es gibt kein Benutzerprofil. |
+| Hotspot | Darstellung einer Häufung räumlich naher Meldungen. Die einzelnen Meldungen bleiben als eigene Objekte auffindbar. Ein Hotspot behauptet weder freie Stellplätze noch eine geprüfte Parkberechtigung. |
+
+**Zwei Radiusregeln sind auseinanderzuhalten:** FA-11 begrenzt neue Meldepunkte *derselben Installation*. FA-09 gruppiert räumlich nahe Meldungen *aller Installationen* zur Hotspot-Darstellung. Die konkreten Radien werden noch festgelegt und sollen später anpassbar sein. Eine bloße Überschneidung zweier Kreise führt nach FA-11 nicht zur Ablehnung; entscheidend ist der Abstand der Meldepunkte.

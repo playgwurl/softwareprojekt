@@ -1,5 +1,5 @@
 @startuml
-title Nahe Meldungen als Hotspots darstellen (FA-09)
+title Nahe Meldungen als Hotspots darstellen (FA-09, Entwurf: App-Variante)
 
 actor Nutzer
 participant "Android-App" as App
@@ -20,7 +20,7 @@ App -> Hotspots: Meldungen für Kartenansicht aufbereiten
 Hotspots -> Hotspots: Räumlich nahe Meldungen gruppieren
 
 alt Einzelne Meldung
-    Hotspts --> App: Einzelnen Marker bereitstellen
+    Hotspots --> App: Einzelnen Marker bereitstellen
 else Mehrere nahe Meldungen
     Hotspots --> App: Hotspot mit Anzahl der Meldungen bereitstellen
 end
@@ -29,7 +29,7 @@ App --> Nutzer: Marker und Hotspots auf Karte anzeigen
 
 note over App, Hotspots
   Entwurf: Gruppierung in der Android-App.
-  Ort und genaue Regel werden in Ticket11 festgelegt.
+  Ort und genaue Regel werden im Projektverluf geanauer festgelegt.
   Hotspots zeigen Nutzermeldungen, keine bestätigten freien Plätze.
 end note
 

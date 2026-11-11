@@ -42,9 +42,7 @@ App --> Nutzer: Rückmeldung anzeigen
 
 note over App, API
   Beim erneuten Senden bleiben IDs und Koordinaten unverändert.
-  Beide Erfolgsfälle führen zur Erfolgsanzeige in der App.
-  Eingabe- und Stadtgebietsprüfung: siehe Parkmoeglichkeit_melden.puml.
-  Antwortfelder: siehe Ticket02_Schnittstellen.md.
+  Beide Erfolgsfälle führen zur Erfolgsanzeige in App
 end note
 
 @enduml

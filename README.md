@@ -4,6 +4,12 @@ Android-App zur gemeinschaftlichen Erfassung und Anzeige kostenloser
 Parkmöglichkeiten in Magdeburg.
 
 Das Projekt bewertet **nicht** ob an der Position ein gültiger kostenloser Parkplatz existiert. Es soll ein crowdwork Projekt sein an dem jeder mit bestem gewissen mitarbeitet.
+# Termine
+- 18.11.2026 **Abgabe Meilenstein 2**
+- 15.12.2026 Fertig mit dem Projekt
+- 16.12.2026 **Abgabe Meilenstein 3**
+- 22.12.2026 Präsentation MUSS fertig sein
+- 23.12.2026 **Präsentations termin** 
 
 ## Team
 
