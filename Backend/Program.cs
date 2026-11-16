@@ -1,24 +1,10 @@
-using Microsoft.Data.Sqlite;
+using Freepark.Api.Storage;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// SQLite-Datei liegt im data-Ordner des Backends und bleibt nach Neustarts erhalten. --> Persistenz
-var databasePath = Path.Combine(
-    builder.Environment.ContentRootPath, "data", "freepark.db");
-Directory.CreateDirectory(Path.GetDirectoryName(databasePath)!);
+var database = new SqliteDatabase(builder.Configuration, builder.Environment);
 
-// ReadWriteCreate öffnet eine vorhandene Datei oder legt sie beim ersten Start an.
-var connectionString = new SqliteConnectionStringBuilder
-{
-    DataSource = databasePath,
-    Mode = SqliteOpenMode.ReadWriteCreate
-}.ToString();
-
-// Zum Start wird nur geprüft, ob die Datenbank geöffnet werden kann.
-using (var connection = new SqliteConnection(connectionString))
-{
-    connection.Open();
-}
+database.Initialize();
 
 var app = builder.Build();
 
