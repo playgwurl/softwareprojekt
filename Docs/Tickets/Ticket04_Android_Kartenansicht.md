@@ -36,5 +36,5 @@ MapLibre Native `13.7.1` wurde eingebunden und der Internetzugriff im Android-Ma
 
 Ein zunächst verwendeter lokaler OSM-Rasterstil führte laut Nutzerinnenrückmeldung zu HTTP 403. Nach Wechsel auf OpenFreeMap war das Problem erledigt; die genaue frühere Ursache wurde nicht abschließend nachgewiesen. Der Meldebutton liegt über der Karte und gibt vorerst nur einen Hinweis aus. Standortermittlung und Senden folgen in Ticket07; die Kartenkomponente benötigt keinen Backend- oder Meldungszugriff.
 
-Kartenanzeige, Bedienung und Buttonreaktion wurden durch die Nutzerin im verwendeten Emulator erfolgreich erprobt. Ein eigenes Buildprotokoll des Assistenten liegt nicht vor. Die Änderungen wurden mit Commit `9c0a581` gespeichert und auf `ticket04-MdMap` gepusht; ein Merge ist hiermit nicht bestätigt.
+Kartenanzeige, Bedienung und Buttonreaktion wurden durch die Nutzerin im verwendeten Emulator erfolgreich erprobt. Ein eigenes Buildprotokoll des Assistenten liegt nicht vor. Die Änderungen wurden mit Commit `9c0a581` gespeichert und auf `ticket04-MdMap` gepusht; Ticket04 wurde anschließend über Pull Request #22 in `main` gemergt.
 
