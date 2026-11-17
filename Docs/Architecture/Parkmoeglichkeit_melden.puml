@@ -6,6 +6,7 @@ participant "Android-App" as App
 participant "Standortdienst" as Standort
 participant "Backend-API" as API
 participant "Meldungslogik" as Logik
+participant "Datenzugriff" as Zugriff
 database "SQLite" as DB
 
 Nutzer -> App: Meldebutton drücken
@@ -16,39 +17,45 @@ alt Berechtigung verweigert
     App --> Nutzer: Hinweis anzeigen
 else Berechtigung vorhanden
     App -> Standort: Position einmalig ermitteln
-    alt Positon nicht ermittelbar
+    alt Position nicht ermittelbar
         Standort --> App: Position nicht verfügbar
         App --> Nutzer: Hinweis anzeigen
     else Position verfügbar
         Standort --> App: Koordinaten
         App -> App: Meldungs-ID erzeugen
         App --> Nutzer: Übertragung anzeigen
-        App -> API: Installations-ID, Meldungs-ID und Koordinaten senden (HTTPS)
-        API -> Logik: Meldung prüfen
+        App -> API: POST /api/meldungen (HTTPS)\nInstallations-ID, Meldungs-ID und Koordinaten
+        API -> Logik: Pflichtfelder, UUIDs, Koordinaten\nund Lage im Stadtgebiet Magdeburg prüfen
 
         alt Ungültige Daten
             Logik --> API: Ablehnung
             API --> App: Fehlerantwort
             App --> Nutzer: Fehler anzeigen
         else Gültige Daten
-            Logik -> DB: Meldungs-ID suchen
-            DB --> Logik: Suchergebnis
+            Logik -> Zugriff: Meldungs-ID nachschlagen
+            Zugriff -> DB: Meldungs-ID suchen
+            DB --> Zugriff: Suchergebnis
+            Zugriff --> Logik: Suchergebnis
             alt Meldungs-ID bereits vorhanden
                 Logik --> API: Bereits verarbeitet
-                API --> App: Bereits verarbeitet
+                API --> App: HTTP 200 OK: bereits_gespeichert\nMeldungs-ID und ursprünglicher Zeitstempel
                 App --> Nutzer: Erfolg anzeigen
             else Neue Meldungs-ID
-                Logik -> DB: Meldungen derselben Installations-ID abrufen
-                DB --> Logik: Positionen der bisherigen Meldungen
+                Logik -> Zugriff: Meldungen derselben Installations-ID abrufen
+                Zugriff -> DB: Meldungen suchen
+                DB --> Zugriff: Positionen der bisherigen Meldungen
+                Zugriff --> Logik: Positionen der bisherigen Meldungen
                 alt Meldepunkt innerhalb des Radius einer bisherigen Meldung
                     Logik --> API: Neue Meldung ablehnen
                     API --> App: Ablehnung
                     App --> Nutzer: Hinweis anzeigen
                 else Kein Meldepunkt innerhalb des Radius
-                    Logik -> DB: ID, Installations-ID, Position und Empfangszeitpunkt speichern
-                    DB --> Logik: Speicherung bestätigt
+                    Logik -> Zugriff: Neue Meldung mit Zeitstempel speichern
+                    Zugriff -> DB: ID, Installations-ID, Position und Zeitstempel speichern
+                    DB --> Zugriff: Speicherung bestätigt
+                    Zugriff --> Logik: Speicherung bestätigt
                     Logik --> API: Erfolg
-                    API --> App: Erfolgsantwort
+                    API --> App: HTTP 201 Created: gespeichert\nMeldungs-ID und Zeitstempel
                     App --> Nutzer: Erfolg anzeigen
                 end
             end

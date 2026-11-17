@@ -9,7 +9,7 @@ participant "Datenzugriff" as Zugriff
 database "SQLite" as DB
 
 Nutzer -> App: Meldung absenden oder erneut versuchen
-App -> API: Installations-ID, Meldungs-ID und Koordinaten senden
+App -> API: POST /api/meldungen\nInstallations-ID, Meldungs-ID und Koordinaten
 API -> Logik: Meldung prüfen
 
 Logik -> Zugriff: Meldungs-ID nachschlagen
@@ -18,7 +18,7 @@ DB --> Zugriff: Ergebnis
 Zugriff --> Logik: Ergebnis
 
 alt Meldungs-ID bereits vorhanden
-    Logik --> API: Bereits verarbeitet
+    Logik --> API: Bereits verarbeitet\nUrsprünglichen Zeitstempel beibehalten
 else Neue Meldungs-ID
     Logik -> Zugriff: Meldungen derselben Installations-ID abrufen
     Zugriff -> DB: Meldungen suchen
@@ -37,7 +37,12 @@ else Neue Meldungs-ID
     end
 end
 
-API --> App: Ergebnis der Prüfung
+API --> App: Ergebnis der Prüfung\nNeu gespeichert: HTTP 201, gespeichert\nBereits gespeichert: HTTP 200, bereits_gespeichert\nErfolg enthält Meldungs-ID und Zeitstempel
 App --> Nutzer: Rückmeldung anzeigen
+
+note over App, API
+  Beim erneuten Senden bleiben IDs und Koordinaten unverändert.
+  Beide Erfolgsfälle führen zur Erfolgsanzeige in App
+end note
 
 @enduml

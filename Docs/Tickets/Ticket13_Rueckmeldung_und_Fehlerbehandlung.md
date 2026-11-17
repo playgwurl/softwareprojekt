@@ -22,7 +22,8 @@
 # Erwartetes Verhalten
 - Die App zeigt während einer Meldung einen laufenden Zustand und nach bestätigter Speicherung einen Erfolg an.
 - Bei Standort-, Berechtigungs-, Netzwerk- oder Serverfehler erscheint eine verständliche Rückmeldung; die App stürzt nicht ab und die Karte bleibt nutzbar.
-- Nach Behebung eines Fehlers kann der Nutzer ohne Neustart erneut versuchen. Ein Retry desselben Meldevorgangs behält ID und Inhalt bei.
+- Nach Behebung eines Standort-, Berechtigungs-, Netzwerk- oder Serverfehlers kann der Nutzer ohne App-Neustart erneut versuchen. Bei einem unklaren Übertragungsergebnis bleibt der Request desselben Meldevorgangs einschließlich Meldungs-ID und Inhalt unverändert, damit keine zweite Meldung entsteht.
+- Fachliche Ablehnungen (etwa außerhalb des Stadtgebiets oder innerhalb des Sperrradius) werden als solche angezeigt. Ein unveränderter Retry derselben abgelehnten Meldung wird nicht als Lösung angeboten; ein korrigierter Standort ist ein neuer Meldevorgang mit neuer Meldungs-ID.
 - Die genannten Fehlerpfade sind auf einem Emulator oder Testgerät reproduzierbar geprüft.
 
 # Beobachtetes Verhalten
