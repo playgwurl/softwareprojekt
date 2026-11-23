@@ -112,4 +112,36 @@ public sealed class MeldungRepository
         }
         return meldungen; // Gibt alle Meldungen der Installation zurück, sortiert nach Zeitstempel und Meldungs-ID.
     }
+
+
+    // Liest Berichte von allen Installationen für Ticket06
+    public List<Meldung> GetAll()
+    {
+        // Lädt alle gespeicherten Meldungen aus der Datenbank und gibt sie als Liste zurück.
+        using var connection = database.CreateConnection();
+        connection.Open();
+
+        var meldungen = new List<Meldung>();
+
+        using var command = connection.CreateCommand();
+
+        command.CommandText = """
+            SELECT meldung_id, installation_id, breitengrad, laengengrad, zeitstempel
+            FROM meldungen
+            ORDER BY zeitstempel, meldung_id;
+            """;
+
+        using var reader = command.ExecuteReader();
+        // Liest jede Zeile und fügt sie als Meldung zur Liste hinzu.
+        while (reader.Read())
+        {
+            meldungen.Add(new Meldung(
+                Guid.Parse(reader.GetString(0)),
+                Guid.Parse(reader.GetString(1)),
+                reader.GetDouble(2),
+                reader.GetDouble(3),
+                DateTime.Parse(reader.GetString(4), CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind)));
+        }
+        return meldungen; // Gibt alle Meldungen zurück, sortiert nach Zeitstempel und Meldungs-ID. 
+    }
 }
