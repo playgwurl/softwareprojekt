@@ -5,7 +5,8 @@ Reference to [Ticket06](../Tickets/Ticket06_API_Meldungen_abrufen.md).
 | Prüfung | Erwartetes Ergebnis | Stand |
 |---|---|---|
 | Solution bauen | `dotnet build .\Freepark.sln` endet ohne Fehler oder Warnungen. | Bestätigt: Build erfolgreich, 0 Warnungen und 0 Fehler. |
-| Tests ausführen | `dotnet test .\Freepark.Api.Tests\Freepark.Api.Tests.csproj` führt die bestehenden und neuen Tests erfolgreich aus. | Bestätigt: 12 Tests bestanden, 0 fehlgeschlagen. |
+| Tests vor der Zusammenführung ausführen | `dotnet test .\Freepark.Api.Tests\Freepark.Api.Tests.csproj` führt die bestehenden und neuen Tests erfolgreich aus. | Bestätigt: 12 Tests bestanden, 0 fehlgeschlagen. |
+| Tests nach Zusammenführung mit Ticket05 | Der Solution-Build und alle Tests sind nach der Konfliktlösung erfolgreich. | Bestätigt: Build erfolgreich; 46 Tests bestanden, 0 fehlgeschlagen. |
 | Leere Datenbank über das Repository abrufen | `GetAll()` gibt eine leere Liste zurück. | Bestätigt durch `Get_all_returns_an_empty_list_when_there_are_no_reports`. |
 | Meldungen verschiedener Installationen über das Repository abrufen | `GetAll()` gibt die gespeicherten Meldungen beider Installationen zurück. | Bestätigt durch `Get_all_returns_reports_from_different_installations`. |
 | Leere Datenbank über die API abrufen | `GET /api/meldungen` liefert `200 OK` und `[]`. | Bestätigt durch `Get_returns_an_empty_list_when_database_is_empty` und einen manuellen HTTP-Abruf. |

@@ -6,7 +6,7 @@ Gespeicherte Parkplatzmeldungen über die API bereitstellen
 
 # Produktversion
 
-[fa9548a](https://github.com/playgwurl/softwareprojekt/commit/fa9548a)
+[f9cc4ac](https://github.com/playgwurl/softwareprojekt/commit/f9cc4ac99aec4162123d95f56d2ed82edd83efc8)
 
 # MPM-Netzplan-Assignment
 
@@ -45,7 +45,6 @@ Gespeicherte Parkplatzmeldungen über die API bereitstellen
   `200 OK` mit `[]`. Bei einem Fehler beim Abruf wird eine definierte
   `500`-Fehlerantwort zurückgegeben. Neue Meldungen erscheinen beim
   nächsten Abruf.
-
 - Der Solution-Build war erfolgreich. Alle 12 automatisierten Tests
   waren erfolgreich, darunter sechs neue Repository- und API-Tests
   für Ticket06. Ein manueller Abruf mit einer leeren temporären

@@ -21,10 +21,11 @@ Die einzelnen Prüffälle stehen in [Ticket06 – Tests](Ticket06_Tests.md).
 | Leere Datenbank berücksichtigt | Wenn keine Meldungen vorhanden sind, gibt der Endpunkt `200 OK` und eine leere JSON-Liste zurück. |
 | Fehlerbehandlung ergänzt | Ein Fehler beim Abruf wird im Backend protokolliert. Der Endpunkt gibt eine JSON-Fehlerantwort mit HTTP-Status `500` zurück. |
 | Test-Host eingerichtet | Die HTTP-Tests starten das Backend mit einer eigenen temporären SQLite-Datenbank. Testmeldungen werden über das Repository gespeichert. |
-| Repository- und API-Tests ergänzt und ausgeführt | Sechs neue Tests prüfen den Abruf, die Antwortfelder, eine neu gespeicherte Meldung und die Fehlerantwort. Alle 12 Tests einschließlich der bestehenden Ticket03-Tests waren erfolgreich. |
+| Repository- und API-Tests ergänzt und ausgeführt | Sechs neue Tests prüfen den Abruf, die Antwortfelder, eine neu gespeicherte Meldung und die Fehlerantwort. Vor der Zusammenführung mit Ticket05 waren alle 12 Tests einschließlich der bestehenden Ticket03-Tests erfolgreich. |
 | Backend und Abruf-Endpunkt geprüft | Das Backend wurde mit einer leeren temporären Datenbank gestartet. Ein manueller HTTP-Abruf von `/api/meldungen` lieferte `200 OK` und `[]`. |
 | Solution-Build geprüft | `dotnet build .\Freepark.sln` war erfolgreich, ohne Warnungen oder Fehler. |
+| Ticket05 mit Ticket06 zusammengeführt | Der Konflikt in `Program.cs` wurde auf dem Ticket06-Branch gelöst. Der Solution-Build und alle 46 Tests waren danach erfolgreich. |
 
 ## Ergebnis
 
-Der Abruf-Endpunkt für Meldungen ist implementiert. Gespeicherte Meldungen können ohne eigene Meldung abgerufen werden. Die Antwort enthält die Meldungs-ID, Koordinaten und den Zeitstempel, aber keine Installations-ID. Bei einer leeren Datenbank wird eine leere Liste zurückgegeben. Fehler beim Abruf werden protokolliert und als Fehlerantwort zurückgegeben. Der Build und alle 12 automatisierten Tests waren erfolgreich. Der manuelle Abruf mit einer leeren Testdatenbank lieferte ebenfalls das erwartete Ergebnis. Die einzelnen Prüfergebnisse stehen in [Ticket06 – Tests](Ticket06_Tests.md).
+Der Abruf-Endpunkt für Meldungen ist implementiert. Gespeicherte Meldungen können ohne eigene Meldung abgerufen werden. Die Antwort enthält die Meldungs-ID, Koordinaten und den Zeitstempel, aber keine Installations-ID. Bei einer leeren Datenbank wird eine leere Liste zurückgegeben. Fehler beim Abruf werden protokolliert und als Fehlerantwort zurückgegeben. Der Build und alle 46 automatisierten Tests waren nach der Zusammenführung mit Ticket05 erfolgreich. Der manuelle Abruf mit einer leeren Testdatenbank lieferte ebenfalls das erwartete Ergebnis. Die einzelnen Prüfergebnisse stehen in [Ticket06 – Tests](Ticket06_Tests.md).
