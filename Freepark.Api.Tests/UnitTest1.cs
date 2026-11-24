@@ -2,6 +2,7 @@ using Freepark.Api.Storage;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Data.Sqlite;
 using System.Diagnostics;
+using System.Reflection;
 using Xunit;
 
 public sealed class MeldungRepositoryTests : IDisposable
@@ -199,4 +200,38 @@ public sealed class MeldungRepositoryTests : IDisposable
             Directory.Delete(directory, recursive: true);
         }
     }
+
+    [Fact]
+    public void Get_all_returns_an_empty_list_when_there_are_no_reports()
+    {
+        // Erstellt ein Repositpry mit einer leeren Testdatenbank.
+        var repository = CreateRepository(DatabasePath);
+
+        // Ruft alle Meldungen ab,
+        var reports = repository.GetAll();
+
+        // Prüft, ob die zurückgegebene Liste leer ist.
+        Assert.Empty(reports);
+    }
+
+    [Fact]
+    public void Get_all_returns_reports_from_different_installations()
+    {
+        // Erstellt 2 Meldungen von unterschiedlichen Installatonen.
+        var repository = CreateRepository(DatabasePath);
+        var firstId = Guid.NewGuid();
+        var secondId = Guid.NewGuid();
+
+        repository.Insert(firstId, Guid.NewGuid(), 52.12, 11.62);
+        repository.Insert(secondId, Guid.NewGuid(), 52.13, 11.63);
+
+        // Ruft alle Meldungen ohne Angabe einer Installations-ID ab.
+        var reports = repository.GetAll();
+
+        // Prüft, ob beide Meldungen zurückgegeben wurden.
+        Assert.Equal(2, reports.Count);
+        Assert.Contains(reports, report => report.MeldungId == firstId);
+        Assert.Contains(reports, report => report.MeldungId == secondId);
+    }
+
 }
