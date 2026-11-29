@@ -4,6 +4,7 @@
 Standort einmalig erfassen und über den Meldebutton senden
 
 # Produktversion
+- Android-App `1.0` (`versionCode 1`), Arbeitsbranch `Ticket07_Meldungen`, Dokumentationsstand 28.11.2026. Genaue Commit-ID des getesteten Builds nicht erfasst.
 
 # MPM-Netzplan-Assignment
 - **E:** Standorterfassung und Meldevorgang verbinden.
@@ -28,7 +29,13 @@ Standort einmalig erfassen und über den Meldebutton senden
 - Es gibt keine Hintergrundortung und keine Bewegungsprofile. Anzeige von Übertragungsstatus und Fehlern wird in Ticket13 vervollständigt.
 
 # Beobachtetes Verhalten
-- Vor Umsetzung den Stand der Standort- und Meldefunktion anhand der eingetragenen Produktversion prüfen und hier festhalten.
+- Ausgangsstand: Kartenansicht und Meldebutton waren vorhanden; Standortabfrage und API-Anbindung fehlten.
+- Aktueller Stand: Berechtigungsbehandlung, einmalige Standortabfrage mit Timeout und Qualitätsprüfung, lokal gespeicherte Installations-ID, neue Meldungs-ID pro Vorgang, Speicherung offener Meldungen und JSON-POST sind implementiert.
+- Am 28.11.2026 um 20:08:58 Uhr zeigt der Nutzerinnen-Screenshot auf Pixel 10a / Android 17 / API 37.0 „Parkmöglichkeit erfolgreich gemeldet“. IDs, konkrete HTTP-Antwort und Datenbankeintrag wurden nicht separat protokolliert.
 
 # Zusammenfassung
+- Normaler Meldeablauf implementiert und Erfolgsanzeige im Emulator bestätigt. Vollständige Testabnahme noch offen, insbesondere Fehlerfälle und unveränderte Wiederholung nach App-Neustart.
+- Lokaler Debug-Test über HTTP; späterer Betrieb über HTTPS vorgesehen. Duplikatbehandlung mit Ticket09, vollständige Fehleranzeige mit Ticket13 abstimmen.
+- Umsetzung und einfache Begriffserklärungen: [Aufbauprotokoll](../TicketDocumentary/Ticket07_Protokoll.md).
+- Nachweise und offene Prüffälle: [Testprotokoll](../TicketDocumentary/Ticket07_Tests.md).
 
