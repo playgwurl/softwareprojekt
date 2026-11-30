@@ -4,6 +4,7 @@
 Gemeinschaftliche Meldungen als Marker auf der Karte anzeigen
 
 # Produktversion
+c6a55e1
 
 # MPM-Netzplan-Assignment
 - **F:** Gemeinschaftliche Meldungen auf der Karte anzeigen.

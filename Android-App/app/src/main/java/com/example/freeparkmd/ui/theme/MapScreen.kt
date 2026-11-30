@@ -42,6 +42,19 @@ import com.example.freeparkmd.location.ParkingReportApi
 import java.util.UUID
 import com.example.freeparkmd.location.PendingReportStore
 
+
+import com.example.freeparkmd.controller.ReportController
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Surface
+
+//Maplibre-Kartenbibliothek-Improts:
+import org.maplibre.android.style.sources.GeoJsonSource
+import org.maplibre.android.style.layers.CircleLayer
+import org.maplibre.android.style.layers.PropertyFactory
+
+import com.example.freeparkmd.ui.reportsToGeoJson
+
 /*
 zeigt eine interaktive MapLibre-Karte in der App an.
 mit 'remember' behält die Compose die Ansicht von einer Android-'MapView',
@@ -62,6 +75,22 @@ fun MapScreen(modifier: Modifier = Modifier) {
 
     // Eine noch nicht bestätigte Meldung behalten:
     val reportStore = remember { PendingReportStore(context) }
+    val reportApi = remember { ParkingReportApi() }
+    val idProvider = remember { InstallationIdProvider(context) }
+    // Diese Helfer an den Controller übergeben
+    val reportController = remember(
+        reportApi,
+        locationProvider,
+        idProvider,
+        reportStore
+    ) {
+        ReportController(
+            api = reportApi,
+            locationProvider = locationProvider,
+            idProvider = idProvider,
+            reportStore = reportStore
+        )
+    }
 
     val pendingReport = remember {
         mutableStateOf<ParkingReport?>(reportStore.load())
@@ -71,8 +100,17 @@ fun MapScreen(modifier: Modifier = Modifier) {
     val isLocating = remember { mutableStateOf(false) }
     val isSending = remember { mutableStateOf(false) }
 
-    val reportApi = remember { ParkingReportApi() }
-    val idProvider = remember { InstallationIdProvider(context) }
+    // Beim Öffnen der Ansicht einmal laden.
+    LaunchedEffect(reportController) {
+        reportController.loadReports()
+    }
+
+    // Ausstehende Ergebnisse beim Entfernen der Ansicht verwerfen.
+    DisposableEffect(reportController) {
+        onDispose {
+            reportController.invalidatePendingLoad()
+        }
+    }
 
     // Hinweis anzeigen, wenn die Standortdienste ausgeschaltet sind:
     fun LocationDisabledMsg() {
@@ -187,20 +225,63 @@ fun MapScreen(modifier: Modifier = Modifier) {
         }
     }
 
+    
+    val loadedStyle = remember(context, lifecycle) {
+        mutableStateOf<Style?>(null)
+    }
+
     val mapView = remember(context, lifecycle) {
         MapLibre.getInstance(context)
         MapView(context).apply {
             onCreate(null)
             getMapAsync { map ->
-                map.setStyle("https://tiles.openfreemap.org/styles/liberty")
+                // Link lädt den Stil der Basiskarte
+                // Nach dem Laden, wird eigene Meldungsebene ergänzt.
+                map.setStyle("https://tiles.openfreemap.org/styles/liberty") { style ->
+                    // Anfangs leere Liste für Meldungspositionen anlegen.
+                    // Die Datenquelle speichert Punkte; sie zeichnet selbst nichts.
+                    val source = GeoJsonSource(
+                        "reports-source",
+                        """{"type":"FeatureCollection","features":[]}"""
+                    )
+                    style.addSource(source)
 
-                // Beim Start die Stadtansicht von Magdeburg anzeigen:
+                    // Eigene Darstellungsebene für die Meldungspositionen anlegen.
+                    val layer = CircleLayer("reports-layer", "reports-source")
+                    layer.setProperties(
+                        PropertyFactory.circleColor("#D32F2F"),
+                        PropertyFactory.circleRadius(6f),
+                        PropertyFactory.circleStrokeColor("#FFFFFF"),
+                        PropertyFactory.circleStrokeWidth(2f)
+                    )
+                    // Meldungsebene über den vorhandenen Kartenebenen hinzufügen.
+                    style.addLayer(layer)
+
+                    // Meldungsdaten können eingetragen werden 
+                    loadedStyle.value = style
+                }
+
+                // Beim Start unsere Stadtansicht anzeigen
                 map.cameraPosition = CameraPosition.Builder()
                     .target(LatLng(52.1205, 11.6276))
                     .zoom(14.0)
                     .build()
             }
         }
+    }
+
+    // Punkte aktualisieren, sobald Kartenstil oder Meldungen wechseln.
+    LaunchedEffect(loadedStyle.value, reportController.reports) {
+        val style = loadedStyle.value ?: return@LaunchedEffect
+
+        // Unsere vorhandene Meldungsdatenquelle auswählen.
+        val source = style.getSourceAs<GeoJsonSource>("reports-source")
+            ?: return@LaunchedEffect
+
+        // Bisherige Punkte durch die aktuelle Meldungsliste ersetzen.
+        source.setGeoJson(
+            reportsToGeoJson(reportController.reports)
+        )
     }
 
     DisposableEffect(lifecycle, mapView) {
@@ -230,6 +311,8 @@ fun MapScreen(modifier: Modifier = Modifier) {
             if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
                 mapView.onStop()
             }
+            // Verweis auf den Kartenstil freigeben.
+            loadedStyle.value = null
             mapView.onDestroy()
         }
     }
@@ -245,7 +328,35 @@ fun MapScreen(modifier: Modifier = Modifier) {
             factory = { mapView },
             modifier = modifier.fillMaxSize(),
         )
+            // Abrufstatus und Aktualisierung über der Karte anzeigen.
+            Surface(
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(16.dp)
+            ) {
+                Column(modifier = Modifier.padding(12.dp)) {
+                    if (reportController.isLoading) {
+                        Text("Meldungen werden geladen …")
+                    }
 
+                    reportController.errorMessage?.let { message ->
+                        Text(message)
+                    }
+
+                    Button(
+                        onClick = { reportController.loadReports() },
+                        enabled = !reportController.isLoading
+                    ) {
+                        Text(
+                            if (reportController.errorMessage != null)
+                                "Erneut versuchen"
+                            else
+                                "Aktualisieren"
+                        )
+                    }
+                }
+            }
+            
         // Der Button liegt über der Karte:
         Button(
             onClick = {
