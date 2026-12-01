@@ -73,19 +73,19 @@ class ParkingReportApi {
     */
     fun sendInBackground(report: ParkingReport, result: SendResult) {
 
-        // Ergebnisse später an die Oberfläche weitergeben:
+        // Handler erstellen, um dem Hauptthread eine Aufgabe zu übergeben:
         val handler = Handler(Looper.getMainLooper())
 
         // Die Aufgabe für die Übertragung vorbereiten:
         val task = Runnable {
             try {
-                val status = sendReport(report)
+                val status = sendReport(report) // Meldung senden
 
-                // Zurück auf die Oberfläche der App wechseln:
+                // Den Block in 'handler.post{}' in die Warteschlange des Hauptthreads packen und
+                // Ergebnis auf dem Hauptthread weitergeben:
                 handler.post {
                     result.onResponse(status)
                 }
-
             } catch (error: IOException) {
                 handler.post {
                     result.onError(
@@ -95,7 +95,7 @@ class ParkingReportApi {
             }
         }
 
-        // Einen eigenen Thread erstellen und die Aufgabe starten.
+        // Einen eigenen Thread erstellen und die Aufgabe starten:
         val thread = Thread(task)
         thread.start()
     }
