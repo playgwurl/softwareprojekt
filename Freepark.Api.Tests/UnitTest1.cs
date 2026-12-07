@@ -48,6 +48,39 @@ public sealed class MeldungRepositoryTests : IDisposable
     }
 
     [Fact]
+public void Report_can_be_found_by_its_id()
+{
+    var repository = CreateRepository(DatabasePath);
+    var reportId = Guid.NewGuid();
+    var installationId = Guid.NewGuid();
+
+    // Speichert eine Meldung in der Testdatenbank.
+    var saved = repository.Insert(reportId, installationId, 52.12, 11.62);
+
+    // Sucht die gespeicherte Meldung anhand ihrer Meldungs-ID.
+    var reports = repository.GetById(reportId);
+
+    // Prüft, dass genau die gespeicherte Meldung zurückgegeben wird.
+    Assert.Single(reports);
+    Assert.Equal(saved, reports[0]);
+}
+
+[Fact]
+public void Unknown_report_id_returns_an_empty_list()
+{
+    var repository = CreateRepository(DatabasePath);
+
+    // Speichert eine Meldung mit einer zufälligen Meldungs-ID.
+    repository.Insert(Guid.NewGuid(), Guid.NewGuid(), 52.12, 11.62);
+
+    // Sucht mit einer anderen Meldungs-ID.
+    var reports = repository.GetById(Guid.NewGuid());
+
+    // Für die unbekannte ID darf keine Meldung zurückgegeben werden.
+    Assert.Empty(reports);
+}
+
+    [Fact]
     public void Duplicate_report_id_is_rejected()
     {
         var repository = CreateRepository(DatabasePath);

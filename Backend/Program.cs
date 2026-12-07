@@ -120,7 +120,19 @@ static async Task<IResult> CreateReport(HttpRequest httpRequest, MeldungReposito
         double latitude = request.Latitude.Value;
         double longitude = request.Longitude.Value;
 
-
+        Guid reportId = Guid.ParseExact(request.ReportId, "D");
+        Guid installationId = Guid.ParseExact(request.InstallationId, "D");
+        // Prüft, ob bereits eine Meldung mit dieser ID gespeichert ist. (T9, dopplte Übertragungen)
+        var existingReports = repository.GetById(reportId);
+        if (existingReports.Count > 0)
+        {
+            // Vergleicht die gespeicherte Meldung mit dem Request.
+            return ExistingReportResult(
+                existingReports[0],
+                installationId,
+                latitude,
+                longitude);
+        }
         if (cityBoundaryValidator.IsInside(latitude, longitude) == false)
         {
             return Results.Json(new
@@ -130,10 +142,28 @@ static async Task<IResult> CreateReport(HttpRequest httpRequest, MeldungReposito
             }, statusCode: 422);
         }
 
-        Guid reportId = Guid.ParseExact(request.ReportId, "D");
-        Guid installationId = Guid.ParseExact(request.InstallationId, "D");
+        Meldung saved;
 
-        var saved = repository.Insert(reportId, installationId, latitude,longitude);
+        try
+        {
+            saved = repository.Insert(reportId, installationId, latitude, longitude);
+        }
+        catch (SqliteException exception) when (
+            exception.SqliteExtendedErrorCode == 1555 || exception.SqliteExtendedErrorCode == 2067)
+        {
+            // Eine ansere Anfrage könnte dieselbe Meldungs-ID gerade gespeichert haben.
+            var matchingReports = repository.GetById(reportId);
+            if (matchingReports.Count > 0)
+            {
+                return ExistingReportResult(
+                    matchingReports[0],
+                    installationId,
+                    latitude,
+                    longitude);
+            }
+
+            throw; // Wenn keine passende Meldung existiert, den DB fehler  weitergeben.
+        }
 
         return Results.Json(new
         {
@@ -165,7 +195,29 @@ static async Task<IResult> CreateReport(HttpRequest httpRequest, MeldungReposito
 
 }
 
+static IResult ExistingReportResult(
+    Meldung existingReport,
+    Guid installationId,
+    double latitude,
+    double longitude)
+{
+    if (existingReport.InstallationId == installationId
+        && existingReport.Breitengrad == latitude
+        && existingReport.Laengengrad == longitude)
+    {
+        return Results.Json(new
+        {
+            meldungId = existingReport.MeldungId,
+            status = "bereits_gespeichert",
+            zeitstempel = existingReport.Zeitstempel
+        }, statusCode: 200);
+    }
+    return Results.Json(new
+    {
+        fehlercode = "MELDUNGS_ID_KONFLIKT",
+        nachricht = "Diese Meldungs-ID wurde bereits mit anderen Daten verwendet."
+    }, statusCode: 409);
+}
+
 // Macht Program für den Test-Host zugänglich, damit die API getestet werden kann.
 public partial class Program {}
-
-
