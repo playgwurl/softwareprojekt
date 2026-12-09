@@ -28,10 +28,10 @@
 
 | Fall | Nutzeraktion / Vorbereitung | Erwartetes Ergebnis | Status |
 |---|---|---|---|
-| Erstes Öffnen | App als B öffnen, ohne eine Meldung abzugeben. | Automatischer Abruf; roter Punkt am ersten Teststandort; keine Standortfreigabe erforderlich. | Offen |
-| Karte bedienen | Karte verschieben und zoomen. | Punkte bleiben geografisch korrekt positioniert; Karte reagiert. | Offen |
-| Aktualisieren | Zweite fremde Meldung bereitstellen; Kartenausschnitt ändern; „Aktualisieren“ drücken. | Beide Punkte sichtbar; Zoom und Kartenausschnitt unverändert. | Offen |
-| Mehrfach tippen | Bei verzögertem Abruf mehrfach „Aktualisieren“ antippen. | Button während Abruf deaktiviert; keine mehrfach angehängten Punkte; danach wieder bedienbar. | Offen |
+| Erstes Öffnen | App als B öffnen, ohne eine Meldung abzugeben. | Automatischer Abruf; roter Punkt am ersten Teststandort; keine Standortfreigabe erforderlich. | Passt |
+| Karte bedienen | Karte verschieben und zoomen. | Punkte bleiben geografisch korrekt positioniert; Karte reagiert. | passt |
+| Aktualisieren | Zweite fremde Meldung bereitstellen; Kartenausschnitt ändern; „Aktualisieren“ drücken. | Beide Punkte sichtbar; Zoom und Kartenausschnitt unverändert. | passt |
+| Mehrfach tippen | Bei verzögertem Abruf mehrfach „Aktualisieren“ antippen. | Button während Abruf deaktiviert; keine mehrfach angehängten Punkte; danach wieder bedienbar. | passt |
 | Leere Liste | Backend auf leere isolierte Testdatenbank umstellen; aktualisieren. | Vorhandene Meldungspunkte verschwinden; Karte bleibt nutzbar; kein Fehlerhinweis. | Offen |
 | Abruffehler | Zunächst Punkte laden; Backend stoppen; aktualisieren. | Ladezustand endet nach Fehler/Timeout; Hinweis und „Erneut versuchen“; bisherige Punkte bleiben sichtbar. | Offen |
 | Wiederherstellung | Backend starten; „Erneut versuchen“ drücken. | Abruf gelingt ohne App-Neustart; Fehlerhinweis verschwindet; aktuelle Punkte erscheinen. | Offen |
@@ -80,4 +80,4 @@ Android-Lint ausführen:
 ### Ergebnisstand
 
 - Alle aufgeführten Build- und Testcommands verliefen erfolgreich 
-- 
+- Grundfunktion ist gewärhleistet. Es müssen noch Backendtests vollzogen werden.
