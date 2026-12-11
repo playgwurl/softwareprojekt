@@ -7,6 +7,7 @@ using Microsoft.Extensions.Configuration;
 using Xunit;
 using System.Text.Json;
 using Microsoft.AspNetCore.Builder;
+using System.Net.Http.Json;
 
 public sealed class MeldungenApiTests : IDisposable
 {
@@ -15,6 +16,294 @@ public sealed class MeldungenApiTests : IDisposable
         Path.GetTempPath(), "FreeparkApiTests", Guid.NewGuid().ToString("N"));
 
     private WebApplicationFactory<Program>? factory;
+
+    [Fact]
+public async Task Repeated_report_returns_the_original_result()
+{
+    var databasePath = Path.Combine(directory, "test.db");
+
+    // Startet die API mit einer eigenen Testdatenbank.
+    factory = new WebApplicationFactory<Program>()
+        .WithWebHostBuilder(builder =>
+        {
+            builder.ConfigureAppConfiguration((context, configuration) =>
+            {
+                configuration.AddInMemoryCollection(
+                    new Dictionary<string, string?>
+                    {
+                        ["Database:Path"] = databasePath
+                    });
+            });
+        });
+
+    using var client = factory.CreateClient();
+
+    var report = new
+    {
+        meldungId = Guid.NewGuid().ToString(),
+        installationId = Guid.NewGuid().ToString(),
+        breitengrad = 52.1205,
+        laengengrad = 11.6276
+    };
+
+    // Sendet dieselbe Meldung zweimal.
+    using var first = await client.PostAsJsonAsync("/api/meldungen", report);
+    using var second = await client.PostAsJsonAsync("/api/meldungen", report);
+
+    Assert.Equal(HttpStatusCode.Created, first.StatusCode);
+    Assert.Equal(HttpStatusCode.OK, second.StatusCode);
+
+    using var firstJson = JsonDocument.Parse(await first.Content.ReadAsStringAsync());
+    using var secondJson = JsonDocument.Parse(await second.Content.ReadAsStringAsync());
+
+    Assert.Equal("gespeichert", firstJson.RootElement.GetProperty("status").GetString());
+    Assert.Equal("bereits_gespeichert", secondJson.RootElement.GetProperty("status").GetString());
+    Assert.Equal(
+        firstJson.RootElement.GetProperty("zeitstempel").GetString(),
+        secondJson.RootElement.GetProperty("zeitstempel").GetString());
+
+    // Prüft, dass nur eine Meldung gespeichert wurde.
+    using var response = await client.GetAsync("/api/meldungen");
+    using var reports = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+
+    Assert.Equal(1, reports.RootElement.GetArrayLength());
+}
+
+[Fact]
+public async Task Simultaneous_identical_reports_are_saved_once()
+{
+    var databasePath = Path.Combine(directory, "test.db");
+
+    // Startet die API mit einer eigenen Testdatenbank.
+    factory = new WebApplicationFactory<Program>()
+        .WithWebHostBuilder(builder =>
+        {
+            builder.ConfigureAppConfiguration((context, configuration) =>
+            {
+                configuration.AddInMemoryCollection(
+                    new Dictionary<string, string?>
+                    {
+                        ["Database:Path"] = databasePath
+                    });
+            });
+        });
+
+    using var client = factory.CreateClient();
+
+    var report = new
+    {
+        meldungId = Guid.NewGuid().ToString(),
+        installationId = Guid.NewGuid().ToString(),
+        breitengrad = 52.1205,
+        laengengrad = 11.6276
+    };
+    // Startet mehrere Anfragen mit derselben Meldung.
+    var tasks = Enumerable.Range(0, 10)
+        .Select(_ => Task.Run(() => client.PostAsJsonAsync("/api/meldungen", report)))
+        .ToArray();
+
+    var responses = await Task.WhenAll(tasks);
+
+    // Genau eine Anfrage speichert neu, die anderen bestätigen die vorhandene Meldung.
+    Assert.Equal(1, responses.Count(response => response.StatusCode == HttpStatusCode.Created));
+    Assert.Equal(9, responses.Count(response => response.StatusCode == HttpStatusCode.OK));
+
+    // Prüft, dass alle Antworten denselben gespeicherten Zeitstempel enthalten.
+    using var firstJson = JsonDocument.Parse(await responses[0].Content.ReadAsStringAsync());
+    var originalTimestamp = firstJson.RootElement.GetProperty("zeitstempel").GetString();
+
+    foreach (var response in responses)
+    {
+        using var json = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        Assert.Equal(originalTimestamp, json.RootElement.GetProperty("zeitstempel").GetString());
+    }
+
+    // Prüft, dass nur eine Meldung gespeichert wurde.
+    using var getResponse = await client.GetAsync("/api/meldungen");
+    using var reports = JsonDocument.Parse(await getResponse.Content.ReadAsStringAsync());
+
+    Assert.Equal(1, reports.RootElement.GetArrayLength());
+
+    foreach (var response in responses)
+    {
+        response.Dispose();
+    }
+}
+
+    [Fact]
+public async Task Changed_report_with_same_id_returns_conflict()
+{
+    var databasePath = Path.Combine(directory, "test.db");
+
+    // Startet die API mit einer eigenen Testdatenbank.
+    factory = new WebApplicationFactory<Program>()
+        .WithWebHostBuilder(builder =>
+        {
+            builder.ConfigureAppConfiguration((context, configuration) =>
+            {
+                configuration.AddInMemoryCollection(
+                    new Dictionary<string, string?>
+                    {
+                        ["Database:Path"] = databasePath
+                    });
+            });
+        });
+
+    using var client = factory.CreateClient();
+
+    var report = new
+    {
+        meldungId = Guid.NewGuid().ToString(),
+        installationId = Guid.NewGuid().ToString(),
+        breitengrad = 52.1205,
+        laengengrad = 11.6276
+    };
+
+    // Erstellt einen zweiten Request mit derselben ID, aber anderem Breitengrad.
+    var changedReport = new
+    {
+        meldungId = report.meldungId,
+        installationId = report.installationId,
+        breitengrad = 52.1206,
+        laengengrad = report.laengengrad
+    };
+
+    using var first = await client.PostAsJsonAsync("/api/meldungen", report);
+    using var second = await client.PostAsJsonAsync("/api/meldungen", changedReport);
+
+    Assert.Equal(HttpStatusCode.Created, first.StatusCode);
+    Assert.Equal(HttpStatusCode.Conflict, second.StatusCode);
+
+    // Prüft den Fehlercode der zweiten Antwort.
+    using var conflictJson = JsonDocument.Parse(await second.Content.ReadAsStringAsync());
+    Assert.Equal(
+        "MELDUNGS_ID_KONFLIKT",
+        conflictJson.RootElement.GetProperty("fehlercode").GetString());
+
+    // Prüft, dass nur die ursprüngliche Meldung gespeichert ist.
+    using var response = await client.GetAsync("/api/meldungen");
+    using var reports = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+
+    Assert.Equal(1, reports.RootElement.GetArrayLength());
+    Assert.Equal(
+        report.breitengrad,
+        reports.RootElement[0].GetProperty("breitengrad").GetDouble());
+}
+
+    [Fact]
+public async Task Existing_id_with_outside_location_returns_conflict()
+{
+    var databasePath = Path.Combine(directory, "test.db");
+
+    // Startet die API mit einer eigenen Testdatenbank.
+    factory = new WebApplicationFactory<Program>()
+        .WithWebHostBuilder(builder =>
+        {
+            builder.ConfigureAppConfiguration((context, configuration) =>
+            {
+                configuration.AddInMemoryCollection(
+                    new Dictionary<string, string?>
+                    {
+                        ["Database:Path"] = databasePath
+                    });
+            });
+        });
+
+    using var client = factory.CreateClient();
+
+    var report = new
+    {
+        meldungId = Guid.NewGuid().ToString(),
+        installationId = Guid.NewGuid().ToString(),
+        breitengrad = 52.1205,
+        laengengrad = 11.6276
+    };
+
+    // Erstellt einen zweiten Request mit derselben ID, aber anderem Breitengrad.
+    var changedReport = new
+    {
+        meldungId = report.meldungId,
+        installationId = report.installationId,
+        breitengrad = 52.52,
+        laengengrad = 13.405
+    };
+
+    using var first = await client.PostAsJsonAsync("/api/meldungen", report);
+    using var second = await client.PostAsJsonAsync("/api/meldungen", changedReport);
+
+    Assert.Equal(HttpStatusCode.Created, first.StatusCode);
+    Assert.Equal(HttpStatusCode.Conflict, second.StatusCode);
+
+    // Prüft den Fehlercode der zweiten Antwort.
+    using var conflictJson = JsonDocument.Parse(await second.Content.ReadAsStringAsync());
+    Assert.Equal(
+        "MELDUNGS_ID_KONFLIKT",
+        conflictJson.RootElement.GetProperty("fehlercode").GetString());
+
+    // Prüft, dass nur die ursprüngliche Meldung gespeichert ist.
+    using var response = await client.GetAsync("/api/meldungen");
+    using var reports = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+
+    Assert.Equal(1, reports.RootElement.GetArrayLength());
+    Assert.Equal(
+        report.breitengrad,
+        reports.RootElement[0].GetProperty("breitengrad").GetDouble());
+}
+
+
+    [Fact]
+    public async Task New_id_with_outside_location_is_rejected()
+    {
+        var databasePath = Path.Combine(directory, "test.db");
+
+        // Startet die API mit einer eigenen Testdatenbank.
+        factory = new WebApplicationFactory<Program>()
+            .WithWebHostBuilder(builder =>
+            {
+                builder.ConfigureAppConfiguration((context, configuration) =>
+                {
+                    configuration.AddInMemoryCollection(
+                        new Dictionary<string, string?>
+                        {
+                            ["Database:Path"] = databasePath
+                        });
+                });
+            });
+
+        using var client = factory.CreateClient();
+
+        var report = new
+        {
+            meldungId = Guid.NewGuid().ToString(),
+            installationId = Guid.NewGuid().ToString(),
+            breitengrad = 52.1205,
+            laengengrad = 11.6276
+        };
+
+        // Ein neuer Meldevorgang mit demselben Gerät liegt außerhalb Magdeburgs.
+        var outsideReport = new
+        {
+            meldungId = Guid.NewGuid().ToString(),
+            installationId = report.installationId,
+            breitengrad = 52.52,
+            laengengrad = 13.405
+        };
+
+        using var first = await client.PostAsJsonAsync("/api/meldungen", report);
+        using var second = await client.PostAsJsonAsync("/api/meldungen", outsideReport);
+
+        Assert.Equal(HttpStatusCode.Created, first.StatusCode);
+        Assert.Equal(HttpStatusCode.UnprocessableEntity, second.StatusCode);
+
+        // Prüft den Fehlercode und dass nur die ursprüngliche Meldung gespeichert ist.
+        using var errorJson = JsonDocument.Parse(await second.Content.ReadAsStringAsync());
+        Assert.Equal("AUSSERHALB_STADTGEBIET", errorJson.RootElement.GetProperty("fehlercode").GetString());
+
+        using var response = await client.GetAsync("/api/meldungen");
+        using var reports = JsonDocument.Parse(await response.Content.ReadAsStringAsync());
+        Assert.Equal(1, reports.RootElement.GetArrayLength());
+        Assert.Equal(report.meldungId, reports.RootElement[0].GetProperty("meldungId").GetString());
+    }
 
     [Fact]
     public async Task Get_returns_an_empty_list_when_database_is_empty()
@@ -48,23 +337,23 @@ public sealed class MeldungenApiTests : IDisposable
 
 
     [Fact]
-public async Task Get_returns_reports_from_different_installations()
-{
-    var databasePath = Path.Combine(directory, "test.db");
+    public async Task Get_returns_reports_from_different_installations()
+    {
+        var databasePath = Path.Combine(directory, "test.db");
 
-    // Startet die API mit einer eigenen Testdatenbank.
-    factory = new WebApplicationFactory<Program>()
-        .WithWebHostBuilder(builder =>
-        {
-            builder.ConfigureAppConfiguration((context, configuration) =>
+        // Startet die API mit einer eigenen Testdatenbank.
+        factory = new WebApplicationFactory<Program>()
+            .WithWebHostBuilder(builder =>
             {
-                configuration.AddInMemoryCollection(
-                    new Dictionary<string, string?>
-                    {
-                        ["Database:Path"] = databasePath
-                    });
+                builder.ConfigureAppConfiguration((context, configuration) =>
+                {
+                    configuration.AddInMemoryCollection(
+                        new Dictionary<string, string?>
+                        {
+                            ["Database:Path"] = databasePath
+                        });
+                });
             });
-        });
 
     using var client = factory.CreateClient();
 
