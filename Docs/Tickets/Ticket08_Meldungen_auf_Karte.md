@@ -22,10 +22,14 @@ c6a55e1
 # Erwartetes Verhalten
 - Beim Öffnen oder Aktualisieren der Karte ruft die App Meldungen ab und setzt Marker an den gelieferten Koordinaten.
 - Marker anderer Nutzer sind sichtbar, bevor der eigene Nutzer etwas meldet. Eine leere Datenbank führt zu einer nutzbaren Karte ohne Marker.
-- Der Netzwerkabruf blockiert Verschieben und Zoomen der Karte nicht. Nahe Marker zu Hotspots zusammenzufassen ist Aufgabe von Ticket11.
+- Das Backend nimmt Standortmeldungen innerhalb der Magdeburger Stadtgrenze an. Nach erfolgreicher Übermittlung erscheint die gespeicherte Position beim nächsten Abruf als roter Punkt.
+- Der Netzwerkabruf blockiert Verschieben und Zoomen der Karte nicht. 
 
 # Beobachtetes Verhalten
-- Vor Umsetzung den Stand des Kartenabrufs anhand der eingetragenen Produktversion prüfen und hier festhalten.
+- Auf dem Ausgangsstand `c6a55e1` waren Karte und Abruf-API bereits vorhanden. Die App lud die Meldungen noch nicht für die Karte.
+- Eine übermittelte GPS-Position innerhalb Magdeburgs wurde im Backend gespeichert und erschien beim nächsten Öffnen der Karte als roter Punkt an den gespeicherten Koordinaten. Eine simulierte Position außerhalb Magdeburgs wurde mit HTTP 422 abgelehnt und nicht gespeichert.
+- Verschieben, Zoomen und manuelles Aktualisieren sind im [Testprotokoll](../TicketDocumentary/Ticket08_Protokoll.md) dokumentiert. Beim Aktualisieren bleiben Kartenausschnitt und Zoom erhalten.
 
 # Zusammenfassung
-
+- Die Grundfunktion ist erfüllt. Die App lädt gespeicherte Meldungen beim Öffnen und beim Aktualisieren im Hintergrund und zeigt sie als rote Punkte. Neue Meldungen werden nur innerhalb der Magdeburger Stadtgrenze gespeichert. Die Stadtgrenzenprüfung greift beim Speichern.
+- Die ausstehenden Prüfungen zur leeren Liste, zur Fehlerbehandlung und Wiederherstellung sowie zur Bedienbarkeit bei langsamem Abruf werden in [Ticket17 – Refactoring & Tests (RundT)](Ticket17_Refactoring_und_Tests.md) weitergeführt. Dort werden auch die Backend-Abrufdauer und die Reaktion der Kartenoberfläche geprüft.

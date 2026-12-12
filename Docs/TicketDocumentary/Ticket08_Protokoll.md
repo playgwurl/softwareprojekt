@@ -6,7 +6,7 @@
 - Hintergrundabruf mit Fehlerbehandlung ergänzt; Ergebnisse auf den Hauptthread zurückgegeben.
 - `ReportController` verwaltet Meldungen, Ladezustand und Fehler; veraltete Abrufantworten werden ignoriert.
 - `MapScreen` mit Startabruf, Ladehinweis und Aktualisieren-Button verbunden.
-- GeoJSON-Umwandlung und rote Meldungspunkte über `CircleLayer` angebunden; Laufzeitprüfung offen.
+- GeoJSON-Umwandlung und rote Meldungspunkte über `CircleLayer` angebunden. Die Anzeige fremder und eigener Meldungen wurde im Emulator geprüft.
 
 ## Technische Entscheidung / Präsentationsnotiz
 
@@ -32,23 +32,26 @@
 | Karte bedienen | Karte verschieben und zoomen. | Punkte bleiben geografisch korrekt positioniert; Karte reagiert. | passt |
 | Aktualisieren | Zweite fremde Meldung bereitstellen; Kartenausschnitt ändern; „Aktualisieren“ drücken. | Beide Punkte sichtbar; Zoom und Kartenausschnitt unverändert. | passt |
 | Mehrfach tippen | Bei verzögertem Abruf mehrfach „Aktualisieren“ antippen. | Button während Abruf deaktiviert; keine mehrfach angehängten Punkte; danach wieder bedienbar. | passt |
-| Leere Liste | Backend auf leere isolierte Testdatenbank umstellen; aktualisieren. | Vorhandene Meldungspunkte verschwinden; Karte bleibt nutzbar; kein Fehlerhinweis. | Offen |
-| Abruffehler | Zunächst Punkte laden; Backend stoppen; aktualisieren. | Ladezustand endet nach Fehler/Timeout; Hinweis und „Erneut versuchen“; bisherige Punkte bleiben sichtbar. | Offen |
-| Wiederherstellung | Backend starten; „Erneut versuchen“ drücken. | Abruf gelingt ohne App-Neustart; Fehlerhinweis verschwindet; aktuelle Punkte erscheinen. | Offen |
-| Langsamer Abruf | Antwort kontrolliert verzögern; währenddessen verschieben und zoomen. | Ladehinweis sichtbar; Karte bleibt bedienbar. | Offen |
+| Leere Liste | Backend auf leere isolierte Testdatenbank umstellen; aktualisieren. | Vorhandene Meldungspunkte verschwinden; Karte bleibt nutzbar; kein Fehlerhinweis. | [Ticket17][rundt] |
+| Abruffehler | Zunächst Punkte laden; Backend stoppen; aktualisieren. | Ladezustand endet nach Fehler/Timeout; Hinweis und „Erneut versuchen“; bisherige Punkte bleiben sichtbar. | [Ticket17][rundt] |
+| Wiederherstellung | Backend starten; „Erneut versuchen“ drücken. | Abruf gelingt ohne App-Neustart; Fehlerhinweis verschwindet; aktuelle Punkte erscheinen. | [Ticket17][rundt] |
+| Langsamer Abruf | Antwort kontrolliert verzögern; währenddessen verschieben und zoomen. | Ladehinweis sichtbar; Karte bleibt bedienbar. | [Ticket17][rundt] |
 
 ## Weitere Prüfungen in Android Studio mit Emulator / Gerät
 
-- [ ] App ohne Standortberechtigung kalt starten; Markerabruf funktioniert.
-- [ ] Abruf vor Kartenstil und Kartenstil vor Abruf fertig werden lassen; beide Reihenfolgen zeigen Punkte. **?????**
-- [ ] Während Abruf in Hintergrund wechseln und zurückkehren, keine Abstürze oder dauerhaft blockierte Aktualisierung.
-- [ ] Während Abruf Activity neu erstellen, z. B. durch Rotation; keine Zugriffe auf zerstörte Karte, aktueller Abruf funktioniert.
-- [ ] Backend schon vor App-Start nicht erreichbar; später erneut versuchen. **?????**
-- [ ] HTTP-500 und ungültige JSON-Antwort mit kontrollierter Testantwort prüfen; Fehler statt leerer Erfolgsliste. **??????**
-- [ ] Meldeablauf aus Ticket07 prüfen; nach erfolgreichem Melden „Aktualisieren“ drücken und neuen Punkt kontrollieren.
-- [ ] Bei stabiler Verbindung Abrufdauer messen; vorläufiges Ziel höchstens 2 Sekunden (NFA-02).
-- [ ] Logcat auf Abstürze und Karten-/Lebenszyklusfehler prüfen; Screenshots als Beleg sichern. **??????**
+- Kaltstart ohne Standortberechtigung im Pixel-4a-Emulator (Android 15) geprüft. Der fremde Marker am Hasselbachplatz wurde automatisch geladen.
+- Nach erfolgreicher Übermittlung einer Position in Magdeburg war der eigene Punkt beim erneuten Öffnen sichtbar. Eine Position außerhalb der Stadt wurde mit HTTP 422 abgelehnt.
 
+Die übrigen Prüfungen werden in [Ticket17 – Refactoring & Tests (RundT)][rundt] weitergeführt:
+
+- Abruf und Kartenstil in beiden Reihenfolgen fertig werden lassen und die Marker prüfen.
+- Während eines Abrufs in den Hintergrund wechseln und zurückkehren. Die Karte und der Aktualisieren-Button bleiben bedienbar.
+- Während des Abrufs die Activity beispielsweise durch Rotation neu erstellen. Den neuen Abruf und Logcat auf Zugriffe auf die zerstörte Kartenansicht prüfen.
+- Mit unerreichbarem Backend kalt starten und nach dem Backend-Start erneut abrufen.
+- HTTP 500 und ungültiges JSON kontrolliert auslösen. In beiden Fällen muss ein Abruffehler erscheinen.
+- Nach einer erfolgreichen Meldung ohne App-Neustart auf „Aktualisieren“ tippen und den neuen Punkt an der übermittelten GPS-Position prüfen.
+- Die Antwortzeit des Backends für `GET /api/meldungen` und die Reaktion der Kartenoberfläche bei normaler und verzögerter Antwort prüfen. Vorläufiges Ziel bei stabiler Verbindung: höchstens zwei Sekunden für den Abruf (NFA-02).
+- Logcat auf Abstürze und Karten- oder Lebenszyklusfehler prüfen. Screenshots oder Testausgaben als Beleg sichern.
 
 ### Build- und Testcommands
 
@@ -79,5 +82,7 @@ Android-Lint ausführen:
 
 ### Ergebnisstand
 
-- Alle aufgeführten Build- und Testcommands verliefen erfolgreich 
-- Grundfunktion ist gewärhleistet. Es müssen noch Backendtests vollzogen werden.
+- Die Grundfunktion wurde im Emulator mit einer isolierten Testdatenbank geprüft. Fremde und eigene Meldungen waren als rote Punkte sichtbar.
+- Die aufgeführten Build- und Testbefehle waren laut bisherigem Protokoll erfolgreich. Ein dokumentierter Lauf der Backend-Tests mit Commit und Ergebnis sowie die ausstehenden Laufzeit- und Performanceprüfungen folgen in [Ticket17][rundt].
+
+[rundt]: ../Tickets/Ticket17_Refactoring_und_Tests.md
