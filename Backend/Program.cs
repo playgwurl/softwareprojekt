@@ -8,6 +8,15 @@ using System.Reflection.Metadata;
 
 var builder = WebApplication.CreateBuilder(args);
 
+var repeatRadiusMeters = builder.Configuration.GetValue<int>(
+    "Reporting:RepeatRadiusMeters");
+// Prüft, ob die Konfiguration für den Wiederholungsradius korrekt ist.
+if (repeatRadiusMeters <= 0)
+{
+    throw new InvalidOperationException(
+        "Reporting:RepeatRadiusMeters muss eine positive ganze Zahl sein.");
+}
+
 // Stellt die Datenbank und das Repository für beide Endpunkte bereit.
 builder.Services.AddSingleton<SqliteDatabase>(services =>
     new SqliteDatabase(
@@ -73,7 +82,7 @@ Endpunkt zum Anlegen einer Parkplatzmeldung:
 Legt fest, was das Backend bei einer HTTP-POST-Anfrage
 an "/api/meldungen" ausführt.
 */
-static async Task<IResult> CreateReport(HttpRequest httpRequest, MeldungRepository repository,
+async Task<IResult> CreateReport(HttpRequest httpRequest, MeldungRepository repository,
                 CityBoundaryValidator cityBoundaryValidator,
                 ILogger<CityBoundaryValidator> logger)
 {
@@ -122,55 +131,49 @@ static async Task<IResult> CreateReport(HttpRequest httpRequest, MeldungReposito
 
         Guid reportId = Guid.ParseExact(request.ReportId, "D");
         Guid installationId = Guid.ParseExact(request.InstallationId, "D");
-        // Prüft, ob bereits eine Meldung mit dieser ID gespeichert ist. (T9, dopplte Übertragungen)
-        var existingReports = repository.GetById(reportId);
-        if (existingReports.Count > 0)
-        {
-            // Vergleicht die gespeicherte Meldung mit dem Request.
-            return ExistingReportResult(
-                existingReports[0],
+        
+                
+            // Das Repository prüft und speichert in derselben SQLite-Transaktion.
+            var result = repository.CreateChecked(
+                reportId,
                 installationId,
                 latitude,
-                longitude);
-        }
-        if (cityBoundaryValidator.IsInside(latitude, longitude) == false)
-        {
-            return Results.Json(new
+                longitude,
+                cityBoundaryValidator.IsInside(latitude, longitude),
+                repeatRadiusMeters);
+
+            // Der Endpunkt übersetzt das Ergebnis des Repositories in eine HTTP-Antwort.
+            return result switch
             {
-                fehlercode = "AUSSERHALB_STADTGEBIET",
-                nachricht = "Meldungen sind nur innerhalb von Magdeburg möglich."
-            }, statusCode: 422);
-        }
+                // Vergleicht bei bekannter ID die gespeicherten mit den übermittelten Daten.
+                (MeldungRepository.CreateOutcome.ExistingId, Meldung existing) =>
+                    ExistingReportResult(existing, installationId, latitude, longitude),
 
-        Meldung saved;
+                (MeldungRepository.CreateOutcome.OutsideCity, _) =>
+                    Results.Json(new
+                    {
+                        fehlercode = "AUSSERHALB_STADTGEBIET",
+                        nachricht = "Meldungen sind nur innerhalb von Magdeburg möglich."
+                    }, statusCode: 422),
 
-        try
-        {
-            saved = repository.Insert(reportId, installationId, latitude, longitude);
-        }
-        catch (SqliteException exception) when (
-            exception.SqliteExtendedErrorCode == 1555 || exception.SqliteExtendedErrorCode == 2067)
-        {
-            // Eine ansere Anfrage könnte dieselbe Meldungs-ID gerade gespeichert haben.
-            var matchingReports = repository.GetById(reportId);
-            if (matchingReports.Count > 0)
-            {
-                return ExistingReportResult(
-                    matchingReports[0],
-                    installationId,
-                    latitude,
-                    longitude);
-            }
+                (MeldungRepository.CreateOutcome.Nearby, _) =>
+                    Results.Json(new
+                    {
+                        fehlercode = "MELDUNG_IN_DER_NAEHE",
+                        nachricht = "Von dieser App-Installation wurde hier bereits eine Parkmöglichkeit gemeldet."
+                    }, statusCode: 409),
 
-            throw; // Wenn keine passende Meldung existiert, den DB fehler  weitergeben.
-        }
+                // Saved wird erst nach dem Commit zurückgegeben.
+                (MeldungRepository.CreateOutcome.Saved, Meldung saved) =>
+                    Results.Json(new
+                    {
+                        meldungId = saved.MeldungId,
+                        status = "gespeichert",
+                        zeitstempel = saved.Zeitstempel
+                    }, statusCode: 201),
 
-        return Results.Json(new
-        {
-            meldungId = saved.MeldungId,
-            status = "gespeichert",
-            zeitstempel = saved.Zeitstempel
-        }, statusCode: 201);
+                _ => throw new InvalidOperationException("Unerwartetes Ergebnis beim Speichern der Meldung.")
+            };
     }
 
     catch (JsonException)

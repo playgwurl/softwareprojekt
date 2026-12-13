@@ -1,5 +1,7 @@
 using System.Globalization;
 using Freepark.Api.Models;
+using Microsoft.Data.Sqlite;
+using Freepark.Api.Validation;
 
 namespace Freepark.Api.Storage;
 
@@ -12,6 +14,65 @@ public sealed class MeldungRepository
     {
         this.database = database; // Speichert die Datenbankverbindung für die Verwendung in den Methoden des Repositories
     }
+
+
+// Program.cs verwendet dieses Ergebnis, um die passende HTTP-Antwort zu wählen.
+public enum CreateOutcome
+{
+    Saved,
+    ExistingId,
+    OutsideCity,
+    Nearby
+}
+
+public (CreateOutcome Outcome, Meldung? Report) CreateChecked(
+    Guid meldungId,
+    Guid installationId,
+    double latitude,
+    double longitude,
+    bool isInsideCity,
+    int repeatRadiusMeters)
+{
+    using var connection = database.CreateConnection();
+    connection.Open();
+
+    // Reserviert den Schreibzugriff vor dem ersten Lesen.
+    // So kann eine parallele Anfrage die Radiusprüfung erst nach dieser Transaktion ausführen.
+    using var transaction = connection.BeginTransaction(deferred: false);
+
+    // Eine bekannte Meldungs-ID hat Vorrang. Program.cs vergleicht danach die gespeicherten Daten.
+    var existingReport = GetById(connection, meldungId, transaction).SingleOrDefault();
+    if (existingReport is not null)
+    {
+        return (CreateOutcome.ExistingId, existingReport);
+    }
+
+    // Bei einer neuen Meldungs-ID gilt das Ergebnis der Stadtgrenzenprüfung.
+    if (!isInsideCity)
+    {
+        return (CreateOutcome.OutsideCity, null);
+    }
+
+    // Vergleicht nur mit Meldungen derselben Installation. Die Radiusgrenze zählt mit.
+    var hasNearbyReport = GetByInstallation(connection, installationId, transaction)
+        .Any(report => ReportDistance.InMeters(
+            latitude, longitude,
+            report.Breitengrad, report.Laengengrad) <= repeatRadiusMeters);
+
+    if (hasNearbyReport)
+    {
+        return (CreateOutcome.Nearby, null);
+    }
+
+    var meldung = new Meldung(meldungId, installationId, latitude, longitude, DateTime.UtcNow);
+    InsertRow(connection, meldung, transaction);
+    // Erst nach dem Commit darf Program.cs die neue Speicherung bestätigen.
+    transaction.Commit();
+
+    return (CreateOutcome.Saved, meldung);
+}
+
+
     public Meldung Insert(
         Guid meldungId,
         Guid installationId,
@@ -47,7 +108,20 @@ public sealed class MeldungRepository
         using var connection = database.CreateConnection();
         connection.Open();
 
+            // Für den einzelnen Abruf genügt die offene Verbindung ohne Transaktion.
+            InsertRow(connection, meldung, transaction: null);
+            return meldung;
+        }
+        // Führt die SQL-Abfrage auf der bereits geöffneten Verbindung des Aufrufers aus.
+        // Der Aufrufer bleibt für die Verbindung und eine mögliche Transaktion zuständig.
+        private static void InsertRow(
+            SqliteConnection connection,
+            Meldung meldung,
+            SqliteTransaction? transaction)
+        {
+
         using var command = connection.CreateCommand();
+        command.Transaction = transaction; // Führt den Befehl in der Transaktion des Aufrufers aus, falls eine übergeben wurde.
 
         command.CommandText = """
             INSERT INTO meldungen (
@@ -77,18 +151,30 @@ public sealed class MeldungRepository
         command.Parameters.AddWithValue("$zeitstempel", meldung.Zeitstempel.ToString("o", CultureInfo.InvariantCulture));
 
         command.ExecuteNonQuery();
-        return meldung; // Gibt die gespeicherte Meldung zurück.
     }
-
+    
+    // Öffnet für den eigenständigen Abruf eine SQLite-Verbindung und gibt sie danach frei.
     public List<Meldung> GetByInstallation(Guid installationId)
-    {
-        // Lädt alle Meldungen für eine bestimmte Installation aus der Datenbank und gibt sie als Liste zurück.
-        using var connection = database.CreateConnection();
-        connection.Open();
+        {
+            using var connection = database.CreateConnection();
+            connection.Open();
 
-        var meldungen = new List<Meldung>();
+            // Für den einzelnen Abruf genügt die offene Verbindung ohne Transaktion.
+            return GetByInstallation(connection, installationId, transaction: null);
+        }
+        
+        // Führt die SQL-Abfrage auf der bereits geöffneten Verbindung des Aufrufers aus.
+        // Der Aufrufer bleibt für die Verbindung und eine mögliche Transaktion zuständig.
+        private static List<Meldung> GetByInstallation(
+            SqliteConnection connection,
+            Guid installationId,
+            SqliteTransaction? transaction)
+        {
+            var meldungen = new List<Meldung>();
 
-        using var command = connection.CreateCommand();
+            using var command = connection.CreateCommand();
+            // Führt den Befehl in der Transaktion des Aufrufers aus, falls eine übergeben wurde.
+            command.Transaction = transaction;
 
         command.CommandText = """
             SELECT meldung_id, installation_id, breitengrad, laengengrad, zeitstempel
@@ -118,9 +204,21 @@ public sealed class MeldungRepository
         using var connection = database.CreateConnection();
         connection.Open();
 
+            // Für das einzelne Speichern genügt die offene Verbindung ohne Transaktion.
+                return GetById(connection, meldungId, transaction: null);
+            }
+
+            // Führt die SQL-Abfrage auf der bereits geöffneten Verbindung des Aufrufers aus.
+            private static List<Meldung> GetById(
+                SqliteConnection connection,    //geöffnete Verbindung zur Datenbank
+                Guid meldungId,                 //gesuchte Meldungs-ID
+                SqliteTransaction? transaction) //optionale Transaktion, falls der Aufrufer eine übergeben hat
+            {
+
         var meldungen = new List<Meldung>();
 
         using var command = connection.CreateCommand();
+        command.Transaction = transaction; 
 
         command.CommandText = """
             SELECT meldung_id, installation_id, breitengrad, laengengrad, zeitstempel
