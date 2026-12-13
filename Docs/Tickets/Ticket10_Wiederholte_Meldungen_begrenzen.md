@@ -4,6 +4,8 @@
 Sinnvolle neue Meldungen zulassen und Wiederholungen am selben Ort begrenzen
 
 # Produktversion
+- Ausgangsstand: `main` bei `ee543bc`.
+- Implementierungsstand: `ReportRules_Ticket10` bei `24a3323`.
 
 # MPM-Netzplan-Assignment
 - **G:** Doppelte und wiederholte Meldungen behandeln.
@@ -13,21 +15,26 @@ Sinnvolle neue Meldungen zulassen und Wiederholungen am selben Ort begrenzen
 - **NFA-05:** Dabei keine Bewegungsprofile oder Hintergrundortung einführen.
 
 # Ausführungsumgebung
-- Melde-API, SQLite und Android-Meldeablauf aus Tickets05, 07 und 09.
+- Android-App mit Meldebutton und Kartenansicht, dazu eine ASP.NET-Core-API mit SQLite.
 
 # Systemressourcen
-- Emulator mit simulierbaren nahen und entfernten Positionen; Backend mit Testdatenbank.
+- Android-Gerät oder Emulator mit Standortdiensten und erreichbarem Backend.
 
 # Erwartetes Verhalten
-- Die App verwendet eine zufällig erzeugte, dauerhaft lokal gespeicherte Installations-ID. Ein Benutzerprofil ist nicht erforderlich.
-- Bei einer neuen Meldungs-ID prüft das Backend den Abstand des neuen Meldepunkts zu gespeicherten Meldepunkten derselben Installations-ID. Liegt ein vorhandener Punkt innerhalb des festgelegten Radius, wird die neue Meldung abgelehnt.
-- Überlappende Radien allein führen nicht zur Ablehnung: Liegt der neue Meldepunkt außerhalb des Radius um jeden vorhandenen Meldepunkt derselben Installation, wird die Meldung zugelassen.
-- Meldungen anderer Installationen am selben Ort bleiben möglich. Die Prüfung bereits vorhandener Meldungs-IDs aus FA-08 bleibt davon getrennt.
-- Der konkrete Radiuswert wird vor der Implementierung festgelegt und mit den Tests dokumentiert.
-- Tests decken einen neuen Punkt innerhalb und außerhalb des Radius, überlappende Radien ohne Ablehnung sowie denselben Ort mit einer anderen Installations-ID ab.
+- Die App soll den aktuellen Standort erfassen, wenn jemand auf „kostenloser Parkplatz melden“ tippt.
+- Eine neue Meldung derselben Installation soll am selben Ort und bis einschließlich der Sperrgrenze abgelehnt werden. Weiter entfernte Punkte innerhalb Magdeburgs sollen zulässig sein.
+- Andere Installationen sollen am selben Ort melden können. Für das erneute Senden eines bereits übermittelten Meldevorgangs soll weiterhin FA-08 gelten.
+- Der Sperrradius soll sich zentral im Backend konfigurieren lassen.
 
 # Beobachtetes Verhalten
-- Vor Umsetzung das aktuelle Verhalten bei wiederholten Meldeversuchen anhand der eingetragenen Produktversion prüfen und hier festhalten.
+- Nach erfolgreichem Senden zeigt die App „Parkmöglichkeit erfolgreich gemeldet“. Nach „Aktualisieren“ erscheint die gespeicherte Position als roter Punkt auf der Karte.
+- Am selben Ort und bis einschließlich der eingestellten 30 m weist die App eine neue Meldung derselben Installation mit „Meldung abgelehnt. HTTP-Status: 409“ zurück. Der vorhandene Punkt bleibt sichtbar. Ein weiter entfernter Punkt innerhalb Magdeburgs kann gemeldet werden.
+- Melden zwei Installationen denselben Ort, speichert das Backend beide Meldungen. Auf der Karte liegen ihre Punkte übereinander.
+- Der Sperrradius beträgt standardmäßig 30 m. Das Backend übernimmt Änderungen an `Reporting:RepeatRadiusMeters` beim Neustart.
+- Der Sperrradius bleibt allerdings eine variable Instanz, welche an das Nutzerverhalten oder zu zwecken der Usability angepasst werden kann
+
+# Präsentation
+- Die Haversine-Formel mathematisch erklären, grafisch darstellen und anhand von `ReportDistance.InMeters` am Code zeigen. Das [Protokoll](../TicketDocumentary/Ticket10_Protokoll.md#wichtige-inputs-für-präsentation) enthält die einzelnen Präsentationspunkte.
 
 # Zusammenfassung
-
+- Die Standardtests in der App und die Backend-Grenzfalltests für Ticket 10 sind bestanden. Die Radiusregel funktioniert wie vorgesehen. Die Ergebnisse stehen im [Ticket-10-Protokoll](../TicketDocumentary/Ticket10_Protokoll.md).

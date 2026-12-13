@@ -22,7 +22,7 @@ Refactoring & Tests (RundT)
 - Bestandscode nach Ticket10 mit dem Architekturentwurf abgleichen. Abweichungen bei Bedarf korrigieren und Entwurfsänderungen dokumentieren.
 - Bestehendes Verhalten und den API-Vertrag beim Refactoring erhalten.
 - Offene Prüfungen aus dem [Ticket08-Protokoll](../TicketDocumentary/Ticket08_Protokoll.md) durchführen und dokumentieren. Dazu gehören die leere Liste, Abruffehler und Wiederherstellung, langsamer Abruf sowie die weiteren Emulator- und Backend-Prüfungen.
-
+- Cleanup von usless LoC's
 # Beobachtetes Verhalten
 - Die Grundfunktion aus Ticket08 wurde im Emulator geprüft. Weitere Prüfungen stehen im Protokoll.
 - Konkrete Architekturabweichungen und Abnahmekriterien nach Ticket10 ergänzen.
