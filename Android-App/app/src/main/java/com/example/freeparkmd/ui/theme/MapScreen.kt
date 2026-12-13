@@ -20,6 +20,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import com.example.freeparkmd.location.CurrentLocationProvider
 import android.content.Context
+import androidx.compose.foundation.layout.statusBarsPadding
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -52,6 +53,9 @@ import androidx.compose.material3.Surface
 import org.maplibre.android.style.sources.GeoJsonSource
 import org.maplibre.android.style.layers.CircleLayer
 import org.maplibre.android.style.layers.PropertyFactory
+import org.maplibre.android.style.sources.GeoJsonOptions
+import org.maplibre.android.style.expressions.Expression
+import org.maplibre.android.style.layers.SymbolLayer
 
 import com.example.freeparkmd.ui.reportsToGeoJson
 
@@ -242,11 +246,15 @@ fun MapScreen(modifier: Modifier = Modifier) {
                     // Die Datenquelle speichert Punkte; sie zeichnet selbst nichts.
                     val source = GeoJsonSource(
                         "reports-source",
-                        """{"type":"FeatureCollection","features":[]}"""
+                        """{"type":"FeatureCollection","features":[]}""",
+                        // Nahe Meldungen abhängig von der Zoomstufe bündeln:
+                        GeoJsonOptions().withCluster(true)  // Gruppierung aktivieren
+                                        .withClusterRadius(50)  // Radius vonn 50 BildschirmPixeln
+                                        .withClusterMaxZoom(14) // ab Zoomstufe 15 erscheinen Einzelmeldungen
                     )
                     style.addSource(source)
 
-                    // Eigene Darstellungsebene für die Meldungspositionen anlegen.
+                    // Eigene Darstellungsebene für die Meldungspositionen anlegen:
                     val layer = CircleLayer("reports-layer", "reports-source")
                     layer.setProperties(
                         PropertyFactory.circleColor("#D32F2F"),
@@ -254,14 +262,40 @@ fun MapScreen(modifier: Modifier = Modifier) {
                         PropertyFactory.circleStrokeColor("#FFFFFF"),
                         PropertyFactory.circleStrokeWidth(2f)
                     )
-                    // Meldungsebene über den vorhandenen Kartenebenen hinzufügen.
+                    // Meldungsebene über den vorhandenen Kartenebenen hinzufügen:
                     style.addLayer(layer)
+
+                    // Nur Einzelmeldungen als kleine rote Punkte darstellen:
+                    layer.setFilter(Expression.not(Expression.has("point_count")))
+                    // Gruppen als größere blaue Kreise darstellen:
+                    val clusters = CircleLayer("reports-clusters", "reports-source")
+                    clusters.setFilter(Expression.has("point_count"))
+                    clusters.setProperties(
+                        PropertyFactory.circleColor("#15a1c0"),
+                        PropertyFactory.circleRadius(20f),
+                        PropertyFactory.circleStrokeColor("#bdafaf"),
+                        PropertyFactory.circleStrokeWidth(2f)
+                    )
+                    style.addLayer(clusters)
+
+                    // Anzahl der enthaltenen Meldungen auf dem Kreis schreiben:
+                    val counts = SymbolLayer("reports-cluster-count", "reports-source")
+                    counts.setFilter(Expression.has("point_count"))
+                    counts.setProperties(
+                        PropertyFactory.textFont(arrayOf("Noto Sans Regular")),
+                        PropertyFactory.textField(Expression.toString(Expression.get("point_count"))),
+                        PropertyFactory.textSize(14f),
+                        PropertyFactory.textColor("#ffffff"),
+                        PropertyFactory.textAllowOverlap(true),
+                        PropertyFactory.textIgnorePlacement(true)
+                    )
+                    style.addLayer(counts)
 
                     // Meldungsdaten können eingetragen werden 
                     loadedStyle.value = style
                 }
 
-                // Beim Start unsere Stadtansicht anzeigen
+                // Beim Start unsere Stadtansicht anzeigen:
                 map.cameraPosition = CameraPosition.Builder()
                     .target(LatLng(52.1205, 11.6276))
                     .zoom(14.0)
@@ -332,9 +366,12 @@ fun MapScreen(modifier: Modifier = Modifier) {
             Surface(
                 modifier = Modifier
                     .align(Alignment.TopCenter)
+                    .statusBarsPadding()
                     .padding(16.dp)
             ) {
                 Column(modifier = Modifier.padding(12.dp)) {
+                    Text("Info: Meldungen sind keine Aussagen zu freien Stellplätze oder Parkberechtigung.")
+
                     if (reportController.isLoading) {
                         Text("Meldungen werden geladen …")
                     }
