@@ -19,10 +19,11 @@ Funktionale Anforderungen und Use Cases systematisch testen
 - Emulator oder Testgerät, lokales Backend und definierte Testdaten.
 
 # Erwartetes Verhalten
-- Für jeden finalisierten Use Case liegt mindestens ein Testfall mit Voraussetzungen, Schritten, erwartetem und beobachtetem Ergebnis vor.
-- Die Tests decken unter anderem Kartenbedienung, Melden, ungültige Eingaben, Abruf ohne eigene Meldung, Duplikate, wiederholte Meldungen und Hotspots ab.
-- Fehlgeschlagene Fälle sind mit Produktversion und reproduzierbaren Schritten dokumentiert und werden nach Korrektur erneut geprüft.
-- Eine kurze Übersicht zeigt, welche FA durch welche Testfälle abgedeckt sind.
+- Alle in der Projektdokumentation festgehaltenen Use Cases sollen nach den definierten Test-Schemata überprüft werden.
+- Alle in der Projektdokumentation festgehaltenen requirements müssen erfüllt sein
+
+# Ziel
+- Eine Word-Datei, welche übersichtlich unsere Use Cases und Anforderungen als erfüllt und getestet nachvollziehbar aufweist.
 
 # Beobachtetes Verhalten
 - Vor Testbeginn die verfügbaren Use Cases und bestehenden Tests anhand der eingetragenen Produktversion prüfen und hier festhalten.
