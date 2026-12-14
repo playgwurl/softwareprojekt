@@ -27,9 +27,9 @@ Funktionale Anforderungen und Use Cases systematisch testen
 - Abweichungen und nicht erfüllte Anforderungen werden ausdrücklich dokumentiert. Nach einer Fehlerkorrektur werden die betroffenen Tests erneut durchgeführt.
 
 # Ziel
-- Eine übersichtlich strukturierte Word-Datei, deren Inhalte direkt in die Qualitätssicherung unserer finalen Projektdokumentation übernommen werden können.
+- Entstehung einer übersichtlich strukturierte Word-Datei, deren Inhalte direkt in die Qualitätssicherung unserer finalen Projektdokumentation übernommen werden können.
 - Die Datei enthält die durchgeführten Use-Case-Tests sowie eine Übersicht der funktionalen Anforderungen mit Erfüllungsstatus und zugehörigem Nachweis.
-- Es soll ein Erfüllungsstatus vorgewiesen werden und falls Einschränkungen vorliegen gehören sie kurz begründet.  
+- Es soll ein Erfüllungsstatus vorgewiesen werden und falls Einschränkungen vorliegen gehören sie kurz begründet. Auch vorzufinden in `Projektdokumentation3.1_FreeparkMD`  
 
 # Beobachtetes Verhalten
 - Vor Testbeginn werden Produktversion, Testumgebung und vorhandene Nachweise festgehalten.
