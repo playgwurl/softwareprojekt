@@ -19,14 +19,21 @@ Funktionale Anforderungen und Use Cases systematisch testen
 - Emulator oder Testgerät, lokales Backend und definierte Testdaten.
 
 # Erwartetes Verhalten
-- Alle in der Projektdokumentation festgehaltenen Use Cases sollen nach den definierten Test-Schemata überprüft werden.
-- Alle in der Projektdokumentation festgehaltenen requirements müssen erfüllt sein
+- Für jeden dokumentierten Use Case wird mindestens ein Testfall nach dem festgelegten Testworkflow aus unserer Projektdokumentation durchgeführt. Relevante Alternativ-, Fehler- und Grenzfälle werden berücksichtigt.
+- Die funktionalen Anforderungen FA-01 bis FA-11 werden den zugehörigen Testfällen zugeordnet und auf ihre Erfüllung geprüft.
+- Vorhandene Testergebnisse aus früheren Tickets werden übernommen, sofern Testbedingungen und Produktversion nachvollziehbar und für den geprüften Stand weiterhin gültig sind. Fehlende Nachweise werden durch zusätzliche Tests ergänzt.
+- Jeder Testfall enthält Vorbedingungen, Testdaten, Durchführung, erwartetes Ergebnis, tatsächliches Ergebnis und Status.
+- Ergebnisse werden durch geeignete Belege wie Screenshots, API-Antworten oder Testprotokolle nachvollziehbar gemacht.
+- Abweichungen und nicht erfüllte Anforderungen werden ausdrücklich dokumentiert. Nach einer Fehlerkorrektur werden die betroffenen Tests erneut durchgeführt.
 
 # Ziel
-- Eine Word-Datei, welche übersichtlich unsere Use Cases und Anforderungen als erfüllt und getestet nachvollziehbar aufweist.
+- Eine übersichtlich strukturierte Word-Datei, deren Inhalte direkt in die Qualitätssicherung unserer finalen Projektdokumentation übernommen werden können.
+- Die Datei enthält die durchgeführten Use-Case-Tests sowie eine Übersicht der funktionalen Anforderungen mit Erfüllungsstatus und zugehörigem Nachweis.
+- Es soll ein Erfüllungsstatus vorgewiesen werden und falls Einschränkungen vorliegen gehören sie kurz begründet.  
 
 # Beobachtetes Verhalten
-- Vor Testbeginn die verfügbaren Use Cases und bestehenden Tests anhand der eingetragenen Produktversion prüfen und hier festhalten.
+- Vor Testbeginn werden Produktversion, Testumgebung und vorhandene Nachweise festgehalten.
+- Tatsächliche Ergebnisse und Abweichungen werden während der Testdurchführung dokumentiert.
 
 # Zusammenfassung
 
