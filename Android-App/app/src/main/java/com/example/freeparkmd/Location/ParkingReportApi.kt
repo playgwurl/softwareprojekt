@@ -13,6 +13,12 @@ import org.json.JSONArray
 
 import org.json.JSONException
 
+// HTTP-Status und optionalen Fehlercode gemeinsam an die Oberfläche weitergeben.
+data class SendResponse(
+    val status: Int,
+    val errorCode: String? = null
+)
+
 class ParkingReportApi {
 
     // Adresse für den Android-Emulator:
@@ -22,7 +28,7 @@ class ParkingReportApi {
     Die Funktion gibt eine HTTP-Statusnummer zurück, bsw. 201 für eine neu gespeicherte Meldung. 
     Bei einem Verbindungsfehler entsteht eine Ausnahme, die wir beim Aufruf behandeln werden.
      */
-    fun sendReport(report: ParkingReport): Int {
+    fun sendReport(report: ParkingReport): SendResponse {
 
         // Die Meldungsdaten in das vereinbarte JSON-Format umwandeln:
         val json = JSONObject()
@@ -57,8 +63,25 @@ class ParkingReportApi {
                 output.close()
             }
 
-            // Den HTTP-Status an den aufrufenden Code zurückgeben:
-            return connection.responseCode
+            // HTTP-Status und den optionalen Fehlercode aus der Antwort lesen.
+            val status = connection.responseCode
+            val errorCode = if (status in 400..499) {
+                try {
+                    connection.errorStream?.bufferedReader(Charsets.UTF_8)?.use {
+                        JSONObject(it.readText())
+                            .optString("fehlercode")
+                            .takeIf { code -> code.isNotBlank() }
+                    }
+                } catch (error: JSONException) {
+                    null
+                } catch (error: IOException) {
+                    null
+                }
+            } else {
+                null
+            }
+
+            return SendResponse(status, errorCode)
         }
         finally {
             // Verbindung auch bei einem Fehler freigeben:
@@ -69,7 +92,8 @@ class ParkingReportApi {
 
     // Beschreibt, wie wir das Übertragungsergebnis weitergeben:
     interface SendResult {
-        fun onResponse(status: Int)
+        // Status und Fehlercode gemeinsam an die Oberfläche übergeben.
+        fun onResponse(response: SendResponse)
         fun onError(message: String)
     }
 
@@ -126,12 +150,11 @@ fun loadInBackground(result: LoadResult) {
         // Die Aufgabe für die Übertragung vorbereiten:
         val task = Runnable {
             try {
-                val status = sendReport(report) // Meldung senden
-
+                val response = sendReport(report) // Meldung senden und Antwort übernehmen
                 // Den Block in 'handler.post{}' in die Warteschlange des Hauptthreads packen und
                 // Ergebnis auf dem Hauptthread weitergeben:
                 handler.post {
-                    result.onResponse(status)
+                    result.onResponse(response)
                 }
             } catch (error: IOException) {
                 handler.post {
