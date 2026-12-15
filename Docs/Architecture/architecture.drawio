@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="rE_SdwvPMoNgm_-pziTm" name="Component-Diagramm">
-        <mxGraphModel dx="1476" dy="1148" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -83,17 +83,17 @@
                 <mxCell id="RxkH9SoqKyrhlaEI8a7C-22" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="Meldungs-ID, Position und Empfangszeitpunkt dauerhaft speichern" vertex="1">
                     <mxGeometry height="50" width="200" x="600" y="479" as="geometry"/>
                 </mxCell>
-                <mxCell id="uml-api" parent="1" style="shape=providedRequiredInterface;direction=south;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
+                <mxCell id="uml-api" parent="1" style="shape=providedRequiredInterface;direction=north;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
                     <mxGeometry height="30" width="30" x="435" y="225" as="geometry"/>
                 </mxCell>
-                <mxCell id="uml-sqlite" parent="1" style="shape=providedRequiredInterface;direction=south;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
+                <mxCell id="uml-sqlite" parent="1" style="shape=providedRequiredInterface;direction=north;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
                     <mxGeometry height="30" width="30" x="435" y="385" as="geometry"/>
                 </mxCell>
             </root>
         </mxGraphModel>
     </diagram>
     <diagram id="V2qspJpB34Ux6S291I4g" name="Frontend">
-        <mxGraphModel dx="943" dy="733" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="723" dy="655" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="K-r6zoESDGYXJAML-7tc-0"/>
                 <mxCell id="K-r6zoESDGYXJAML-7tc-1" parent="K-r6zoESDGYXJAML-7tc-0"/>
@@ -204,10 +204,10 @@
                 <mxCell id="RrRHC6WDCYrHh-Xq9yii-7" parent="K-r6zoESDGYXJAML-7tc-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="Meldungen ans Backend senden und abrufen" vertex="1">
                     <mxGeometry height="60" width="210" x="400" y="710" as="geometry"/>
                 </mxCell>
-                <mxCell id="uml-ui-control" parent="K-r6zoESDGYXJAML-7tc-1" style="shape=providedRequiredInterface;direction=south;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
+                <mxCell id="uml-ui-control" parent="K-r6zoESDGYXJAML-7tc-1" style="shape=providedRequiredInterface;direction=north;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
                     <mxGeometry height="30" width="30" x="235" y="385" as="geometry"/>
                 </mxCell>
-                <mxCell id="uml-control-client" parent="K-r6zoESDGYXJAML-7tc-1" style="shape=providedRequiredInterface;direction=south;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
+                <mxCell id="uml-control-client" parent="K-r6zoESDGYXJAML-7tc-1" style="shape=providedRequiredInterface;direction=north;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
                     <mxGeometry height="30" width="30" x="100" y="650" as="geometry"/>
                 </mxCell>
                 <mxCell id="uZK9KJRytndiy3gXqYut-0" edge="1" parent="K-r6zoESDGYXJAML-7tc-1" source="03xSST-vEka0JAqYSIus-7" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="uml-control-location" value="">
@@ -221,14 +221,14 @@
                         <mxPoint as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="uml-control-location" parent="K-r6zoESDGYXJAML-7tc-1" style="shape=providedRequiredInterface;direction=south;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
+                <mxCell id="uml-control-location" parent="K-r6zoESDGYXJAML-7tc-1" style="shape=providedRequiredInterface;direction=north;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
                     <mxGeometry height="30" width="30" x="235" y="550" as="geometry"/>
                 </mxCell>
             </root>
         </mxGraphModel>
     </diagram>
     <diagram id="X9aadDPqjbxV1nP0mqAK" name="Backend">
-        <mxGraphModel dx="1029" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="723" dy="655" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="lku5WeDtEPwW42H7CDpN-0"/>
                 <mxCell id="lku5WeDtEPwW42H7CDpN-1" parent="lku5WeDtEPwW42H7CDpN-0"/>
@@ -317,10 +317,10 @@
                 <mxCell id="bQE2ByCPaOzDmRnb4k_x-11" parent="LeqN7yemz2k_U0iQpAJr-3" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="Meldungen in der Datenbank speichern und lesen" vertex="1">
                     <mxGeometry height="60" width="210" x="240" y="15" as="geometry"/>
                 </mxCell>
-                <mxCell id="uml-api-logic" parent="lku5WeDtEPwW42H7CDpN-1" style="shape=providedRequiredInterface;direction=south;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
+                <mxCell id="uml-api-logic" parent="lku5WeDtEPwW42H7CDpN-1" style="shape=providedRequiredInterface;direction=north;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
                     <mxGeometry height="30" width="30" x="335" y="255" as="geometry"/>
                 </mxCell>
-                <mxCell id="uml-logic-data" parent="lku5WeDtEPwW42H7CDpN-1" style="shape=providedRequiredInterface;direction=south;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
+                <mxCell id="uml-logic-data" parent="lku5WeDtEPwW42H7CDpN-1" style="shape=providedRequiredInterface;direction=north;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
                     <mxGeometry height="30" width="30" x="335" y="442" as="geometry"/>
                 </mxCell>
             </root>
