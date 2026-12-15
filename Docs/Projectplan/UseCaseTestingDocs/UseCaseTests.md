@@ -5,11 +5,11 @@ Dies sind **geplante Testfälle**. Beobachtete und belegte Ergebnisse  werden er
 
 Für alle Tests gilt: isolierte Testdatenbank, dokumentierter Commit und dokumentierte Android-/Backend-Testumgebung. `P0 = 52.1205, 11.6276` ist ein Beispielpunkt in Magdeburg.   
 `I-A` und `I-B` bezeichnen zwei getrennte App-Installationen.  
-Für TC-UC3 gilt zusätzlich: `R` ist der noch zu definierende Sperrradius.  
+Für TC-UC3 gilt zusätzlich: `R` ist der für den Test beim Backend-Start konfigurierte Sperrradius; aktueller Erprobungswert: 30 m. Den verwendeten Wert im Testprotokoll festhalten.
 `Pnah` liegt weniger  als `R` von `P0` entfernt,  
 `Pfern` mehr als `R` von allen bisherigen Punkten derselben Installation.  
  `M1`, `M2` und `M3` sind drei unterschiedliche Meldungs-IDs und nur der Retry von `M1` verwendet dieselbe ID erneut.  
- *Vor TC-UC3 und TC-UC4 muss die Hotspot-Regel als konkreter Testwert feststehen.*
+ *TC-UC3 verwendet den Sperrradius in Metern; TC-UC4 verwendet die getrennte Clusterregel (derzeit 50 Bildschirmpixel, Cluster-Zoomstufe maximal 14).*
 
 
 ## TC-UC1 – Gemeinschaftliche Meldungen ansehen

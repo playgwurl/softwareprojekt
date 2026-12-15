@@ -270,7 +270,7 @@ von Punkten exakt auf der Grenze werden noch festgelegt.
 - **FA-08:** Pro Meldungs-ID wird höchstens ein Datensatz gespeichert. Eine erneute
   Übertragung eines bereits gespeicherten Vorgangs wird als bereits verarbeitet bestätigt.
 - **FA-11:** Bei einer neuen Meldungs-ID prüft das Backend, ob bereits eine Meldung
-  derselben Installations-ID innerhalb des festzulegenden Radius liegt. Ist das der Fall,
+  derselben Installations-ID innerhalb einschließlich des konfigurierten Radius liegt. Ist das der Fall,
   wird die neue Meldung abgelehnt. Meldungen anderer Installationen am selben Ort
   bleiben möglich. Entscheidend ist der Abstand zwischen den Meldepunkten.
 
@@ -287,7 +287,7 @@ von Punkten exakt auf der Grenze werden noch festgelegt.
 - Offizielle Grenzdatenquelle und Datenstand sowie Verhalten exakt auf der
   Grenze vor der technischen Umsetzung der Stadtgrenzenprüfung in Ticket 05 festlegen.
 - Datenbankschema und technische Absicherung der Eindeutigkeit (Ticket 03).
-- Größe des Radius gegen wiederholte Meldungen (Ticket 10).
+- Sperrradius aus Ticket10: konfigurierbarer Erprobungswert, derzeit 30 m; Anpassung nach Nutzungserfahrungen statt dauerhaft festgelegtem Optimalwert.
 - Unterstützte Android-Versionen und Testgeräte (Tickets 04 und 15).
 - Fehlerdarstellung und erneutes Senden in der App (Ticket 13).
 
@@ -317,3 +317,7 @@ Der Abrufvertrag für die Karte ist beschrieben; Umsetzung erfolgt in Ticket 06.
 Die JSON-Fehlerstruktur und die Fehlercodes sind festgelegt; Grenzdetails sind
 noch abzustimmen. Es wurde im Rahmen von Ticket02 bisher kein Anwendungscode
 implementiert und kein Laufzeittest durchgeführt.
+
+## Konkretisierung der Radiuskonfiguration
+
+Der Sperrradius R ist eine zentral konfigurierbare positive ganze Zahl in Metern (`Reporting:RepeatRadiusMeters` in `Backend/appsettings.json`). 30 m sind der aktuelle Erprobungswert, kein dauerhaft festgelegter Optimalwert. Entwickler können R anhand von Nutzungserfahrungen anpassen, um nützliche gemeinschaftliche Meldungen zu ermöglichen und räumliche Mehrfachmeldungen derselben Installation zu begrenzen. Änderungen gelten nach Backend-Neustart für neue Meldevorgänge; vorhandene Meldungen bleiben erhalten. Eine automatische Anpassung oder Einstellung durch App-Nutzer ist nicht implementiert. Die Regel erschwert wiederholte Meldungen, garantiert aber keinen vollständigen Missbrauchsschutz.

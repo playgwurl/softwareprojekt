@@ -36,14 +36,14 @@ Use Cases beschreiben den geplanten Ablauf aus Sicht der Nutzer. Eine Meldung is
 | Feld | Beschreibung |
 |---|---|
 | **Titel** | Erneute Meldung behandeln |
-| **Kurzbeschreibung** | Ein Nutzer meldet erneut; das Backend unterscheidet einen erneuten Übertragungsversuch vom neuen Meldevorgang und begrenzt räumliche Wiederholungen derselben Installation. |
+| **Kurzbeschreibung** | Der Nutzer meldet eine weitere Parkmöglichkeit oder sendet eine offene Meldung erneut. |
 | **Akteure** | Nutzer |
-| **Vorbedingung** | Der Nutzer löst eine Meldung aus oder wiederholt die Übertragung eines bereits begonnenen Meldevorgangs. |
-| **Beschreibung des Ablaufs** | 1. Die App sendet die Meldung mit Meldungs-ID und Installations-ID.<br>2. Das Backend erkennt eine bereits gespeicherte Meldungs-ID und legt dafür keinen zweiten Datensatz an.<br>3. Bei neuer Meldungs-ID prüft es, ob ein früherer Meldepunkt derselben Installation innerhalb des festgelegten Radius um den neuen Punkt liegt.<br>4. Außerhalb dieses Radius speichert das Backend die neue gültige Meldung; innerhalb lehnt es sie ab.<br>5. Die App zeigt das Ergebnis an. |
-| **Nachbedingung bei Erfolg** | Eine zulässige neue Meldung ist genau einmal gespeichert. Eine identisch erneut übertragene, bereits gespeicherte Meldung wird als bereits gespeichert bestätigt und erzeugt keinen zweiten Datensatz. |
-| **Nachbedingung bei Misserfolg** | Ein neuer Meldepunkt innerhalb des Radius derselben Installation wird abgelehnt und nicht gespeichert. |
-| **Anmerkungen** | Meldungen anderer Installationen am selben Ort bleiben möglich. Entscheidend ist der Abstand der Meldepunkte, nicht die Überschneidung gezeichneter Radien. Die Radiusgröße bleibt anpassbar. |
-| **History** | Entwurf für Meilenstein 1; FA-08, FA-11. |
+| **Vorbedingung** | Die App ist geöffnet. |
+| **Beschreibung des Ablaufs** | 1. Der Nutzer tippt auf den Meldebutton.<br>2. Die App sendet eine offene Meldung erneut oder meldet die aktuelle Position als neuen Punkt.<br>3. Wurde dieselbe Meldung schon gespeichert, bestätigt das System sie erneut. Eine neue Meldung wird abgelehnt, wenn dieselbe App-Installation bereits einen Punkt im Sperrradius gemeldet hat. Andernfalls wird die neue Meldung gespeichert, sofern sie zulässig ist.<br>4. Die App zeigt die Bestätigung oder Ablehnung an. |
+| **Nachbedingung bei Erfolg** | Die Meldung ist einmal gespeichert. |
+| **Nachbedingung bei Misserfolg** | Eine abgelehnte Meldung erzeugt keinen weiteren Eintrag. |
+| **Anmerkungen** | Der Sperrradius ist anpassbar. Aktuell werden 30 m einschließlich der Grenze erprobt. Meldungen anderer App-Installationen zählen bei dieser Prüfung nicht mit. Zur Rückmeldung bei einer unklaren Übertragung siehe UC-5.
+| **History** | Entwurf für Meilenstein 1, für Meilenstein 3 konkretisiert. FA-08, FA-11. |
 
 ## UC-4
 
@@ -56,7 +56,7 @@ Use Cases beschreiben den geplanten Ablauf aus Sicht der Nutzer. Eine Meldung is
 | **Beschreibung des Ablaufs** | 1. Der Nutzer betrachtet die Kartenansicht.<br>2. Die App fasst nahe Meldungen für die Darstellung zu Hotspots zusammen.<br>3. Die App zeigt die Häufung mit Anzahl oder Stärke an.<br>4. Der Nutzer kann die einzelnen Meldungen weiterhin nachvollziehen. |
 | **Nachbedingung bei Erfolg** | Hotspots und die zugrunde liegenden einzelnen Meldungen sind erkennbar. |
 | **Nachbedingung bei Misserfolg** | Liegen keine geeigneten Häufungen vor, zeigt die App die vorhandenen Einzelmeldungen ohne Hotspot an. |
-| **Anmerkungen** | Ein Hotspot zeigt Nutzermeldungen, keine aktuell freien Stellplätze oder geprüfte Parkberechtigung. |
+| **Anmerkungen** | Ein Hotspot zeigt Nutzermeldungen, keine aktuell freien Stellplätze oder geprüfte Parkberechtigung. Die Gruppierung nutzt derzeit 50 Bildschirmpixel bis Zoomstufe 14; sie ist unabhängig vom Sperrradius in Metern. |
 | **History** | Entwurf für Meilenstein 1; FA-02, FA-09. |
 
 ## UC-5
