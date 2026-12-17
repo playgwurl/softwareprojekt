@@ -1,36 +1,33 @@
 @startuml
-title Nahe Meldungen als Hotspots darstellen (FA-09, Entwurf: App-Variante)
+title Nahe Meldungen als Hotspots darstellen (FA-09)
 
 actor Nutzer
-participant "Android-App" as App
-participant "Hotspot-Darstellung (App)" as Hotspots
-participant "Backend-API" as API
-participant "Datenzugriff" as Zugriff
-database "SQLite" as DB
+participant "Kartenansicht\n(MapScreen)" as App
+participant "Meldungsabruf\n(ReportController)" as Abruf
+participant "Kartendarstellung\n(MapLibre)" as Karte
 
-Nutzer -> App: Karte öffnen oder aktualisieren
-App -> API: Gemeinschaftliche Meldungen abrufen
-API -> Zugriff: Gespeicherte Meldungen anfordern
-Zugriff -> DB: Meldungen lesen
-DB --> Zugriff: Meldungen mit Positionen
-Zugriff --> API: Meldungen
-API --> App: Meldungen
-
-App -> Hotspots: Meldungen für Kartenansicht aufbereiten
-Hotspots -> Hotspots: Räumlich nahe Meldungen gruppieren
-
-alt Einzelne Meldung
-    Hotspots --> App: Einzelnen Marker bereitstellen
-else Mehrere nahe Meldungen
-    Hotspots --> App: Hotspot mit Anzahl der Meldungen bereitstellen
+alt Karte öffnen oder aktualisieren
+    Nutzer -> App: Karte öffnen oder aktualisieren
+    ref over App, Abruf: Gemeinschaftliche Meldungen abrufen (UC1)
+    Abruf --> App: Geladene Meldungen im Meldungszustand
+    App -> App: Meldungen bei geladenem Kartenstil\nin GeoJSON-Punkte umwandeln
+    App -> Karte: setGeoJson(...) für reports-source
+else Karte mit geladenen Meldepunkten zoomen
+    Nutzer -> Karte: Karte hinein- oder herauszoomen
 end
 
-App --> Nutzer: Marker und Hotspots auf Karte anzeigen
-
-note over App, Hotspots
-  Entwurf: Gruppierung in der Android-App.
-  Ort und genaue Regel werden im Projektverluf geanauer festgelegt.
-  Hotspots zeigen Nutzermeldungen, keine bestätigten freien Plätze.
+note over App, Abruf
+  * UC1 zeigt den vollständigen Meldungsabruf.
+  * UC4 nutzt beim Zoomen die bereits geladenen Punkte.
 end note
+
+Karte -> Karte: Darstellung für aktuelle Zoomstufe bestimmen\nClusterradius 50 Bildschirmpixel, maximal Zoomstufe 14
+
+opt Gruppierte Meldungen vorhanden
+    Karte --> Nutzer: Blaue Hotspots mit Meldungsanzahl anzeigen (point_count)
+end
+opt Ungeclusterte Meldungen vorhanden
+    Karte --> Nutzer: Einzelmeldungen als rote Punkte anzeigen
+end
 
 @enduml

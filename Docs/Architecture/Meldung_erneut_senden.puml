@@ -2,47 +2,64 @@
 title Meldung prüfen: Übertragung und Radius (FA-08, FA-11)
 
 actor Nutzer
-participant "Android-App" as App
+participant "Kartenansicht\n(MapScreen)" as App
+participant "Meldungsspeicher\n(PendingReportStore)" as Speicher
+participant "API-Client\n(ParkingReportApi)" as Client
 participant "Backend-API" as API
-participant "Meldungslogik" as Logik
-participant "Datenzugriff" as Zugriff
+participant "Datenzugriff\n(MeldungRepository)" as Zugriff
 database "SQLite" as DB
 
-Nutzer -> App: Meldung absenden oder erneut versuchen
-App -> API: POST /api/meldungen\nInstallations-ID, Meldungs-ID und Koordinaten
-API -> Logik: Meldung prüfen
+Nutzer -> App: Meldebutton drücken
 
-Logik -> Zugriff: Meldungs-ID nachschlagen
-Zugriff -> DB: Meldungs-ID suchen
-DB --> Zugriff: Ergebnis
-Zugriff --> Logik: Ergebnis
+alt Offene Meldung wird erneut gesendet
+    App -> App: Meldungs-ID, Installations-ID und Position beibehalten
+else Neue Meldung
+    App -> App: Neue Meldungs-ID erzeugen\nInstallations-ID und erfasste Position übernehmen
+    App -> Speicher: save(Meldung)
+end
 
-alt Meldungs-ID bereits vorhanden
-    Logik --> API: Bereits verarbeitet\nUrsprünglichen Zeitstempel beibehalten
+App -> Client: sendInBackground(Meldung, ...)
+Client -> API: POST /api/meldungen (HTTP)\nMeldungs-ID, Installations-ID und Koordinaten
+API -> API: Eingaben und Stadtgrenze prüfen (UC2)
+API -> Zugriff: CreateChecked(..., Lage im Stadtgebiet, Sperrradius)
+Zugriff -> DB: Schreibtransaktion starten\nMeldungs-ID nachschlagen
+DB --> Zugriff: Suchergebnis
+
+alt Meldungs-ID bereits gespeichert
+    Zugriff --> API: Vorhandene Meldung
+    API -> API: Installations-ID und Koordinaten vergleichen
+    alt Daten stimmen überein
+        API --> Client: HTTP 200, bereits_gespeichert\nUrsprünglicher Zeitstempel
+    else Daten weichen ab
+        API --> Client: HTTP 409, MELDUNGS_ID_KONFLIKT
+    end
 else Neue Meldungs-ID
-    Logik -> Zugriff: Meldungen derselben Installations-ID abrufen
-    Zugriff -> DB: Meldungen suchen
-    DB --> Zugriff: Vorhandene Positionen
-    Zugriff --> Logik: Vorhandene Positionen
-    Logik -> Logik: Abstand zum neuen Meldepunkt prüfen
+    alt Punkt außerhalb Magdeburgs
+        Zugriff --> API: Standort außerhalb des Stadtgebiets
+        API --> Client: HTTP 422, AUSSERHALB_STADTGEBIET
+    else Punkt innerhalb Magdeburgs
+        Zugriff -> DB: Bisherige Punkte derselben Installation lesen
+        DB --> Zugriff: Gespeicherte Punkte
+        Zugriff -> Zugriff: Abstände berechnen und\nmit dem eingestellten Sperrradius vergleichen
 
-    alt Meldung innerhalb des Radius vorhanden
-        Logik --> API: Neue Meldung ablehnen
-    else Keine Meldung innerhalb des Radius
-        Logik -> Zugriff: Neue Meldung speichern
-        Zugriff -> DB: ID, Installations-ID und Position speichern
-        DB --> Zugriff: Speicherung bestätigt
-        Zugriff --> Logik: Erfolg
-        Logik --> API: Meldung gespeichert
+        alt Früherer Punkt liegt im Sperrradius (Grenze zählt mit)
+            Zugriff --> API: Wiederholte Meldung im Sperrradius
+            API --> Client: HTTP 409, MELDUNG_IN_DER_NAEHE
+        else Kein früherer Punkt im Sperrradius
+            Zugriff -> DB: Neue Meldung mit Zeitstempel speichern\nTransaktion abschließen
+            DB --> Zugriff: Speicherung bestätigt
+            Zugriff --> API: Gespeicherte Meldung
+            API --> Client: HTTP 201, gespeichert
+        end
     end
 end
 
-API --> App: Ergebnis der Prüfung\nNeu gespeichert: HTTP 201, gespeichert\nBereits gespeichert: HTTP 200, bereits_gespeichert\nErfolg enthält Meldungs-ID und Zeitstempel
-App --> Nutzer: Rückmeldung anzeigen
-
-note over App, API
-  Beim erneuten Senden bleiben IDs und Koordinaten unverändert.
-  Beide Erfolgsfälle führen zur Erfolgsanzeige in App
-end note
+Client --> App: onResponse(HTTP-Status)
+App -> Speicher: clear()
+alt HTTP 200 oder 201
+    App --> Nutzer: Erfolg anzeigen
+else HTTP 409 oder 422
+    App --> Nutzer: Ablehnung mit HTTP-Status anzeigen
+end
 
 @enduml
