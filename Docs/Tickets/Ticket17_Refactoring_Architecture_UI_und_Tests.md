@@ -4,7 +4,7 @@
 Refactoring_Architecture_UI_und_Tests
 
 # Produktversion
-
+- `bd33104` auf `main` (PR #38).
 
 # MPM-Netzplan-Assignment
 - **J:** Bedienung, Fehlerbehandlung und Qualitätsziele prüfen.
@@ -23,19 +23,18 @@ Refactoring_Architecture_UI_und_Tests
 - Android-Emulator oder Testgerät und eine isolierte Testdatenbank.
 
 # Erwartetes Verhalten
-- Wichtig der bestehende Code soll sich an der ursprünglich definierten Architektur aus der Projektplanung halten. 
-- Der bestehende Code wird mit dem Architekturentwurf abgeglichen. Abweichungen werden bewertet und entweder im Code korrigiert oder als begründete Entwurfsänderung in den Diagrammen nachgeführt.
-- Oberfläche, Ablaufsteuerung und Datenzugriff werden hinsichtlich ihrer Zuständigkeiten geprüft und bei Bedarf klarer getrennt.
-- Das fachliche Verhalten und der bestehende API-Vertrag bleiben beim Refactoring erhalten.
-- Ungenutzter Code, unnötige Duplikate und überflüssige Abhängigkeiten werden entfernt. Benennungen und Formatierung werden vereinheitlicht.
-- Die Benutzeroberfläche wird auf Verständlichkeit, Lesbarkeit und konsistente Bedienung geprüft. Festgestellte Schwächen werden gezielt verbessert.
-- Geeignete Coneventions aus der SEITPM-Vorlesung werden angewendet. 
-- Offene Prüfungen aus dem Ticket08-Protokoll werden durchgeführt oder mit vorhandenen Nachweisen abgeglichen. Dazu gehören leere Meldungslisten, Abruffehler, Wiederherstellung, langsame Antworten und Lebenszykluswechsel.
-- Nach den Änderungen wird durch geeignete Regressionstests geprüft, ob Melden, Abrufen und Darstellen weiterhin funktionieren.
+- Infrastruktur-, Komponenten-, Klassen- und Sequenzdiagramme an den implementierten Stand anpassen.
+- Abweichungen vom MS2-Entwurf pro Architekturabbildung begründen.
+- Bestehendes App-Verhalten und API-Vertrag für die Abgabe beibehalten.
 
 # Beobachtetes Verhalten
-- Vor Beginn werden Produktversion, festgestellte Architekturabweichungen, Codeprobleme und Schwächen der Oberfläche festgehalten.
-- Durchgeführte Änderungen sowie Ergebnisse der anschließenden Prüfungen werden im Ticketprotokoll dokumentiert.
+- Technische Infrastruktur, Komponenten und Klassendiagramme für Frontend und Backend aktualisiert.
+- Sequenzdiagramme für UC1 bis UC5 an den implementierten Ablauf angepasst.
+- Planung, Ist-Stand und Abweichungen in `Docs/Architecture/Refactoring_Notizen.md` festgehalten.
+- Fünf PlantUML-Quellen auf Syntax und drei draw.io-Dateien auf XML-Struktur geprüft.
+- App- und Backend-Code blieben unverändert. Die Laufzeittests sind in den Testprotokollen zu Ticket 12 und 14 dokumentiert.
 
 # Zusammenfassung
-
+- Architektur- und Dokuabgleich in PR #38 abgeschlossen.
+- Offen bleiben der automatische Kartenabruf nach dem Melden (UC2) und die Anzeige der laufenden Übertragung (UC5).
+- Für Folgetickets vorgesehen sind die Auslagerung des Sendeablaufs aus `MapScreen` und ausstehende Prüfungen aus dem Ticket08-Protokoll.
