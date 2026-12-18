@@ -1,5 +1,7 @@
 # Use Cases – Freepark
 
+> **Hinweis zum Ist-Stand.** UC2 und UC5 sind teilweise umgesetzt. Bei UC2 aktualisiert der Nutzer die Karte nach dem Melden über „Aktualisieren“. Bei UC5 fehlt die Anzeige einer laufenden Übertragung. Die offenen Punkte werden in einem Folgeticket erfasst.
+
 Use Cases beschreiben den geplanten Ablauf aus Sicht der Nutzer. Eine Meldung ist ein Hinweis auf eine von Nutzern als kostenlos eingeschätzte Parkmöglichkeit, keine Bestätigung eines aktuell freien oder rechtlich geprüften Stellplatzes.  
 **Beschreibung des Soll-Verhaltens**
 
