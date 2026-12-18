@@ -1,10 +1,10 @@
 <mxfile host="65bd71144e">
     <diagram id="rE_SdwvPMoNgm_-pziTm" name="Component-Diagramm">
-        <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="1035" dy="756" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
-                <mxCell id="master-title" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=18;fontStyle=1;" value="FreeparkMD · Technische Infrastruktur (Ist-Stand)" vertex="1">
+                <mxCell id="master-title" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=18;fontStyle=1;" value="FreeparkMD Technische Infrastruktur" vertex="1">
                     <mxGeometry height="37" width="784" x="32" y="22" as="geometry"/>
                 </mxCell>
                 <mxCell id="developer-host" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;" value="Test-PC" vertex="1">
@@ -71,7 +71,7 @@
         </mxGraphModel>
     </diagram>
     <diagram id="V2qspJpB34Ux6S291I4g" name="Frontend">
-        <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="1049" dy="766" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="K-r6zoESDGYXJAML-7tc-0"/>
                 <mxCell id="K-r6zoESDGYXJAML-7tc-1" parent="K-r6zoESDGYXJAML-7tc-0"/>
@@ -218,7 +218,7 @@
         </mxGraphModel>
     </diagram>
     <diagram id="X9aadDPqjbxV1nP0mqAK" name="Backend">
-        <mxGraphModel dx="833" dy="727" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="896" dy="654" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="lku5WeDtEPwW42H7CDpN-0"/>
                 <mxCell id="lku5WeDtEPwW42H7CDpN-1" parent="lku5WeDtEPwW42H7CDpN-0"/>
