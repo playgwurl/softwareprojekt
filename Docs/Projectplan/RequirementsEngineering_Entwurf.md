@@ -1,4 +1,4 @@
-﻿# Funktionale und nichtfunktionale Anforderungen
+# Funktionale und nichtfunktionale Anforderungen
 
 **Projekt:** Android-App für kostenlose Parkmöglichkeiten in Magdeburg  
 **Status:** Vorschläge zur Abstimmung. **Kern** = für die erste Version empfohlen; **Optional** = mögliche Erweiterung.
@@ -46,7 +46,7 @@ Funktionale Anforderungen beschreiben, **was** das System leisten soll: seine ko
 | FA-08 | Doppelte Übertragungen erkennen | Die App erzeugt für jeden neuen Meldevorgang eine eindeutige technische Meldungs-ID und übermittelt sie zusammen mit der Position. Bei erneuten Übertragungsversuchen desselben Vorgangs bleiben ID und Meldungsinhalt unverändert. Das Backend speichert pro Meldungs-ID höchstens einen Datensatz. Ob ein neuer Meldevorgang zulässig ist, richtet sich zusätzlich nach FA-11. | Kern |
 | FA-09 | Hotspots darstellen | Räumlich nahe Meldungen werden zusammengefasst. Ihre Anzahl wird durch eine Zahl oder die Stärke der Darstellung erkennbar. | Kern |
 | FA-10 | Rückmeldung geben | Die App zeigt an, ob eine Meldung übertragen wird, erfolgreich gespeichert wurde oder ein Fehler aufgetreten ist. Bei Fehlern kann der Nutzer erneut versuchen. | Kern |
-| FA-11 | Wiederholte Meldungen begrenzen | Die App verwendet eine dauerhaft lokal gespeicherte, zufällig erzeugte Installations-ID; ein Benutzerprofil ist nicht erforderlich. Bei einer neuen Meldungs-ID prüft das Backend, ob bereits eine Meldung derselben Installations-ID innerhalb eines festgelegten Radius um den neuen Meldepunkt gespeichert ist. In diesem Fall wird die neue Meldung abgelehnt. Entscheidend ist der Abstand zwischen den Meldepunkten; eine bloße Überschneidung ihrer Radien reicht für eine Ablehnung nicht aus. Meldungen anderer Installationen am selben Ort bleiben möglich. Die Größe des Radius wird noch festgelegt. | Kern |
+| FA-11 | Wiederholte Meldungen begrenzen | Die App verwendet eine dauerhaft lokal gespeicherte, zufällig erzeugte Installations-ID; ein Benutzerprofil ist nicht erforderlich. Bei einer neuen Meldungs-ID prüft das Backend, ob bereits eine Meldung derselben Installations-ID innerhalb eines festgelegten Radius um den neuen Meldepunkt gespeichert ist. In diesem Fall wird die neue Meldung abgelehnt. Entscheidend ist der Abstand zwischen den Meldepunkten; eine bloße Überschneidung ihrer Radien reicht für eine Ablehnung nicht aus. Meldungen anderer Installationen am selben Ort bleiben möglich. Der Radius ist entwicklerseitig konfigurierbar; der aktuelle Erprobungswert beträgt 30 m. Ziel ist eine anhand von Nutzungserfahrungen anpassbare Begrenzung räumlicher Mehrfachmeldungen. Details und Prüfkriterien stehen im Abschnitt „Konfigurierbare Radiusregel“. | Kern |
 
 ## Nichtfunktionale Anforderungen (NFA)
 
@@ -66,3 +66,12 @@ Nichtfunktionale Anforderungen beschreiben, **wie** das System arbeiten soll. Si
 
 # Einordnungen:
 - Kostenlos: Parkplätze, die der Nutzer als kostenfrei empfindet. Ähnlich wie bei der Blitzer app geht der Mensch davon aus, aus Erfahrung, Vorwissen oder Infos dort befände sich ein Blitzer. Nach gleichem Ansatz verfolgen wir die Nutzung von Parkplätzen. Der Nutzer weiß hier kann ich ruhig stehen, hier wird nicht kontrolliert.
+
+## Konfigurierbare Radiusregel (FA-11)
+
+Der Sperrradius R ist eine zentral konfigurierbare positive ganze Zahl in Metern (`Reporting:RepeatRadiusMeters` in `Backend/appsettings.json`). 30 m sind der aktuelle Erprobungswert, kein dauerhaft festgelegter Optimalwert. Entwickler können R anhand von Nutzungserfahrungen anpassen, um nützliche gemeinschaftliche Meldungen zu ermöglichen und räumliche Mehrfachmeldungen derselben Installation zu begrenzen. Änderungen gelten nach Backend-Neustart für neue Meldevorgänge; vorhandene Meldungen bleiben erhalten. Eine automatische Anpassung oder Einstellung durch App-Nutzer ist nicht implementiert. Die Regel erschwert wiederholte Meldungen, garantiert aber keinen vollständigen Missbrauchsschutz.
+
+- Prüfkriterium: Bei aktivem R wird eine neue Meldung derselben Installation mit Abstand <= R abgelehnt; bei Abstand > R und erfüllten übrigen Regeln gespeichert.
+- Prüfkriterium: Derselbe Abstand von 25 m wird bei R = 30 m abgelehnt und nach Neustart mit R = 20 m zugelassen (jeweils isolierte Testdaten).
+- Identischer Retry und Meldungen anderer Installationen bleiben von dieser Radiusablehnung ausgenommen.
+- Abgrenzung FA-09: Der Clusterradius der Kartendarstellung beträgt derzeit 50 Bildschirmpixel bis Cluster-Zoomstufe 14 und ist keine geografische Sperrregel.

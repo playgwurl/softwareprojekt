@@ -1,0 +1,69 @@
+@startuml
+title UC-5: Rückmeldung und erneute Übertragung (FA-08, FA-10)
+
+actor Nutzer
+participant "Kartenansicht\n(MapScreen)" as App
+participant "Meldungsspeicher\n(PendingReportStore)" as Speicher
+participant "API-Client\n(ParkingReportApi)" as Client
+participant "Backend-API" as API
+participant "Datenzugriff\n(MeldungRepository)" as Zugriff
+
+Nutzer -> App: Meldung auslösen
+App -> Speicher: save(Meldung)\nMeldungs-ID, Installations-ID und Koordinaten
+App -> Client: sendInBackground(Meldung, ...)
+Client -> API: POST /api/meldungen (HTTP)
+
+opt Anfrage erreicht das Backend
+    ref over API, Zugriff: Neue Meldung prüfen und speichern (UC2)
+end
+
+alt Speicherung bestätigt
+    API --> Client: HTTP 201, gespeichert
+    Client --> App: onResponse(201)
+    App -> Speicher: clear()
+    App --> Nutzer: Erfolg anzeigen
+else Ausdrückliche Ablehnung
+    API --> Client: HTTP 400, 409 oder 422
+    Client --> App: onResponse(HTTP-Status)
+    App -> Speicher: clear()
+    App --> Nutzer: Ablehnung mit HTTP-Status anzeigen
+else Ergebnis bleibt unklar
+    alt Erfolgsantwort geht nach Speicherung verloren
+        API ->x Client: HTTP 201 erreicht den Client nicht
+        Client --> App: onError(Fehlermeldung)
+    else Sonstiger Verbindungsfehler
+        Client --> App: onError(Fehlermeldung)
+    else Backend meldet einen internen Fehler
+        API --> Client: HTTP 500
+        Client --> App: onResponse(500)
+    end
+    App -> App: Offene Meldung lokal behalten
+    App --> Nutzer: Übertragungsfehler oder „Keine Bestätigung“ anzeigen
+end
+
+opt Offene Meldung vorhanden und Nutzer tippt erneut
+    Nutzer -> App: Meldebutton erneut drücken
+    App -> Client: sendInBackground(...) mit derselben Meldung
+    Client -> API: POST mit unveränderter Meldungs-ID,\nInstallations-ID und Position
+
+    opt Anfrage erreicht das Backend
+        ref over API, Zugriff: Meldungs-ID und Daten prüfen (UC3)
+    end
+    alt Meldung bereits identisch gespeichert oder neu gespeichert
+        API --> Client: HTTP 200, bereits_gespeichert\noder HTTP 201, gespeichert
+        Client --> App: onResponse(200 oder 201)
+        App -> Speicher: clear()
+        App --> Nutzer: Erfolg anzeigen
+    else Ausdrückliche Ablehnung
+        API --> Client: HTTP 400, 409 oder 422
+        Client --> App: onResponse(HTTP-Status)
+        App -> Speicher: clear()
+        App --> Nutzer: Ablehnung mit HTTP-Status anzeigen
+    else Erneut keine Bestätigung
+        Client --> App: onError(...) oder onResponse(500)
+        App -> App: Offene Meldung lokal behalten
+        App --> Nutzer: Fehlerhinweis anzeigen
+    end
+end
+
+@enduml

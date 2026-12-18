@@ -2,36 +2,47 @@
 title Gemeinschaftliche Meldungen auf der Karte anzeigen (FA-01, FA-02, FA-07)
 
 actor Nutzer
-participant "Android-App" as App
+participant "Kartenansicht\n(MapScreen)" as App
+participant "Meldungsabruf\n(ReportController)" as Abruf
+participant "API-Client\n(ParkingReportApi)" as Client
 participant "Backend-API" as API
-participant "Datenzugriff" as Zugriff
+participant "Datenzugriff\n(MeldungRepository)" as Zugriff
 database "SQLite" as DB
 
-Nutzer -> App: Karte öffnen
-App --> Nutzer: Karte von Magdeburg anzeigen
-App -> API: Gemeinschaftliche Meldungen abrufen (HTTPS)
+alt Kartenansicht öffnen
+    Nutzer -> App: Karte öffnen
+    App --> Nutzer: Karte von Magdeburg anzeigen
+else Manuell laden
+    Nutzer -> App: Aktualisieren oder erneut versuchen
+end
+
+App -> Abruf: loadReports()
+Abruf -> Abruf: Ladezustand setzen
+Abruf -> Client: loadInBackground(...)
+Client -> API: GET /api/meldungen (HTTP)\n10.0.2.2:5244 im Emulator
 
 alt Backend nicht erreichbar oder Abruf fehlgeschlagen
-    API --> App: Fehler / keine Antwort
-    App --> Nutzer: Hinweis anzeigen; Karte bleibt bedienbar
+    opt Backend meldet einen internen Fehler
+        API --> Client: HTTP 500
+    end
+    Client --> Abruf: onError(Fehlermeldung)
+    Abruf --> App: Fehlerzustand; vorhandene Meldungen bleiben erhalten
+    App --> Nutzer: Hinweis und „Erneut versuchen“ anzeigen
 else Abruf erfolgreich
-    API -> Zugriff: Meldungen anfordern
+    API -> Zugriff: GetAll()
     Zugriff -> DB: Gespeicherte Meldungen lesen
-    DB --> Zugriff: Meldungen mit Position und Zeitstempel
-    Zugriff --> API: Meldungen
-    API --> App: Meldungen
+    DB --> Zugriff: Gespeicherte Einträge
+    Zugriff --> API: Meldungsliste
+    API --> Client: HTTP 200 mit JSON-Liste\nMeldungs-ID, Position und Zeitstempel
+    Client --> Abruf: onSuccess(Liste von MapReport)
+    Abruf --> App: Aktualisierter Meldungszustand
+    App -> App: Meldungspunkte an MapLibre übergeben
 
     alt Keine Meldungen vorhanden
-        App --> Nutzer: Leere Karte anzeigen
+        App --> Nutzer: Karte ohne Meldepunkte anzeigen
     else Meldungen vorhanden
-        App -> App: Positionen auf Karte darstellen
         App --> Nutzer: Gemeinschaftliche Meldungen anzeigen
     end
 end
-
-note over App, API
-  Für den Abruf sind weder eine eigene Meldung
-  noch eine Standortfreigabe erforderlich.
-end note
 
 @enduml

@@ -1,327 +1,317 @@
 <mxfile host="65bd71144e">
     <diagram id="rE_SdwvPMoNgm_-pziTm" name="Component-Diagramm">
-        <mxGraphModel dx="1476" dy="1148" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="1035" dy="756" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
-                <mxCell id="RxkH9SoqKyrhlaEI8a7C-9" edge="1" parent="1" source="RxkH9SoqKyrhlaEI8a7C-1" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="RxkH9SoqKyrhlaEI8a7C-3" value="">
+                <mxCell id="master-title" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;fontSize=18;fontStyle=1;" value="FreeparkMD Technische Infrastruktur" vertex="1">
+                    <mxGeometry height="37" width="784" x="32" y="22" as="geometry"/>
+                </mxCell>
+                <mxCell id="developer-host" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;" value="Test-PC" vertex="1">
+                    <mxGeometry height="526" width="500" x="60" y="104" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-client-side" edge="1" parent="1" source="RxkH9SoqKyrhlaEI8a7C-1" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="uml-api" value="">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="RxkH9SoqKyrhlaEI8a7C-12" connectable="0" parent="RxkH9SoqKyrhlaEI8a7C-9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Meldungen senden/ abrufen HTTPS" vertex="1">
-                    <mxGeometry relative="1" x="-0.1185" y="-2" as="geometry">
-                        <mxPoint x="2" y="-15" as="offset"/>
-                    </mxGeometry>
+                <mxCell id="api-provider-side" edge="1" parent="1" source="uml-api" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="RxkH9SoqKyrhlaEI8a7C-3" value="">
+                    <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="RxkH9SoqKyrhlaEI8a7C-1" parent="1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;&lt;b&gt;Android-App&amp;nbsp;&lt;/b&gt;&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;Kotlin&lt;/span&gt;&lt;/div&gt;" vertex="1">
-                    <mxGeometry height="90" width="180" x="360" y="60" as="geometry"/>
+                <mxCell id="RxkH9SoqKyrhlaEI8a7C-10" edge="1" parent="1" source="RxkH9SoqKyrhlaEI8a7C-3" style="edgeStyle=none;html=1;endArrow=open;startArrow=none;" target="RxkH9SoqKyrhlaEI8a7C-5" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="map-client-side" edge="1" parent="1" source="RxkH9SoqKyrhlaEI8a7C-1" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="uml-map" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="map-provider-side" edge="1" parent="1" source="uml-map" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="openfreemap" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="RxkH9SoqKyrhlaEI8a7C-1" parent="1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;Android-App im Emulator&lt;/b&gt;&lt;div&gt;Kotlin · Jetpack Compose · MapLibre&lt;/div&gt;&lt;div&gt;Zeigt Karte und Hotspots, erfasst den Standort,&lt;/div&gt;&lt;div&gt;sendet und lädt Meldungen.&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="107" width="429" x="79" y="151" as="geometry"/>
                 </mxCell>
                 <mxCell id="RxkH9SoqKyrhlaEI8a7C-2" parent="RxkH9SoqKyrhlaEI8a7C-1" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
                     <mxGeometry height="20" relative="1" width="20" x="1" as="geometry">
                         <mxPoint x="-27" y="7" as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="RxkH9SoqKyrhlaEI8a7C-10" edge="1" parent="1" source="RxkH9SoqKyrhlaEI8a7C-3" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="RxkH9SoqKyrhlaEI8a7C-5" value="">
-                    <mxGeometry relative="1" as="geometry"/>
-                </mxCell>
-                <mxCell id="RxkH9SoqKyrhlaEI8a7C-11" connectable="0" parent="RxkH9SoqKyrhlaEI8a7C-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Meldungen speichern/ lesen" vertex="1">
-                    <mxGeometry relative="1" x="0.0222" y="6" as="geometry">
-                        <mxPoint x="-6" y="24" as="offset"/>
-                    </mxGeometry>
-                </mxCell>
-                <mxCell id="RxkH9SoqKyrhlaEI8a7C-3" parent="1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;&lt;b&gt;Backend&lt;/b&gt;&amp;nbsp;&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;C# / ASP.NET Core&amp;nbsp;&lt;/span&gt;&lt;/div&gt;" vertex="1">
-                    <mxGeometry height="90" width="180" x="360" y="270" as="geometry"/>
+                <mxCell id="RxkH9SoqKyrhlaEI8a7C-3" parent="1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;Backend&lt;/b&gt;&lt;div&gt;ASP.NET Core · .NET 8&lt;/div&gt;&lt;div&gt;Prüft Meldungen, erkennt Wiederholungen&lt;/div&gt;&lt;div&gt;und stellt gespeicherte Meldungen bereit.&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="103" width="429" x="79" y="353" as="geometry"/>
                 </mxCell>
                 <mxCell id="RxkH9SoqKyrhlaEI8a7C-4" parent="RxkH9SoqKyrhlaEI8a7C-3" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
                     <mxGeometry height="20" relative="1" width="20" x="1" as="geometry">
                         <mxPoint x="-27" y="7" as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="RxkH9SoqKyrhlaEI8a7C-5" parent="1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;Datenbank&lt;/b&gt;&lt;div&gt;SQLite&lt;/div&gt;" vertex="1">
-                    <mxGeometry height="90" width="180" x="360" y="469" as="geometry"/>
+                <mxCell id="RxkH9SoqKyrhlaEI8a7C-5" parent="1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;SQLite-Datei&lt;/b&gt;&lt;div&gt;data/freepark.db (Standardpfad)&lt;/div&gt;&lt;div&gt;Speichert Meldungen mit Position und Zeitstempel.&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="83" width="321" x="133" y="520" as="geometry"/>
                 </mxCell>
-                <mxCell id="RxkH9SoqKyrhlaEI8a7C-6" parent="RxkH9SoqKyrhlaEI8a7C-5" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
+                <mxCell id="openfreemap" parent="1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;OpenFreeMap&lt;/b&gt;&lt;div&gt;Externer Kartendienst&lt;/div&gt;&lt;div&gt;Liefert den Kartenstil&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="107" width="193" x="650" y="151" as="geometry"/>
+                </mxCell>
+                <mxCell id="openfreemap-module" parent="openfreemap" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
                     <mxGeometry height="20" relative="1" width="20" x="1" as="geometry">
                         <mxPoint x="-27" y="7" as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="RxkH9SoqKyrhlaEI8a7C-13" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="RxkH9SoqKyrhlaEI8a7C-18" value="">
-                    <mxGeometry height="50" relative="1" width="50" as="geometry">
-                        <Array as="points">
-                            <mxPoint x="600" y="100"/>
-                        </Array>
-                        <mxPoint x="540" y="100" as="sourcePoint"/>
-                        <mxPoint x="660" y="100" as="targetPoint"/>
-                    </mxGeometry>
+                <mxCell id="uml-api" parent="1" style="shape=providedRequiredInterface;direction=north;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
+                    <mxGeometry height="30" width="30" x="278.5" y="290.5" as="geometry"/>
                 </mxCell>
-                <mxCell id="RxkH9SoqKyrhlaEI8a7C-17" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=4;spacingRight=4;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
-                    <mxGeometry height="14" width="20" x="440" y="380" as="geometry"/>
+                <mxCell id="uml-map" parent="1" style="shape=providedRequiredInterface;direction=west;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
+                    <mxGeometry height="30" width="30" x="595" y="189.5" as="geometry"/>
                 </mxCell>
-                <mxCell id="RxkH9SoqKyrhlaEI8a7C-18" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="Karte darstellen, Standort erfassen, Meldungs-ID erzeugen, Meldungen senden &amp;amp; Abrufen" vertex="1">
-                    <mxGeometry height="60" width="210" x="600" y="70" as="geometry"/>
+                <mxCell id="api-transport-label" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" value="HTTP · GET und POST&amp;nbsp;" vertex="1">
+                    <mxGeometry height="70" width="225" x="320" y="271" as="geometry"/>
                 </mxCell>
-                <mxCell id="RxkH9SoqKyrhlaEI8a7C-19" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="RxkH9SoqKyrhlaEI8a7C-20" value="">
-                    <mxGeometry height="50" relative="1" width="50" as="geometry">
-                        <Array as="points">
-                            <mxPoint x="600" y="315"/>
-                        </Array>
-                        <mxPoint x="540" y="315" as="sourcePoint"/>
-                        <mxPoint x="660" y="315" as="targetPoint"/>
-                    </mxGeometry>
+                <mxCell id="sqlite-access-label" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" value="Meldungen lesen und speichern" vertex="1">
+                    <mxGeometry height="42" width="220" x="300" y="467" as="geometry"/>
                 </mxCell>
-                <mxCell id="RxkH9SoqKyrhlaEI8a7C-20" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="Meldungen validieren, doppelte Übertragungen erkennen, Empfangszeitpunkt ergänzen, Speicherung und Abruf verarbeiten" vertex="1">
-                    <mxGeometry height="60" width="230" x="600" y="285" as="geometry"/>
-                </mxCell>
-                <mxCell id="RxkH9SoqKyrhlaEI8a7C-21" edge="1" parent="1" style="endArrow=none;dashed=1;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="RxkH9SoqKyrhlaEI8a7C-22" value="">
-                    <mxGeometry height="50" relative="1" width="50" as="geometry">
-                        <Array as="points">
-                            <mxPoint x="600" y="509"/>
-                        </Array>
-                        <mxPoint x="540" y="509" as="sourcePoint"/>
-                        <mxPoint x="660" y="509" as="targetPoint"/>
-                    </mxGeometry>
-                </mxCell>
-                <mxCell id="RxkH9SoqKyrhlaEI8a7C-22" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="Meldungs-ID, Position und Empfangszeitpunkt dauerhaft speichern" vertex="1">
-                    <mxGeometry height="50" width="200" x="600" y="479" as="geometry"/>
-                </mxCell>
-                <mxCell id="uml-api" parent="1" style="shape=providedRequiredInterface;direction=south;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
-                    <mxGeometry height="30" width="30" x="435" y="225" as="geometry"/>
-                </mxCell>
-                <mxCell id="uml-sqlite" parent="1" style="shape=providedRequiredInterface;direction=south;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
-                    <mxGeometry height="30" width="30" x="435" y="385" as="geometry"/>
+                <mxCell id="map-transport-label" parent="1" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;" value="Kartenstil (HTTPS)" vertex="1">
+                    <mxGeometry height="22" width="115" x="440" y="129" as="geometry"/>
                 </mxCell>
             </root>
         </mxGraphModel>
     </diagram>
     <diagram id="V2qspJpB34Ux6S291I4g" name="Frontend">
-        <mxGraphModel dx="943" dy="733" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="1049" dy="766" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="K-r6zoESDGYXJAML-7tc-0"/>
                 <mxCell id="K-r6zoESDGYXJAML-7tc-1" parent="K-r6zoESDGYXJAML-7tc-0"/>
                 <mxCell id="03xSST-vEka0JAqYSIus-0" parent="K-r6zoESDGYXJAML-7tc-1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;" value="Android-App" vertex="1">
-                    <mxGeometry height="580" width="670" x="10" y="230" as="geometry"/>
+                    <mxGeometry height="763" width="775" x="45" y="59" as="geometry"/>
                 </mxCell>
-                <mxCell id="j4lZZw2qXGziehnwRtX9-0" edge="1" parent="K-r6zoESDGYXJAML-7tc-1" source="03xSST-vEka0JAqYSIus-1" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="03xSST-vEka0JAqYSIus-7" value="">
-                    <mxGeometry relative="1" as="geometry"/>
-                </mxCell>
-                <mxCell id="j4lZZw2qXGziehnwRtX9-3" connectable="0" parent="j4lZZw2qXGziehnwRtX9-0" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Melden/ Aktualisieren" vertex="1">
-                    <mxGeometry relative="1" x="0.0382" y="1" as="geometry">
-                        <mxPoint x="-1" y="-19" as="offset"/>
-                    </mxGeometry>
-                </mxCell>
-                <mxCell id="03xSST-vEka0JAqYSIus-1" parent="K-r6zoESDGYXJAML-7tc-1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;UI&lt;/b&gt;" vertex="1">
-                    <mxGeometry height="90" width="180" x="160" y="250" as="geometry"/>
-                </mxCell>
-                <mxCell id="03xSST-vEka0JAqYSIus-2" parent="03xSST-vEka0JAqYSIus-1" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
-                    <mxGeometry height="20" relative="1" width="20" x="1" as="geometry">
-                        <mxPoint x="-27" y="7" as="offset"/>
-                    </mxGeometry>
-                </mxCell>
-                <mxCell id="03xSST-vEka0JAqYSIus-3" parent="K-r6zoESDGYXJAML-7tc-1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;API-Client&lt;/b&gt;" vertex="1">
-                    <mxGeometry height="90" width="180" x="160" y="700" as="geometry"/>
-                </mxCell>
-                <mxCell id="03xSST-vEka0JAqYSIus-4" parent="03xSST-vEka0JAqYSIus-3" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
-                    <mxGeometry height="20" relative="1" width="20" x="1" as="geometry">
-                        <mxPoint x="-27" y="7" as="offset"/>
-                    </mxGeometry>
-                </mxCell>
-                <mxCell id="j4lZZw2qXGziehnwRtX9-2" edge="1" parent="K-r6zoESDGYXJAML-7tc-1" source="03xSST-vEka0JAqYSIus-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;startArrow=none;" target="03xSST-vEka0JAqYSIus-3" value="">
+                <mxCell id="uml-ui-control-uses" edge="1" parent="K-r6zoESDGYXJAML-7tc-1" source="03xSST-vEka0JAqYSIus-1" style="edgeStyle=segmentEdgeStyle;html=1;endArrow=none;startArrow=none;exitX=1;exitY=0.1250;" target="uml-ui-control" value="">
                     <mxGeometry relative="1" as="geometry">
                         <Array as="points">
-                            <mxPoint x="115" y="465"/>
-                            <mxPoint x="115" y="745"/>
+                            <mxPoint x="380" y="300"/>
+                            <mxPoint x="380" y="149"/>
                         </Array>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="j4lZZw2qXGziehnwRtX9-5" connectable="0" parent="j4lZZw2qXGziehnwRtX9-2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Meldungen senden/ abrufen" vertex="1">
-                    <mxGeometry relative="1" x="-0.0047" y="3" as="geometry">
-                        <mxPoint x="-38" y="-19" as="offset"/>
-                    </mxGeometry>
-                </mxCell>
-                <mxCell id="03xSST-vEka0JAqYSIus-5" parent="K-r6zoESDGYXJAML-7tc-1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;Standortzugriff&lt;/b&gt;" vertex="1">
-                    <mxGeometry height="90" width="180" x="160" y="590" as="geometry"/>
-                </mxCell>
-                <mxCell id="03xSST-vEka0JAqYSIus-6" parent="03xSST-vEka0JAqYSIus-5" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
-                    <mxGeometry height="20" relative="1" width="20" x="1" as="geometry">
-                        <mxPoint x="-27" y="7" as="offset"/>
-                    </mxGeometry>
-                </mxCell>
-                <mxCell id="j4lZZw2qXGziehnwRtX9-1" edge="1" parent="K-r6zoESDGYXJAML-7tc-1" source="uml-control-location" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="03xSST-vEka0JAqYSIus-5" value="">
+                <mxCell id="uml-ui-control-provides" edge="1" parent="K-r6zoESDGYXJAML-7tc-1" source="uml-ui-control" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="03xSST-vEka0JAqYSIus-7" value="">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="03xSST-vEka0JAqYSIus-7" parent="K-r6zoESDGYXJAML-7tc-1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;Meldungssteuerung&lt;/b&gt;" vertex="1">
-                    <mxGeometry height="90" width="180" x="160" y="420" as="geometry"/>
+                <mxCell id="uml-ui-api-uses" edge="1" parent="K-r6zoESDGYXJAML-7tc-1" source="03xSST-vEka0JAqYSIus-1" style="edgeStyle=segmentEdgeStyle;html=1;endArrow=none;startArrow=none;exitX=1;exitY=0.3000;" target="uml-ui-api" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="450" y="321"/>
+                            <mxPoint x="450" y="316"/>
+                        </Array>
+                    </mxGeometry>
                 </mxCell>
-                <mxCell id="03xSST-vEka0JAqYSIus-8" parent="03xSST-vEka0JAqYSIus-7" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
+                <mxCell id="uml-ui-api-provides" edge="1" parent="K-r6zoESDGYXJAML-7tc-1" source="uml-ui-api" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="03xSST-vEka0JAqYSIus-3" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="uml-ui-map-uses" edge="1" parent="K-r6zoESDGYXJAML-7tc-1" source="03xSST-vEka0JAqYSIus-1" style="edgeStyle=segmentEdgeStyle;html=1;endArrow=none;startArrow=none;exitX=1;exitY=0.5000;" target="uml-ui-map" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="484" y="345"/>
+                            <mxPoint x="484" y="460"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="uml-ui-map-provides" edge="1" parent="K-r6zoESDGYXJAML-7tc-1" source="uml-ui-map" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="frontend-maplibre" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="uml-ui-location-uses" edge="1" parent="K-r6zoESDGYXJAML-7tc-1" source="03xSST-vEka0JAqYSIus-1" style="edgeStyle=segmentEdgeStyle;html=1;endArrow=none;startArrow=none;exitX=1;exitY=0.6917;" target="uml-ui-location" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="440" y="368"/>
+                            <mxPoint x="440" y="600"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="uml-ui-location-provides" edge="1" parent="K-r6zoESDGYXJAML-7tc-1" source="uml-ui-location" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="03xSST-vEka0JAqYSIus-5" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="uml-ui-local-data-uses" edge="1" parent="K-r6zoESDGYXJAML-7tc-1" source="03xSST-vEka0JAqYSIus-1" style="edgeStyle=segmentEdgeStyle;html=1;endArrow=none;startArrow=none;exitX=1;exitY=0.8750;" target="uml-ui-local-data" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="395" y="390"/>
+                            <mxPoint x="395" y="746"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="uml-ui-local-data-provides" edge="1" parent="K-r6zoESDGYXJAML-7tc-1" source="uml-ui-local-data" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="frontend-local-data" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="controller-loads-via-api" edge="1" parent="K-r6zoESDGYXJAML-7tc-1" source="03xSST-vEka0JAqYSIus-7" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="uml-control-client" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-provides-load" edge="1" parent="K-r6zoESDGYXJAML-7tc-1" source="uml-control-client" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="03xSST-vEka0JAqYSIus-3" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="03xSST-vEka0JAqYSIus-1" parent="K-r6zoESDGYXJAML-7tc-1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;Kartenansicht und Meldeablauf&lt;/b&gt;&lt;div&gt;&lt;i&gt;MapScreen&lt;/i&gt;&lt;/div&gt;&lt;div&gt;Zeigt Karte und Rückmeldungen.&lt;/div&gt;&lt;div&gt;Koordiniert neue Meldungen&lt;/div&gt;&lt;div&gt;und erneutes Senden.&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="120" width="235" x="90" y="285" as="geometry"/>
+                </mxCell>
+                <mxCell id="03xSST-vEka0JAqYSIus-1-module" parent="03xSST-vEka0JAqYSIus-1" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
                     <mxGeometry height="20" relative="1" width="20" x="1" as="geometry">
                         <mxPoint x="-27" y="7" as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="RrRHC6WDCYrHh-Xq9yii-0" edge="1" parent="K-r6zoESDGYXJAML-7tc-1" style="endArrow=none;dashed=1;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="RrRHC6WDCYrHh-Xq9yii-1" value="">
-                    <mxGeometry height="50" relative="1" width="50" as="geometry">
-                        <Array as="points">
-                            <mxPoint x="400" y="295"/>
-                        </Array>
-                        <mxPoint x="340" y="295" as="sourcePoint"/>
-                        <mxPoint x="460" y="295" as="targetPoint"/>
+                <mxCell id="03xSST-vEka0JAqYSIus-7" parent="K-r6zoESDGYXJAML-7tc-1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;Meldungsabruf&lt;/b&gt;&lt;div&gt;&lt;i&gt;ReportController&lt;/i&gt;&lt;/div&gt;&lt;div&gt;Steuert den Abruf und hält&lt;/div&gt;&lt;div&gt;Meldungen, Ladezustand und Fehler.&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="90" width="250" x="550" y="104" as="geometry"/>
+                </mxCell>
+                <mxCell id="03xSST-vEka0JAqYSIus-7-module" parent="03xSST-vEka0JAqYSIus-7" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
+                    <mxGeometry height="20" relative="1" width="20" x="1" as="geometry">
+                        <mxPoint x="-27" y="7" as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="RrRHC6WDCYrHh-Xq9yii-1" parent="K-r6zoESDGYXJAML-7tc-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="Karte, Zoomen und Verschieben Meldebutton, Rückmeldungen und Cluster anzeigen (Cluster sind keine Error oder Success responses)" vertex="1">
-                    <mxGeometry height="60" width="210" x="400" y="260" as="geometry"/>
+                <mxCell id="03xSST-vEka0JAqYSIus-3" parent="K-r6zoESDGYXJAML-7tc-1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;API-Client&lt;/b&gt;&lt;div&gt;&lt;i&gt;ParkingReportApi&lt;/i&gt;&lt;/div&gt;&lt;div&gt;Sendet und lädt Meldungen&lt;/div&gt;&lt;div&gt;über die Schnittstelle zum Backend.&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="90" width="250" x="550" y="271" as="geometry"/>
                 </mxCell>
-                <mxCell id="RrRHC6WDCYrHh-Xq9yii-2" edge="1" parent="K-r6zoESDGYXJAML-7tc-1" style="endArrow=none;dashed=1;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="RrRHC6WDCYrHh-Xq9yii-3" value="">
-                    <mxGeometry height="50" relative="1" width="50" as="geometry">
-                        <Array as="points">
-                            <mxPoint x="400" y="460"/>
-                        </Array>
-                        <mxPoint x="340" y="460" as="sourcePoint"/>
-                        <mxPoint x="460" y="460" as="targetPoint"/>
+                <mxCell id="03xSST-vEka0JAqYSIus-3-module" parent="03xSST-vEka0JAqYSIus-3" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
+                    <mxGeometry height="20" relative="1" width="20" x="1" as="geometry">
+                        <mxPoint x="-27" y="7" as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="RrRHC6WDCYrHh-Xq9yii-3" parent="K-r6zoESDGYXJAML-7tc-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="Meldungen koordinieren, Meldungs-ID erezeugen und bei Wiederholungen beibehalten, Abruf unabhängig von eigener Meldung und Standortfreigabe koordinieren" vertex="1">
-                    <mxGeometry height="70" width="250" x="400" y="430" as="geometry"/>
+                <mxCell id="frontend-maplibre" parent="K-r6zoESDGYXJAML-7tc-1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;Kartendarstellung&lt;/b&gt;&lt;div&gt;&lt;i&gt;MapLibre&lt;/i&gt;&lt;/div&gt;&lt;div&gt;Zeigt die Hintergrundkarte und&lt;/div&gt;&lt;div&gt;gruppiert Meldepunkte zu Hotspots.&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="90" width="250" x="550" y="415" as="geometry"/>
                 </mxCell>
-                <mxCell id="RrRHC6WDCYrHh-Xq9yii-4" edge="1" parent="K-r6zoESDGYXJAML-7tc-1" style="endArrow=none;dashed=1;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="RrRHC6WDCYrHh-Xq9yii-5" value="">
-                    <mxGeometry height="50" relative="1" width="50" as="geometry">
-                        <Array as="points">
-                            <mxPoint x="400" y="635"/>
-                        </Array>
-                        <mxPoint x="340" y="635" as="sourcePoint"/>
-                        <mxPoint x="460" y="635" as="targetPoint"/>
+                <mxCell id="frontend-maplibre-module" parent="frontend-maplibre" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
+                    <mxGeometry height="20" relative="1" width="20" x="1" as="geometry">
+                        <mxPoint x="-27" y="7" as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="RrRHC6WDCYrHh-Xq9yii-5" parent="K-r6zoESDGYXJAML-7tc-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="Berechtigung behandeln und Position ermitteln" vertex="1">
-                    <mxGeometry height="60" width="210" x="400" y="605" as="geometry"/>
+                <mxCell id="03xSST-vEka0JAqYSIus-5" parent="K-r6zoESDGYXJAML-7tc-1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;Standortzugriff&lt;/b&gt;&lt;div&gt;&lt;i&gt;CurrentLocationProvider&lt;/i&gt;&lt;/div&gt;&lt;div&gt;Ermittelt und prüft den Standort&lt;/div&gt;&lt;div&gt;beim Auslösen einer neuen Meldung.&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="90" width="250" x="550" y="555" as="geometry"/>
                 </mxCell>
-                <mxCell id="RrRHC6WDCYrHh-Xq9yii-6" edge="1" parent="K-r6zoESDGYXJAML-7tc-1" style="endArrow=none;dashed=1;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="RrRHC6WDCYrHh-Xq9yii-7" value="">
-                    <mxGeometry height="50" relative="1" width="50" as="geometry">
-                        <Array as="points">
-                            <mxPoint x="400" y="740"/>
-                        </Array>
-                        <mxPoint x="340" y="740" as="sourcePoint"/>
-                        <mxPoint x="460" y="740" as="targetPoint"/>
+                <mxCell id="03xSST-vEka0JAqYSIus-5-module" parent="03xSST-vEka0JAqYSIus-5" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
+                    <mxGeometry height="20" relative="1" width="20" x="1" as="geometry">
+                        <mxPoint x="-27" y="7" as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="RrRHC6WDCYrHh-Xq9yii-7" parent="K-r6zoESDGYXJAML-7tc-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="Meldungen ans Backend senden und abrufen" vertex="1">
-                    <mxGeometry height="60" width="210" x="400" y="710" as="geometry"/>
+                <mxCell id="frontend-local-data" parent="K-r6zoESDGYXJAML-7tc-1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;Lokale App-Daten&lt;/b&gt;&lt;div&gt;&lt;i&gt;PendingReportStore und InstallationIdProvider&lt;/i&gt;&lt;/div&gt;&lt;div&gt;Speichern die Installationskennung&lt;/div&gt;&lt;div&gt;und halten offene Meldungen für&lt;/div&gt;&lt;div&gt;erneute Sendeversuche fest.&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="104" width="250" x="550" y="694" as="geometry"/>
                 </mxCell>
-                <mxCell id="uml-ui-control" parent="K-r6zoESDGYXJAML-7tc-1" style="shape=providedRequiredInterface;direction=south;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
-                    <mxGeometry height="30" width="30" x="235" y="385" as="geometry"/>
-                </mxCell>
-                <mxCell id="uml-control-client" parent="K-r6zoESDGYXJAML-7tc-1" style="shape=providedRequiredInterface;direction=south;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
-                    <mxGeometry height="30" width="30" x="100" y="650" as="geometry"/>
-                </mxCell>
-                <mxCell id="uZK9KJRytndiy3gXqYut-0" edge="1" parent="K-r6zoESDGYXJAML-7tc-1" source="03xSST-vEka0JAqYSIus-7" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="uml-control-location" value="">
-                    <mxGeometry relative="1" as="geometry">
-                        <mxPoint x="250" y="510" as="sourcePoint"/>
-                        <mxPoint x="250" y="590" as="targetPoint"/>
+                <mxCell id="frontend-local-data-module" parent="frontend-local-data" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
+                    <mxGeometry height="20" relative="1" width="20" x="1" as="geometry">
+                        <mxPoint x="-27" y="7" as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="uZK9KJRytndiy3gXqYut-1" connectable="0" parent="uZK9KJRytndiy3gXqYut-0" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Position ermitteln" vertex="1">
-                    <mxGeometry relative="1" x="-0.24" y="1" as="geometry">
-                        <mxPoint as="offset"/>
-                    </mxGeometry>
+                <mxCell id="uml-ui-control" parent="K-r6zoESDGYXJAML-7tc-1" style="shape=providedRequiredInterface;direction=west;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
+                    <mxGeometry height="30" width="30" x="509" y="134" as="geometry"/>
                 </mxCell>
-                <mxCell id="uml-control-location" parent="K-r6zoESDGYXJAML-7tc-1" style="shape=providedRequiredInterface;direction=south;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
-                    <mxGeometry height="30" width="30" x="235" y="550" as="geometry"/>
+                <mxCell id="uml-ui-api" parent="K-r6zoESDGYXJAML-7tc-1" style="shape=providedRequiredInterface;direction=west;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
+                    <mxGeometry height="30" width="30" x="509" y="301" as="geometry"/>
+                </mxCell>
+                <mxCell id="uml-ui-map" parent="K-r6zoESDGYXJAML-7tc-1" style="shape=providedRequiredInterface;direction=west;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
+                    <mxGeometry height="30" width="30" x="509" y="445" as="geometry"/>
+                </mxCell>
+                <mxCell id="uml-ui-location" parent="K-r6zoESDGYXJAML-7tc-1" style="shape=providedRequiredInterface;direction=west;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
+                    <mxGeometry height="30" width="30" x="509" y="585" as="geometry"/>
+                </mxCell>
+                <mxCell id="uml-ui-local-data" parent="K-r6zoESDGYXJAML-7tc-1" style="shape=providedRequiredInterface;direction=west;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
+                    <mxGeometry height="30" width="30" x="509" y="731" as="geometry"/>
+                </mxCell>
+                <mxCell id="uml-control-client" parent="K-r6zoESDGYXJAML-7tc-1" style="shape=providedRequiredInterface;direction=north;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
+                    <mxGeometry height="30" width="30" x="660" y="217" as="geometry"/>
+                </mxCell>
+                <mxCell id="frontend-abruf-ausloesen" parent="K-r6zoESDGYXJAML-7tc-1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" value="Abruf auslösen" vertex="1">
+                    <mxGeometry height="20" width="108" x="396" y="123" as="geometry"/>
+                </mxCell>
+                <mxCell id="frontend-post" parent="K-r6zoESDGYXJAML-7tc-1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" value="Meldung senden (POST)" vertex="1">
+                    <mxGeometry height="20" width="153" x="344" y="325" as="geometry"/>
+                </mxCell>
+                <mxCell id="frontend-get" parent="K-r6zoESDGYXJAML-7tc-1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" value="Meldungen abrufen (GET)" vertex="1">
+                    <mxGeometry height="40" width="110" x="696" y="212" as="geometry"/>
                 </mxCell>
             </root>
         </mxGraphModel>
     </diagram>
     <diagram id="X9aadDPqjbxV1nP0mqAK" name="Backend">
-        <mxGraphModel dx="1029" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="896" dy="654" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="lku5WeDtEPwW42H7CDpN-0"/>
                 <mxCell id="lku5WeDtEPwW42H7CDpN-1" parent="lku5WeDtEPwW42H7CDpN-0"/>
                 <mxCell id="yHZyYxOkwU7af8pLUjh8-0" parent="lku5WeDtEPwW42H7CDpN-1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;" value="Backend" vertex="1">
-                    <mxGeometry height="570" width="610" x="190" y="90" as="geometry"/>
+                    <mxGeometry height="639" width="765" x="45" y="59" as="geometry"/>
                 </mxCell>
-                <mxCell id="LeqN7yemz2k_U0iQpAJr-0" edge="1" parent="lku5WeDtEPwW42H7CDpN-1" source="yHZyYxOkwU7af8pLUjh8-1" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="bQE2ByCPaOzDmRnb4k_x-4" value="">
+                <mxCell id="uml-api-validation-uses" edge="1" parent="lku5WeDtEPwW42H7CDpN-1" source="yHZyYxOkwU7af8pLUjh8-1" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="uml-api-validation" value="">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="LeqN7yemz2k_U0iQpAJr-4" connectable="0" parent="LeqN7yemz2k_U0iQpAJr-0" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Anfrage verarbeiten" vertex="1">
-                    <mxGeometry relative="1" x="-0.3" y="2" as="geometry">
-                        <mxPoint x="-2" y="-18" as="offset"/>
-                    </mxGeometry>
-                </mxCell>
-                <mxCell id="yHZyYxOkwU7af8pLUjh8-1" parent="lku5WeDtEPwW42H7CDpN-1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="API-Input" vertex="1">
-                    <mxGeometry height="90" width="180" x="260" y="130" as="geometry"/>
-                </mxCell>
-                <mxCell id="yHZyYxOkwU7af8pLUjh8-2" parent="yHZyYxOkwU7af8pLUjh8-1" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
-                    <mxGeometry height="20" relative="1" width="20" x="1" as="geometry">
-                        <mxPoint x="-27" y="7" as="offset"/>
-                    </mxGeometry>
-                </mxCell>
-                <mxCell id="bQE2ByCPaOzDmRnb4k_x-2" edge="1" parent="lku5WeDtEPwW42H7CDpN-1" style="endArrow=none;dashed=1;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="bQE2ByCPaOzDmRnb4k_x-3" value="">
-                    <mxGeometry height="50" relative="1" width="50" as="geometry">
-                        <Array as="points">
-                            <mxPoint x="500" y="175"/>
-                        </Array>
-                        <mxPoint x="440" y="175" as="sourcePoint"/>
-                        <mxPoint x="560" y="175" as="targetPoint"/>
-                    </mxGeometry>
-                </mxCell>
-                <mxCell id="bQE2ByCPaOzDmRnb4k_x-3" parent="lku5WeDtEPwW42H7CDpN-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="Requests entgegennehmen und Responses zurückgeben" vertex="1">
-                    <mxGeometry height="60" width="210" x="500" y="145" as="geometry"/>
-                </mxCell>
-                <mxCell id="LeqN7yemz2k_U0iQpAJr-1" edge="1" parent="lku5WeDtEPwW42H7CDpN-1" source="bQE2ByCPaOzDmRnb4k_x-4" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="bQE2ByCPaOzDmRnb4k_x-8" value="">
+                <mxCell id="uml-api-validation-provides" edge="1" parent="lku5WeDtEPwW42H7CDpN-1" source="uml-api-validation" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="backend-validation" value="">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="LeqN7yemz2k_U0iQpAJr-5" connectable="0" parent="LeqN7yemz2k_U0iQpAJr-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Meldungen speichern/ lesen" vertex="1">
-                    <mxGeometry relative="1" x="-0.2211" y="1" as="geometry">
-                        <mxPoint x="-1" y="-27" as="offset"/>
-                    </mxGeometry>
+                <mxCell id="uml-api-repository-uses" edge="1" parent="lku5WeDtEPwW42H7CDpN-1" source="yHZyYxOkwU7af8pLUjh8-1" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="uml-api-repository" value="">
+                    <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="LeqN7yemz2k_U0iQpAJr-2" connectable="0" parent="lku5WeDtEPwW42H7CDpN-1" style="group" value="" vertex="1">
-                    <mxGeometry height="90" width="450" x="260" y="320" as="geometry"/>
+                <mxCell id="uml-api-repository-provides" edge="1" parent="lku5WeDtEPwW42H7CDpN-1" source="uml-api-repository" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="bQE2ByCPaOzDmRnb4k_x-8" value="">
+                    <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="bQE2ByCPaOzDmRnb4k_x-4" parent="LeqN7yemz2k_U0iQpAJr-2" style="html=1;dropTarget=0;whiteSpace=wrap;" value="Meldungslogik" vertex="1">
-                    <mxGeometry height="90" width="180" as="geometry"/>
+                <mxCell id="uml-repository-distance-uses" edge="1" parent="lku5WeDtEPwW42H7CDpN-1" source="bQE2ByCPaOzDmRnb4k_x-8" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="uml-repository-distance" value="">
+                    <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="bQE2ByCPaOzDmRnb4k_x-5" parent="bQE2ByCPaOzDmRnb4k_x-4" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
+                <mxCell id="uml-repository-distance-provides" edge="1" parent="lku5WeDtEPwW42H7CDpN-1" source="uml-repository-distance" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="backend-distance" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="uml-repository-sqlite-uses" edge="1" parent="lku5WeDtEPwW42H7CDpN-1" source="bQE2ByCPaOzDmRnb4k_x-8" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="uml-repository-sqlite" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="uml-repository-sqlite-provides" edge="1" parent="lku5WeDtEPwW42H7CDpN-1" source="uml-repository-sqlite" style="edgeStyle=none;html=1;endArrow=none;startArrow=none;" target="backend-sqlite" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="yHZyYxOkwU7af8pLUjh8-1" parent="lku5WeDtEPwW42H7CDpN-1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;Melde-API&lt;/b&gt;&lt;div&gt;&lt;i&gt;Program.cs&lt;/i&gt;&lt;/div&gt;&lt;div&gt;Bietet GET und POST /api/meldungen an.&lt;/div&gt;&lt;div&gt;Verarbeitet Anfragen und gibt HTTP-Antworten zurück.&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="104" width="320" x="85" y="115" as="geometry"/>
+                </mxCell>
+                <mxCell id="yHZyYxOkwU7af8pLUjh8-1-module" parent="yHZyYxOkwU7af8pLUjh8-1" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
                     <mxGeometry height="20" relative="1" width="20" x="1" as="geometry">
                         <mxPoint x="-27" y="7" as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="bQE2ByCPaOzDmRnb4k_x-6" edge="1" parent="LeqN7yemz2k_U0iQpAJr-2" style="endArrow=none;dashed=1;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="bQE2ByCPaOzDmRnb4k_x-7" value="">
-                    <mxGeometry height="50" relative="1" width="50" as="geometry">
-                        <Array as="points">
-                            <mxPoint x="240" y="45"/>
-                        </Array>
-                        <mxPoint x="180" y="45" as="sourcePoint"/>
-                        <mxPoint x="300" y="45" as="targetPoint"/>
-                    </mxGeometry>
+                <mxCell id="backend-validation" parent="lku5WeDtEPwW42H7CDpN-1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;Eingabe- und Stadtgrenzenprüfung&lt;/b&gt;&lt;div&gt;&lt;i&gt;ParkingReportValidator&lt;/i&gt;&lt;/div&gt;&lt;div&gt;&lt;i&gt;CityBoundaryValidator&lt;/i&gt;&lt;/div&gt;&lt;div&gt;Prüft Pflichtfelder, IDs und Koordinaten.&lt;/div&gt;&lt;div&gt;Prüft die Lage im Stadtgebiet Magdeburg.&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="104" width="250" x="535" y="115" as="geometry"/>
                 </mxCell>
-                <mxCell id="bQE2ByCPaOzDmRnb4k_x-7" parent="LeqN7yemz2k_U0iQpAJr-2" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="Daten prüfen, Wiederholungen behandeln und Empfangszeitpunkt ergänzen" vertex="1">
-                    <mxGeometry height="60" width="210" x="240" y="15" as="geometry"/>
-                </mxCell>
-                <mxCell id="LeqN7yemz2k_U0iQpAJr-3" connectable="0" parent="lku5WeDtEPwW42H7CDpN-1" style="group" value="" vertex="1">
-                    <mxGeometry height="90" width="450" x="260" y="505" as="geometry"/>
-                </mxCell>
-                <mxCell id="bQE2ByCPaOzDmRnb4k_x-8" parent="LeqN7yemz2k_U0iQpAJr-3" style="html=1;dropTarget=0;whiteSpace=wrap;" value="Datenzugriff" vertex="1">
-                    <mxGeometry height="90" width="180" as="geometry"/>
-                </mxCell>
-                <mxCell id="bQE2ByCPaOzDmRnb4k_x-9" parent="bQE2ByCPaOzDmRnb4k_x-8" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
+                <mxCell id="backend-validation-module" parent="backend-validation" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
                     <mxGeometry height="20" relative="1" width="20" x="1" as="geometry">
                         <mxPoint x="-27" y="7" as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="bQE2ByCPaOzDmRnb4k_x-10" edge="1" parent="LeqN7yemz2k_U0iQpAJr-3" style="endArrow=none;dashed=1;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="bQE2ByCPaOzDmRnb4k_x-11" value="">
-                    <mxGeometry height="50" relative="1" width="50" as="geometry">
-                        <Array as="points">
-                            <mxPoint x="240" y="45"/>
-                        </Array>
-                        <mxPoint x="180" y="45" as="sourcePoint"/>
-                        <mxPoint x="300" y="45" as="targetPoint"/>
+                <mxCell id="bQE2ByCPaOzDmRnb4k_x-8" parent="lku5WeDtEPwW42H7CDpN-1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;Datenzugriff auf Meldungen&lt;/b&gt;&lt;div&gt;&lt;i&gt;MeldungRepository&lt;/i&gt;&lt;/div&gt;&lt;div&gt;Liest Meldungen und sucht bekannte IDs.&lt;/div&gt;&lt;div&gt;Prüft den Sperrradius und speichert&lt;/div&gt;&lt;div&gt;neue Meldungen in derselben Transaktion.&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="117" width="320" x="85" y="323" as="geometry"/>
+                </mxCell>
+                <mxCell id="bQE2ByCPaOzDmRnb4k_x-8-module" parent="bQE2ByCPaOzDmRnb4k_x-8" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
+                    <mxGeometry height="20" relative="1" width="20" x="1" as="geometry">
+                        <mxPoint x="-27" y="7" as="offset"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="bQE2ByCPaOzDmRnb4k_x-11" parent="LeqN7yemz2k_U0iQpAJr-3" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="Meldungen in der Datenbank speichern und lesen" vertex="1">
-                    <mxGeometry height="60" width="210" x="240" y="15" as="geometry"/>
+                <mxCell id="backend-distance" parent="lku5WeDtEPwW42H7CDpN-1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;Abstandsberechnung&lt;/b&gt;&lt;div&gt;&lt;i&gt;ReportDistance&lt;/i&gt;&lt;/div&gt;&lt;div&gt;Berechnet den Abstand zwischen&lt;/div&gt;&lt;div&gt;zwei Meldepunkten in Metern.&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="95" width="250" x="535" y="334" as="geometry"/>
                 </mxCell>
-                <mxCell id="uml-api-logic" parent="lku5WeDtEPwW42H7CDpN-1" style="shape=providedRequiredInterface;direction=south;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
-                    <mxGeometry height="30" width="30" x="335" y="255" as="geometry"/>
+                <mxCell id="backend-distance-module" parent="backend-distance" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
+                    <mxGeometry height="20" relative="1" width="20" x="1" as="geometry">
+                        <mxPoint x="-27" y="7" as="offset"/>
+                    </mxGeometry>
                 </mxCell>
-                <mxCell id="uml-logic-data" parent="lku5WeDtEPwW42H7CDpN-1" style="shape=providedRequiredInterface;direction=south;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
-                    <mxGeometry height="30" width="30" x="335" y="442" as="geometry"/>
+                <mxCell id="backend-sqlite" parent="lku5WeDtEPwW42H7CDpN-1" style="html=1;dropTarget=0;whiteSpace=wrap;" value="&lt;b&gt;SQLite-Zugriff&lt;/b&gt;&lt;div&gt;&lt;i&gt;SqliteDatabase&lt;/i&gt;&lt;/div&gt;&lt;div&gt;Öffnet Verbindungen zur SQLite-Datei.&lt;/div&gt;&lt;div&gt;Initialisiert beim Start Tabellen und Indizes.&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="105" width="320" x="85" y="542" as="geometry"/>
+                </mxCell>
+                <mxCell id="backend-sqlite-module" parent="backend-sqlite" style="shape=module;jettyWidth=8;jettyHeight=4;" value="" vertex="1">
+                    <mxGeometry height="20" relative="1" width="20" x="1" as="geometry">
+                        <mxPoint x="-27" y="7" as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="uml-api-validation" parent="lku5WeDtEPwW42H7CDpN-1" style="shape=providedRequiredInterface;direction=west;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
+                    <mxGeometry height="30" width="30" x="465" y="152" as="geometry"/>
+                </mxCell>
+                <mxCell id="uml-api-repository" parent="lku5WeDtEPwW42H7CDpN-1" style="shape=providedRequiredInterface;direction=north;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
+                    <mxGeometry height="30" width="30" x="230" y="256" as="geometry"/>
+                </mxCell>
+                <mxCell id="uml-repository-distance" parent="lku5WeDtEPwW42H7CDpN-1" style="shape=providedRequiredInterface;direction=west;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
+                    <mxGeometry height="30" width="30" x="465" y="366.5" as="geometry"/>
+                </mxCell>
+                <mxCell id="uml-repository-sqlite" parent="lku5WeDtEPwW42H7CDpN-1" style="shape=providedRequiredInterface;direction=north;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;resizable=0;rotatable=0;" value="" vertex="1">
+                    <mxGeometry height="30" width="30" x="230" y="475" as="geometry"/>
+                </mxCell>
+                <mxCell id="backend-post-pruefen" parent="lku5WeDtEPwW42H7CDpN-1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" value="POST-Daten prüfen" vertex="1">
+                    <mxGeometry height="20" width="118" x="412" y="126" as="geometry"/>
+                </mxCell>
+                <mxCell id="backend-meldungen-zugriff" parent="lku5WeDtEPwW42H7CDpN-1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" value="Meldungen lesen oder anlegen" vertex="1">
+                    <mxGeometry height="40" width="237" x="271" y="256" as="geometry"/>
+                </mxCell>
+                <mxCell id="backend-abstand-label" parent="lku5WeDtEPwW42H7CDpN-1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" value="Abstand ermitteln" vertex="1">
+                    <mxGeometry height="22" width="118" x="430" y="339" as="geometry"/>
+                </mxCell>
+                <mxCell id="backend-sqlite-label" parent="lku5WeDtEPwW42H7CDpN-1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;strokeColor=none;fillColor=none;" value="SQLite-Verbindung nutzen" vertex="1">
+                    <mxGeometry height="40" width="237" x="271" y="472" as="geometry"/>
                 </mxCell>
             </root>
         </mxGraphModel>

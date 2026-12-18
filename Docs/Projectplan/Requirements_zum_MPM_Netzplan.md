@@ -15,4 +15,4 @@ Der MPM-Netzplan beschreibt nur grobe Arbeitsschritte A–K. Die konkrete Umsetz
 | H | Nahe Meldungen als Hotspots darstellen | E, F | 3 |
 | I | Komponenten integrieren und den gesamten Ablauf prüfen | E, F, G, H | 3 |
 | J | Bedienung, Fehlerbehandlung und Qualitätsziele prüfen | I | 5 |
-| K | Dokumentation und Projektabschluss | J | 2 |
+| K | Projektdokumentation fertigstellen und Abgabe vorbereiten | J | 2 |
