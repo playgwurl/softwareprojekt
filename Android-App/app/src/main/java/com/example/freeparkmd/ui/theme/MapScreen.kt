@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.dp
 import android.widget.Toast
@@ -42,6 +44,7 @@ import com.example.freeparkmd.location.ParkingReport
 import com.example.freeparkmd.location.ParkingReportApi
 import java.util.UUID
 import com.example.freeparkmd.location.PendingReportStore
+import com.example.freeparkmd.location.SendResponse
 
 
 import com.example.freeparkmd.controller.ReportController
@@ -129,26 +132,44 @@ fun MapScreen(modifier: Modifier = Modifier) {
 
         class SendResult : ParkingReportApi.SendResult {
 
-            override fun onResponse(status: Int) {
+            override fun onResponse(response: SendResponse) {
                 isSending.value = false
+
+                // Den HTTP-Status aus der Antwort für die bestehenden Prüfungen verwenden.
+                val status = response.status
 
                 val msg: String
                 if (status == 201 || status == 200) {
+                    // Die Speicherung wurde bestätigt.
                     reportStore.clear()
                     pendingReport.value = null
                     msg = "Parkmöglichkeit erfolgreich gemeldet"
                 }
                 else if (status == 400 || status == 409 || status == 422) {
-                    // Das Backend hat die Meldung ausdrücklich abgelehnt:
+                    // Eine ausdrücklich abgelehnte Meldung nicht unverändert wiederholen.
                     reportStore.clear()
                     pendingReport.value = null
-                    msg = "Meldung abgelehnt. HTTP-Status: $status"
+
+                    // Für die Ablehnung einen verständlichen Hinweis anzeigen.
+                    msg = when (status) {
+                        400 -> "Die Meldung enthält ungültige Daten und wurde abgelehnt."
+                        // Der Fehlercode unterscheidet einen Sperrradius von anderen Konflikten.
+                        409 -> when (response.errorCode) {
+                            "MELDUNG_IN_DER_NAEHE" ->
+                                "Von dieser App wurde in der Nähe bereits eine Parkmöglichkeit gemeldet."
+                            "MELDUNGS_ID_KONFLIKT" ->
+                                "Die Meldungs-ID wurde bereits für andere Daten verwendet."
+                            else ->
+                                "Die Meldung wurde wegen eines Konflikts abgelehnt."
+                        }
+                        422 -> "Nur in Magdeburg melden. Bitte Standort prüfen."
+                        else -> "Die Meldung wurde abgelehnt."
+                    }
                 }
                 else {
-                    // Bei unklarem Ergebnis dieselbe Meldung behalten:
+                    // Bei unklarem Ergebnis dieselbe Meldung für einen Wiederholungsversuch behalten.
                     msg = "Keine Bestätigung. Zum Wiederholen erneut tippen"
                 }
-
                 Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
             }
 
@@ -412,7 +433,8 @@ fun MapScreen(modifier: Modifier = Modifier) {
                     coarseGranted = true
                 }
 
-                if (exactGranted) {
+                // Eine ausstehende Meldung hat bereits einen Standort und benötigt keinen neuen.
+                if (exactGranted || pendingReport.value != null) {
                     startLocationReport()
                 }
                 else {
@@ -423,12 +445,26 @@ fun MapScreen(modifier: Modifier = Modifier) {
                     ))
                 }
             },
+            // Den deaktivierten Button und seinen Status gut lesbar darstellen.
+            colors = ButtonDefaults.buttonColors(
+                disabledContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                disabledContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+            ),
+            // Während Standortsuche oder Übertragung weitere Klicks verhindern
+            enabled = !isLocating.value && !isSending.value,
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 40.dp)
         )
         {
-            Text("kostenloser Parkplatz melden")
+            // Während der Übertragung den laufenden Zustand anzeigen
+            Text(
+                if (isSending.value) {
+                    "Meldung wird gesendet …"
+                } else {
+                    "kostenloser Parkplatz melden"
+                }
+            )
         }
     }
 }
