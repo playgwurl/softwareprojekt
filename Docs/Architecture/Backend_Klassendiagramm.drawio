@@ -1,126 +1,126 @@
-<mxfile>
-  <diagram id="backend-klassendiagramm" name="Backend-Klassen">
-    <mxGraphModel dx="1307" dy="1149" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1340" pageHeight="827" math="0" shadow="0">
-      <root>
-        <mxCell id="0"/>
-        <mxCell id="1" parent="0"/>
-        <mxCell id="title" parent="1" value="Backend · Klassendiagramm zum Ist-Stand" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;" vertex="1">
-          <mxGeometry x="50" y="23" width="1200" height="40" as="geometry"/>
-        </mxCell>
-        <mxCell id="api-einstieg" parent="1" value="&lt;b&gt;«API-Einstieg» Program.cs&lt;/b&gt;&lt;div&gt;GET und POST /api/meldungen&lt;/div&gt;&lt;br&gt;&lt;div&gt;Lokale Funktionen für die Anfrageverarbeitung&lt;/div&gt;&lt;div&gt;CreateReport()&lt;/div&gt;&lt;div&gt;ExistingReportResult()&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" vertex="1">
-          <mxGeometry x="50" y="88" width="335" height="130" as="geometry"/>
-        </mxCell>
-        <mxCell id="datenzugriff" parent="1" value="MeldungRepository&lt;br&gt;&lt;span style='font-size:12px;font-weight:normal'&gt;Datenzugriff auf Meldungen&lt;/span&gt;" style="swimlane;html=1;startSize=48;horizontal=1;fillColor=#fff2cc;swimlaneFillColor=#ffffff;strokeColor=#d6b656;fontSize=16;fontStyle=1;container=1;collapsible=0;" vertex="1">
-          <mxGeometry x="480" y="88" width="435" height="214" as="geometry"/>
-        </mxCell>
-        <mxCell id="datenzugriff-fields" parent="datenzugriff" value="- database: SqliteDatabase" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" vertex="1">
-          <mxGeometry x="0" y="54" width="435" height="18" as="geometry"/>
-        </mxCell>
-        <mxCell id="datenzugriff-divider" parent="datenzugriff" value="" style="line;strokeColor=#888888;strokeWidth=0.5;" vertex="1">
-          <mxGeometry x="0" y="74" width="435" height="1" as="geometry"/>
-        </mxCell>
-        <mxCell id="datenzugriff-methods" parent="datenzugriff" value="+ CreateChecked(meldungId: Guid, installationId: Guid,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;latitude: double, longitude: double, isInsideCity: bool,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;repeatRadiusMeters: int): (CreateOutcome, Meldung?)&lt;br&gt;+ GetById(meldungId: Guid): List&amp;lt;Meldung&amp;gt;&lt;br&gt;+ GetByInstallation(installationId: Guid): List&amp;lt;Meldung&amp;gt;&lt;br&gt;+ GetAll(): List&amp;lt;Meldung&amp;gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" vertex="1">
-          <mxGeometry x="0" y="82" width="435" height="132" as="geometry"/>
-        </mxCell>
-        <mxCell id="eingabepruefung" parent="1" value="ParkingReportValidator&lt;br&gt;&lt;span style='font-size:12px;font-weight:normal'&gt;Eingabeprüfung&lt;/span&gt;" style="swimlane;html=1;startSize=48;horizontal=1;fillColor=#d5e8d4;swimlaneFillColor=#ffffff;strokeColor=#82b366;fontSize=16;fontStyle=1;container=1;collapsible=0;" vertex="1">
-          <mxGeometry x="50" y="297" width="335" height="112" as="geometry"/>
-        </mxCell>
-        <mxCell id="eingabepruefung-methods" parent="eingabepruefung" value="&lt;u&gt;+ Validate(request: CreateParkingReportRequest):&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;List&amp;lt;ValidationResult&amp;gt;&lt;/u&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" vertex="1">
-          <mxGeometry x="0" y="54" width="335" height="58" as="geometry"/>
-        </mxCell>
-        <mxCell id="eingabedaten" parent="1" value="CreateParkingReportRequest&lt;br&gt;&lt;span style='font-size:12px;font-weight:normal'&gt;Eingabedaten für eine Meldung&lt;/span&gt;" style="swimlane;html=1;startSize=48;horizontal=1;fillColor=#dae8fc;swimlaneFillColor=#ffffff;strokeColor=#6c8ebf;fontSize=16;fontStyle=1;container=1;collapsible=0;" vertex="1">
-          <mxGeometry x="50" y="545" width="335" height="186" as="geometry"/>
-        </mxCell>
-        <mxCell id="eingabedaten-fields" parent="eingabedaten" value="+ ReportId: string?&lt;br&gt;+ InstallationId: string?&lt;br&gt;+ Latitude: double?&lt;br&gt;+ Longitude: double?" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" vertex="1">
-          <mxGeometry x="0" y="54" width="335" height="72" as="geometry"/>
-        </mxCell>
-        <mxCell id="eingabedaten-divider" parent="eingabedaten" value="" style="line;strokeColor=#888888;strokeWidth=0.5;" vertex="1">
-          <mxGeometry x="0" y="128" width="335" height="1" as="geometry"/>
-        </mxCell>
-        <mxCell id="eingabedaten-methods" parent="eingabedaten" value="+ Validate(validationContext: ValidationContext):&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;IEnumerable&amp;lt;ValidationResult&amp;gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" vertex="1">
-          <mxGeometry x="0" y="136" width="335" height="50" as="geometry"/>
-        </mxCell>
-        <mxCell id="stadtgrenze" parent="1" value="CityBoundaryValidator&lt;br&gt;&lt;span style='font-size:12px;font-weight:normal'&gt;Stadtgrenzenprüfung&lt;/span&gt;" style="swimlane;html=1;startSize=48;horizontal=1;fillColor=#d5e8d4;swimlaneFillColor=#ffffff;strokeColor=#82b366;fontSize=16;fontStyle=1;container=1;collapsible=0;" vertex="1">
-          <mxGeometry x="480" y="415" width="435" height="120" as="geometry"/>
-        </mxCell>
-        <mxCell id="stadtgrenze-fields" parent="stadtgrenze" value="- boundary: List&amp;lt;(double Longitude, double Latitude)&amp;gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" vertex="1">
-          <mxGeometry x="0" y="54" width="435" height="18" as="geometry"/>
-        </mxCell>
-        <mxCell id="stadtgrenze-divider" parent="stadtgrenze" value="" style="line;strokeColor=#888888;strokeWidth=0.5;" vertex="1">
-          <mxGeometry x="0" y="74" width="435" height="1" as="geometry"/>
-        </mxCell>
-        <mxCell id="stadtgrenze-methods" parent="stadtgrenze" value="+ IsInside(latitude: double, longitude: double): bool" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" vertex="1">
-          <mxGeometry x="0" y="82" width="435" height="38" as="geometry"/>
-        </mxCell>
-        <mxCell id="abstand" parent="1" value="ReportDistance&lt;br&gt;&lt;span style='font-size:12px;font-weight:normal'&gt;Abstandsberechnung in Metern&lt;/span&gt;" style="swimlane;html=1;startSize=48;horizontal=1;fillColor=#d5e8d4;swimlaneFillColor=#ffffff;strokeColor=#82b366;fontSize=16;fontStyle=1;container=1;collapsible=0;" vertex="1">
-          <mxGeometry x="480" y="605" width="435" height="106" as="geometry"/>
-        </mxCell>
-        <mxCell id="abstand-methods" parent="abstand" value="&lt;u&gt;+ InMeters(latitudeA: double, longitudeA: double,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;latitudeB: double, longitudeB: double): double&lt;/u&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" vertex="1">
-          <mxGeometry x="0" y="54" width="435" height="52" as="geometry"/>
-        </mxCell>
-        <mxCell id="sqlite-database" parent="1" value="SqliteDatabase&lt;br&gt;&lt;span style='font-size:12px;font-weight:normal'&gt;SQLite-Zugriff&lt;/span&gt;" style="swimlane;html=1;startSize=48;horizontal=1;fillColor=#fff2cc;swimlaneFillColor=#ffffff;strokeColor=#d6b656;fontSize=16;fontStyle=1;container=1;collapsible=0;" vertex="1">
-          <mxGeometry x="1000" y="97" width="300" height="127" as="geometry"/>
-        </mxCell>
-        <mxCell id="sqlite-database-fields" parent="sqlite-database" value="- connectionString: string" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" vertex="1">
-          <mxGeometry x="0" y="54" width="300" height="18" as="geometry"/>
-        </mxCell>
-        <mxCell id="sqlite-database-divider" parent="sqlite-database" value="" style="line;strokeColor=#888888;strokeWidth=0.5;" vertex="1">
-          <mxGeometry x="0" y="74" width="300" height="1" as="geometry"/>
-        </mxCell>
-        <mxCell id="sqlite-database-methods" parent="sqlite-database" value="+ CreateConnection(): SqliteConnection&lt;br&gt;+ Initialize(): void" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" vertex="1">
-          <mxGeometry x="0" y="82" width="300" height="45" as="geometry"/>
-        </mxCell>
-        <mxCell id="meldung" parent="1" value="Meldung&lt;br&gt;&lt;span style='font-size:12px;font-weight:normal'&gt;Gespeicherte Meldung (C#-Record)&lt;/span&gt;" style="swimlane;html=1;startSize=48;horizontal=1;fillColor=#f8cecc;swimlaneFillColor=#ffffff;strokeColor=#b85450;fontSize=16;fontStyle=1;container=1;collapsible=0;" vertex="1">
-          <mxGeometry x="1000" y="353" width="300" height="165" as="geometry"/>
-        </mxCell>
-        <mxCell id="meldung-fields" parent="meldung" value="+ MeldungId: Guid&lt;br&gt;+ InstallationId: Guid&lt;br&gt;+ Breitengrad: double&lt;br&gt;+ Laengengrad: double&lt;br&gt;+ Zeitstempel: DateTime" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" vertex="1">
-          <mxGeometry x="0" y="54" width="300" height="90" as="geometry"/>
-        </mxCell>
-        <mxCell id="api-eingabepruefung" source="api-einstieg" target="eingabepruefung" parent="1" style="html=1;rounded=0;fontSize=13;edgeStyle=none;dashed=1;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="" edge="1">
-          <mxGeometry as="geometry" relative="1"/>
-        </mxCell>
-        <mxCell id="prueft-eingabedaten" source="eingabepruefung" target="eingabedaten" parent="1" style="html=1;rounded=0;fontSize=13;edgeStyle=none;dashed=1;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="" edge="1">
-          <mxGeometry as="geometry" relative="1"/>
-        </mxCell>
-        <mxCell id="api-datenzugriff" source="api-einstieg" target="datenzugriff" parent="1" style="html=1;rounded=0;fontSize=13;edgeStyle=none;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.304;" value="" edge="1">
-          <mxGeometry as="geometry" relative="1"/>
-        </mxCell>
-        <mxCell id="api-stadtgrenze" source="api-einstieg" target="stadtgrenze" parent="1" style="html=1;rounded=0;fontSize=13;edgeStyle=segmentEdgeStyle;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.82;entryX=0;entryY=0.5;" value="" edge="1">
-          <mxGeometry as="geometry" relative="1">
-            <Array as="points">
-              <mxPoint x="427" y="194.6"/>
-              <mxPoint x="427" y="475"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="datenzugriff-sqlite" source="datenzugriff" target="sqlite-database" parent="1" style="html=1;rounded=0;fontSize=13;edgeStyle=none;endArrow=none;exitX=1;exitY=0.3388;entryX=0;entryY=0.5;" value="" edge="1">
-          <mxGeometry as="geometry" relative="1"/>
-        </mxCell>
-        <mxCell id="datenzugriff-meldung" source="datenzugriff" target="meldung" parent="1" style="html=1;rounded=0;fontSize=13;edgeStyle=segmentEdgeStyle;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.6262;entryX=0;entryY=0.5;" value="" edge="1">
-          <mxGeometry as="geometry" relative="1">
-            <Array as="points">
-              <mxPoint x="974" y="222"/>
-              <mxPoint x="974" y="435.5"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="datenzugriff-abstand" source="datenzugriff" target="abstand" parent="1" style="html=1;rounded=0;fontSize=13;edgeStyle=segmentEdgeStyle;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.7991;entryX=1;entryY=0.5;" value="" edge="1">
-          <mxGeometry as="geometry" relative="1">
-            <Array as="points">
-              <mxPoint x="945" y="259"/>
-              <mxPoint x="945" y="658"/>
-            </Array>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="datenzugriff-sqlite-multiplicity" parent="datenzugriff-sqlite" value="1" vertex="1" connectable="0" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=14;">
-          <mxGeometry x="0.78" y="12" relative="1" as="geometry">
-            <mxPoint as="offset"/>
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="backend-hinweise" parent="1" value="Durchgezogen zeigt eine gehaltene Referenz. Gestrichelt zeigt eine Nutzung. GetAll() liefert 0..* Meldungen.&lt;br&gt;Program.cs initialisiert SQLite beim Start. Unterstrichene Operationen sind statisch." style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" vertex="1">
-          <mxGeometry x="50" y="759" width="1250" height="48" as="geometry"/>
-        </mxCell>
-      </root>
-    </mxGraphModel>
-  </diagram>
+<mxfile host="65bd71144e">
+    <diagram id="backend-klassendiagramm" name="Backend-Klassen">
+        <mxGraphModel dx="1395" dy="1129" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1340" pageHeight="827" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;" value="Backend Klassendiagramm&amp;nbsp;" vertex="1">
+                    <mxGeometry height="40" width="1200" x="50" y="23" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-einstieg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" value="&lt;b&gt;«API-Einstieg» Program.cs&lt;/b&gt;&lt;div&gt;GET und POST /api/meldungen&lt;/div&gt;&lt;br&gt;&lt;div&gt;Lokale Funktionen für die Anfrageverarbeitung&lt;/div&gt;&lt;div&gt;CreateReport()&lt;/div&gt;&lt;div&gt;ExistingReportResult()&lt;/div&gt;" vertex="1">
+                    <mxGeometry height="130" width="335" x="50" y="88" as="geometry"/>
+                </mxCell>
+                <mxCell id="datenzugriff" parent="1" style="swimlane;html=1;startSize=48;horizontal=1;fillColor=#fff2cc;swimlaneFillColor=#ffffff;strokeColor=#d6b656;fontSize=16;fontStyle=1;container=1;collapsible=0;" value="MeldungRepository&lt;br&gt;&lt;span style=&#39;font-size:12px;font-weight:normal&#39;&gt;Datenzugriff auf Meldungen&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="214" width="435" x="480" y="88" as="geometry"/>
+                </mxCell>
+                <mxCell id="datenzugriff-fields" parent="datenzugriff" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" value="- database: SqliteDatabase" vertex="1">
+                    <mxGeometry height="18" width="435" y="54" as="geometry"/>
+                </mxCell>
+                <mxCell id="datenzugriff-divider" parent="datenzugriff" style="line;strokeColor=#888888;strokeWidth=0.5;" value="" vertex="1">
+                    <mxGeometry height="1" width="435" y="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="datenzugriff-methods" parent="datenzugriff" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" value="+ CreateChecked(meldungId: Guid, installationId: Guid,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;latitude: double, longitude: double, isInsideCity: bool,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;repeatRadiusMeters: int): (CreateOutcome, Meldung?)&lt;br&gt;+ GetById(meldungId: Guid): List&amp;lt;Meldung&amp;gt;&lt;br&gt;+ GetByInstallation(installationId: Guid): List&amp;lt;Meldung&amp;gt;&lt;br&gt;+ GetAll(): List&amp;lt;Meldung&amp;gt;" vertex="1">
+                    <mxGeometry height="132" width="435" y="82" as="geometry"/>
+                </mxCell>
+                <mxCell id="eingabepruefung" parent="1" style="swimlane;html=1;startSize=48;horizontal=1;fillColor=#d5e8d4;swimlaneFillColor=#ffffff;strokeColor=#82b366;fontSize=16;fontStyle=1;container=1;collapsible=0;" value="ParkingReportValidator&lt;br&gt;&lt;span style=&#39;font-size:12px;font-weight:normal&#39;&gt;Eingabeprüfung&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="112" width="335" x="50" y="297" as="geometry"/>
+                </mxCell>
+                <mxCell id="eingabepruefung-methods" parent="eingabepruefung" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" value="&lt;u&gt;+ Validate(request: CreateParkingReportRequest):&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;List&amp;lt;ValidationResult&amp;gt;&lt;/u&gt;" vertex="1">
+                    <mxGeometry height="58" width="335" y="54" as="geometry"/>
+                </mxCell>
+                <mxCell id="eingabedaten" parent="1" style="swimlane;html=1;startSize=48;horizontal=1;fillColor=#dae8fc;swimlaneFillColor=#ffffff;strokeColor=#6c8ebf;fontSize=16;fontStyle=1;container=1;collapsible=0;" value="CreateParkingReportRequest&lt;br&gt;&lt;span style=&#39;font-size:12px;font-weight:normal&#39;&gt;Eingabedaten für eine Meldung&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="186" width="335" x="50" y="545" as="geometry"/>
+                </mxCell>
+                <mxCell id="eingabedaten-fields" parent="eingabedaten" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" value="+ ReportId: string?&lt;br&gt;+ InstallationId: string?&lt;br&gt;+ Latitude: double?&lt;br&gt;+ Longitude: double?" vertex="1">
+                    <mxGeometry height="72" width="335" y="54" as="geometry"/>
+                </mxCell>
+                <mxCell id="eingabedaten-divider" parent="eingabedaten" style="line;strokeColor=#888888;strokeWidth=0.5;" value="" vertex="1">
+                    <mxGeometry height="1" width="335" y="128" as="geometry"/>
+                </mxCell>
+                <mxCell id="eingabedaten-methods" parent="eingabedaten" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" value="+ Validate(validationContext: ValidationContext):&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;IEnumerable&amp;lt;ValidationResult&amp;gt;" vertex="1">
+                    <mxGeometry height="50" width="335" y="136" as="geometry"/>
+                </mxCell>
+                <mxCell id="stadtgrenze" parent="1" style="swimlane;html=1;startSize=48;horizontal=1;fillColor=#d5e8d4;swimlaneFillColor=#ffffff;strokeColor=#82b366;fontSize=16;fontStyle=1;container=1;collapsible=0;" value="CityBoundaryValidator&lt;br&gt;&lt;span style=&#39;font-size:12px;font-weight:normal&#39;&gt;Stadtgrenzenprüfung&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="120" width="435" x="480" y="415" as="geometry"/>
+                </mxCell>
+                <mxCell id="stadtgrenze-fields" parent="stadtgrenze" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" value="- boundary: List&amp;lt;(double Longitude, double Latitude)&amp;gt;" vertex="1">
+                    <mxGeometry height="18" width="435" y="54" as="geometry"/>
+                </mxCell>
+                <mxCell id="stadtgrenze-divider" parent="stadtgrenze" style="line;strokeColor=#888888;strokeWidth=0.5;" value="" vertex="1">
+                    <mxGeometry height="1" width="435" y="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="stadtgrenze-methods" parent="stadtgrenze" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" value="+ IsInside(latitude: double, longitude: double): bool" vertex="1">
+                    <mxGeometry height="38" width="435" y="82" as="geometry"/>
+                </mxCell>
+                <mxCell id="abstand" parent="1" style="swimlane;html=1;startSize=48;horizontal=1;fillColor=#d5e8d4;swimlaneFillColor=#ffffff;strokeColor=#82b366;fontSize=16;fontStyle=1;container=1;collapsible=0;" value="ReportDistance&lt;br&gt;&lt;span style=&#39;font-size:12px;font-weight:normal&#39;&gt;Abstandsberechnung in Metern&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="106" width="435" x="480" y="605" as="geometry"/>
+                </mxCell>
+                <mxCell id="abstand-methods" parent="abstand" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" value="&lt;u&gt;+ InMeters(latitudeA: double, longitudeA: double,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;latitudeB: double, longitudeB: double): double&lt;/u&gt;" vertex="1">
+                    <mxGeometry height="52" width="435" y="54" as="geometry"/>
+                </mxCell>
+                <mxCell id="sqlite-database" parent="1" style="swimlane;html=1;startSize=48;horizontal=1;fillColor=#fff2cc;swimlaneFillColor=#ffffff;strokeColor=#d6b656;fontSize=16;fontStyle=1;container=1;collapsible=0;" value="SqliteDatabase&lt;br&gt;&lt;span style=&#39;font-size:12px;font-weight:normal&#39;&gt;SQLite-Zugriff&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="127" width="300" x="1000" y="97" as="geometry"/>
+                </mxCell>
+                <mxCell id="sqlite-database-fields" parent="sqlite-database" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" value="- connectionString: string" vertex="1">
+                    <mxGeometry height="18" width="300" y="54" as="geometry"/>
+                </mxCell>
+                <mxCell id="sqlite-database-divider" parent="sqlite-database" style="line;strokeColor=#888888;strokeWidth=0.5;" value="" vertex="1">
+                    <mxGeometry height="1" width="300" y="74" as="geometry"/>
+                </mxCell>
+                <mxCell id="sqlite-database-methods" parent="sqlite-database" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" value="+ CreateConnection(): SqliteConnection&lt;br&gt;+ Initialize(): void" vertex="1">
+                    <mxGeometry height="45" width="300" y="82" as="geometry"/>
+                </mxCell>
+                <mxCell id="meldung" parent="1" style="swimlane;html=1;startSize=48;horizontal=1;fillColor=#f8cecc;swimlaneFillColor=#ffffff;strokeColor=#b85450;fontSize=16;fontStyle=1;container=1;collapsible=0;" value="Meldung&lt;br&gt;&lt;span style=&#39;font-size:12px;font-weight:normal&#39;&gt;Gespeicherte Meldung (C#-Record)&lt;/span&gt;" vertex="1">
+                    <mxGeometry height="165" width="300" x="1000" y="353" as="geometry"/>
+                </mxCell>
+                <mxCell id="meldung-fields" parent="meldung" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" value="+ MeldungId: Guid&lt;br&gt;+ InstallationId: Guid&lt;br&gt;+ Breitengrad: double&lt;br&gt;+ Laengengrad: double&lt;br&gt;+ Zeitstempel: DateTime" vertex="1">
+                    <mxGeometry height="90" width="300" y="54" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-eingabepruefung" edge="1" parent="1" source="api-einstieg" style="html=1;rounded=0;fontSize=13;edgeStyle=none;dashed=1;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="eingabepruefung" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="prueft-eingabedaten" edge="1" parent="1" source="eingabepruefung" style="html=1;rounded=0;fontSize=13;edgeStyle=none;dashed=1;endArrow=open;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="eingabedaten" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-datenzugriff" edge="1" parent="1" source="api-einstieg" style="html=1;rounded=0;fontSize=13;edgeStyle=none;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.304;" target="datenzugriff" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="api-stadtgrenze" edge="1" parent="1" source="api-einstieg" style="html=1;rounded=0;fontSize=13;edgeStyle=segmentEdgeStyle;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.82;entryX=0;entryY=0.5;" target="stadtgrenze" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="427" y="194.6"/>
+                            <mxPoint x="427" y="475"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="datenzugriff-sqlite" edge="1" parent="1" source="datenzugriff" style="html=1;rounded=0;fontSize=13;edgeStyle=none;endArrow=none;exitX=1;exitY=0.3388;entryX=0;entryY=0.5;" target="sqlite-database" value="">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="datenzugriff-sqlite-multiplicity" connectable="0" parent="datenzugriff-sqlite" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;fontSize=14;" value="1" vertex="1">
+                    <mxGeometry relative="1" x="0.78" y="12" as="geometry">
+                        <mxPoint as="offset"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="datenzugriff-meldung" edge="1" parent="1" source="datenzugriff" style="html=1;rounded=0;fontSize=13;edgeStyle=segmentEdgeStyle;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.6262;entryX=0;entryY=0.5;" target="meldung" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="974" y="222"/>
+                            <mxPoint x="974" y="435.5"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="datenzugriff-abstand" edge="1" parent="1" source="datenzugriff" style="html=1;rounded=0;fontSize=13;edgeStyle=segmentEdgeStyle;dashed=1;endArrow=open;endFill=0;exitX=1;exitY=0.7991;entryX=1;entryY=0.5;" target="abstand" value="">
+                    <mxGeometry relative="1" as="geometry">
+                        <Array as="points">
+                            <mxPoint x="945" y="259"/>
+                            <mxPoint x="945" y="658"/>
+                        </Array>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="backend-hinweise" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;spacingLeft=10;fontSize=14;" value="Durchgezogen zeigt eine gehaltene Referenz. Gestrichelt zeigt eine Nutzung. GetAll() liefert 0..* Meldungen.&lt;br&gt;Program.cs initialisiert SQLite beim Start. Unterstrichene Operationen sind statisch." vertex="1">
+                    <mxGeometry height="48" width="1250" x="50" y="759" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
 </mxfile>

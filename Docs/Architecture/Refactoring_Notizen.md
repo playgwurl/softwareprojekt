@@ -8,8 +8,6 @@ Die MS3-Projektdoku zeigt pro Abbildung zuerst den Entwurf, dann den umgesetzten
 - **Ist-Stand.** Emulator und Backend laufen auf demselben Rechner. Das Backend greift dort auf die SQLite-Datei zu. Die App nutzt die Melde-API über HTTP. Den Kartenstil lädt sie separat per HTTPS von OpenFreeMap.
 - **Abweichung und Grund.** Der Rechnerrahmen bildet den getesteten Betrieb ab. Die SQLite-Datei liegt beim Backend und wird beim Start initialisiert. OpenFreeMap ist als externer Dienst sichtbar. Die Verschlüsselung der Melde-API bleibt bei NFA-06 offen.
 
-In der Projektdoku steht der Ist-Stand direkt nach „Geplante Technische Infrastruktur“.
-
 ## Frontend-Komponenten
 
 - **Planung.** Die UI sollte den Ablauf an eine Meldungssteuerung abgeben, die Standortzugriff, Senden und Abruf koordiniert.
